@@ -9,49 +9,60 @@
 ## 1. Diagrama de arquitectura
 
 ```mermaid
-flowchart LR
-    subgraph Usuarios
-        ADM["Administrador<br/>y recepción"]
+flowchart TB
+    subgraph Personas["Quién lo usa"]
+        direction LR
+        ADM["Administrador y recepción"]
         MIE["Miembro del gimnasio"]
     end
 
-    subgraph Clientes
+    subgraph Clientes["Dónde lo usan"]
+        direction LR
         WEB["Panel web<br/>React 18 + Vite 5<br/>Vercel: fitloyalty-zeta.vercel.app"]
-        APP["App del miembro<br/>Flutter (Android)"]
+        APP["App del miembro<br/>Flutter · Android"]
     end
 
-    subgraph API["API REST: Node 24 + Express 4 (Render: fitloyalty-api.onrender.com)"]
+    subgraph API["API REST · Node 24 + Express 4 · Render: fitloyalty-api.onrender.com"]
         direction TB
-        MW["Middlewares<br/>CORS · express-rate-limit · JSON<br/>authenticate (JWT) · authorize (roles)<br/>requireActiveTrial · zod"]
-        RUT["Rutas<br/>auth · miembros · checkin · staff<br/>dashboard · config · retos · campanas<br/>notificaciones · cliente · preferencias · jobs"]
-        LIB["Lógica (src/lib)<br/>qr-dinamico · segmentos · retos<br/>campanas · contacto-legal (Ley 2300)<br/>gamificacion · contrato · trial"]
-        JOB["Tareas programadas (node-cron, America/Bogota)<br/>vencimientos 09:00 y 14:00 · abandono 08:00<br/>campañas cada 10 min"]
+        MW["1. Middlewares<br/>CORS · límite de peticiones · JSON<br/>JWT · roles · periodo de prueba · zod"]
+        RUT["2. Rutas<br/>auth · miembros · checkin · staff · dashboard · config<br/>retos · campañas · notificaciones · cliente · preferencias · jobs"]
+        LIB["3. Lógica (src/lib)<br/>qr-dinamico · segmentos · retos · campanas<br/>contacto-legal (Ley 2300) · gamificacion · contrato · trial"]
+        JOB["Tareas programadas (node-cron, hora de Colombia)<br/>vencimientos 09:00 y 14:00 · abandono 08:00 · campañas cada 10 min"]
         MW --> RUT --> LIB
         JOB --> LIB
     end
 
-    subgraph Datos
+    subgraph Salidas["Dónde guarda y a quién avisa"]
+        direction LR
         PG[("PostgreSQL<br/>Neon en producción<br/>PostgreSQL 16 en Docker")]
+        BRE["Brevo · correo (HTTPS)<br/>invitaciones y recuperación → personal<br/>QR nuevo y campañas → miembro"]
+        WA["WhatsApp · whatsapp-web.js + Chromium<br/>avisos, contrato y campañas → miembro"]
     end
 
-    subgraph Externos["Servicios externos"]
-        BRE["Brevo<br/>correo transaccional (HTTPS)"]
-        WA["WhatsApp<br/>whatsapp-web.js + Chromium"]
-        UP["UptimeRobot<br/>y workflow availability-monitor"]
-    end
+    UP["UptimeRobot y availability-monitor<br/>revisan GET /api/healthz cada 5 min"]
 
     ADM --> WEB
     MIE --> APP
-    WEB -- "HTTPS /api · Bearer JWT" --> MW
-    APP -- "HTTPS /api/cliente · Bearer JWT" --> MW
+    WEB -- "HTTPS /api · JWT" --> MW
+    APP -- "HTTPS /api/cliente · JWT" --> MW
     LIB -- "pg (pool)" --> PG
     LIB --> BRE
     LIB --> WA
-    UP -- "GET /api/healthz cada 5 min" --> RUT
-    BRE -. "correos: invitaciones<br/>y recuperación" .-> ADM
-    BRE -. "correos: QR nuevo<br/>y campañas" .-> MIE
-    WA -. "avisos, contrato y campañas" .-> MIE
+    UP -.-> RUT
+
+    classDef persona fill:#f4f4f5,stroke:#71717a,color:#18181b
+    classDef cliente fill:#ede9fe,stroke:#7c5ce6,color:#1b1430
+    classDef api fill:#ecfdf5,stroke:#39a900,color:#14290a
+    classDef salida fill:#fff7ed,stroke:#c2410c,color:#431407
+    classDef monitor fill:#f0f9ff,stroke:#0369a1,color:#0c4a6e
+    class ADM,MIE persona
+    class WEB,APP cliente
+    class MW,RUT,LIB,JOB api
+    class PG,BRE,WA salida
+    class UP monitor
 ```
+
+Se lee de arriba abajo: **quién lo usa → dónde lo usa → la API**, que atiende cada petición en tres pasos (middlewares, rutas y lógica), → **dónde guarda y a quién avisa**. Las tareas programadas entran directo a la lógica. La línea punteada es el monitoreo externo.
 
 ### Ambientes
 
