@@ -370,7 +370,7 @@ d12 = item(12, 'README con pruebas y API documentada', '', f"""
 
 d13 = item(13, 'Commits que distinguen construir de corregir', '', f"""
 <p>La convención es <code>tipo(área): qué cambia</code>, escrita en CONTRIBUTING.md. Desde octubre de 2026 todos los commits de
-<code>develop</code> la siguen; los de antes no siempre. Así quedan los 697 commits de <code>develop</code>, sin contar las fusiones:</p>
+<code>develop</code> la siguen, salvo 5 «Revert» que crea git al deshacer un commit; los de antes no siempre. Así quedan los 697 commits de <code>develop</code>, sin contar las fusiones:</p>
 {tabla(['Tipo', 'Para qué', 'Commits en develop'], [
     ['<code>feat</code>', 'Funcionalidad nueva (construcción)', '69'],
     ['<code>fix</code>', 'Corrección de un error', '179'],
@@ -378,14 +378,14 @@ d13 = item(13, 'Commits que distinguen construir de corregir', '', f"""
     ['<code>docs</code>', 'Documentación', '157'],
     ['<code>chore</code>', 'Mantenimiento, dependencias, CI', '33'],
     ['Otros tipos', '<code>refactor</code>, <code>style</code>, <code>perf</code>, <code>ci</code> y <code>debug</code>', '17'],
-    ['Sin la convención (hasta septiembre de 2026)', 'Sin tipo, con «santiago:» o «Revert»', '61'],
+    ['Sin la convención', 'Sin tipo o con «santiago:», hasta septiembre de 2026 (56), y 5 «Revert» que crea git', '61'],
 ], 'num')}
 <p>Los arreglos de D-05, D-06, D-08 y D-09 citan el issue en el commit, por ejemplo:
 <code>fix(sesion): sin red al comprobar la sesión, ofrecer reintentar en vez de mandar al login (cierra #98)</code>.
-Los anteriores no siempre: D-02, D-03 y D-10 se corrigieron con commits <code>fix</code> sin el número del issue, y D-01 y D-04
+Los demás no: D-02, D-03 y D-10 se corrigieron con commits <code>fix</code> sin el número del issue, y D-01 y D-04
 con commits <code>feat</code>. El registro de defectos dice qué commit corrigió cada uno.</p>
 """, [arch('CONTRIBUTING.md'), f'<a href="{REPO}/commits/develop">Historial de commits de develop</a>'],
-    'Desde octubre de 2026 todos los commits siguen la convención, que separa construir (feat) de corregir (fix); el registro de defectos enlaza cada arreglo con su commit.')
+    'Desde octubre de 2026 los commits siguen la convención, que separa construir (feat) de corregir (fix), salvo 5 «Revert» que crea git; el registro de defectos enlaza cada arreglo con su commit.')
 
 seccion('d4', '8', 'D4 · Documentación', d12 + d13)
 
@@ -426,7 +426,9 @@ antes de la sustentación:</p>
     'Si un celular está en varios miembros, la app entra con el más antiguo.',
     '«En riesgo» cuenta a miembros recién creados y congelados, y «Asistencia hoy» cuenta entradas, no personas.',
     'En la app del miembro: la hora de los ingresos, el nombre del gimnasio, el perfil, la membresía congelada y textos sin tilde.',
-    'El pago en línea del plan del gimnasio («Activar plan») no está construido.')}
+    'El pago en línea del plan del gimnasio («Activar plan») no está construido.',
+    'Detalles del panel: una campaña sin envíos queda como «ENVIADA», el campo «Días de prueba» de Configuración no se usa y recepción ve botones que la API no le deja usar.',
+    'Cabeceras de seguridad: el panel se puede mostrar dentro de otra página y la API anuncia que usa Express.')}
 """)
 
 # ---------------------------------------------------------------- T7
@@ -434,13 +436,13 @@ seccion('t7', '11', 'Lo que pasa a T7', f"""
 <p>El detalle, con la evidencia de cada fila, está en la sección 4 de la visión de cierre. En resumen:</p>
 {tabla(['Prioridad', 'Qué pasa a T7'], [
     ['P1', 'Despliegue confiable: que Render se despliegue solo y que el servicio no se duerma.'],
-    ['P1', 'Pendientes de seguridad: clave del QR con valor por defecto, vigencia del token en Render y cuentas de ejemplo.'],
+    ['P1', 'Pendientes de seguridad: clave del QR con valor por defecto, vigencia del token en Render, cuentas de ejemplo y cabeceras de seguridad del panel y de la API.'],
     ['P1', 'Los hallazgos del servidor de la prueba de humo (fechas en UTC y token del miembro desactivado).'],
     ['P2', 'Errores de la base que se responden como «intenta de nuevo» (D-07, #99) y la invitación con un correo de otro gimnasio.'],
     ['P2', 'Documentos que pide T7: plan de implantación, manual técnico, manual de usuario, plan de capacitación y de mantenimiento.'],
     ['P2', 'Historias de usuario a medias o sin hacer: decidir cuáles se terminan.'],
     ['P2', 'Revisión de los textos legales por un abogado.'],
-    ['P3', 'WhatsApp automático desde el servidor, otros horarios de contacto, etiquetas de comportamiento, notificaciones en la app y los hallazgos de la app del miembro.'],
+    ['P3', 'WhatsApp automático desde el servidor, otros horarios de contacto, etiquetas de comportamiento, notificaciones en la app, y los hallazgos de la app del miembro y los detalles del panel de la prueba de humo.'],
 ], 'prioridad')}
 """ + '<p>Fuente: ' + arch('docs/cierre/vision-cierre-t6-t7.md') + ', sección 4.</p>')
 
@@ -474,6 +476,7 @@ GLOSARIO = [
     ('UTC', 'La hora universal. Colombia va 5 horas atrás: las 7 p. m. de Colombia son la medianoche en UTC.'),
     ('zod', 'Una librería que revisa que cada dato que llega a la API tenga el formato correcto.'),
 ]
+GLOSARIO.sort(key=lambda t: t[0].casefold())
 seccion('glosario', '12', 'Glosario', tabla(['Término', 'Qué quiere decir'], [[f'<b>{e(t)}</b>', e(d)] for t, d in GLOSARIO], 'glosario'))
 
 # ---------------------------------------------------------------- Fuentes
@@ -492,7 +495,7 @@ seccion('fuentes', '13', 'Fuentes de las cifras', tabla(['Cifra', 'Fuente en el 
     ['44 pruebas de punta a punta', arch('docs/pruebas/reporte-ejecucion-2026-11-22.md')],
     ['Guion de demo de 15 pasos', arch('docs/arquitectura/ARQUITECTURA.md', 'ARQUITECTURA.md') + ', sección 4'],
     ['Releases en producción', arch('docs/cierre/vision-cierre-t6-t7.md', 'vision-cierre-t6-t7.md') + ', sección 2.3'],
-    ['6 revisiones obligatorias en cada PR', arch('.github/workflows/tests.yml') + ' y la protección de la rama develop en GitHub'],
+    ['6 revisiones obligatorias en cada PR', arch('.github/workflows/tests.yml') + ', ' + arch('.github/workflows/ci.yml') + ' y la protección de la rama develop en GitHub'],
     ['Token de 8 horas (24 en producción) y de 30 días', arch('backend/src/lib/auth-helpers.js') + ' y ' + arch('render.yaml')],
     ['Base de pruebas en el puerto 5433', arch('docs/pruebas/plan-de-pruebas.md')],
     ['7 ciclos, 2 verificaciones y las 34 pruebas de la sesión', arch('docs/pruebas/defectos.md')],

@@ -23,7 +23,7 @@ Una prueba de humo es un recorrido rápido por el sistema publicado para comprob
 | Alta de miembros con su QR | Se creó un miembro de prueba y salió su QR |
 | Inicio de sesión en la app del miembro | Entró con un miembro de celular inventado |
 | Check-in con QR y por documento | «Ingresos de hoy» muestra dos ingresos con QR y uno MANUAL |
-| Membresía congelada | El check-in se bloqueó y la campana avisó: «… intentó ingresar y fue bloqueado · Membresía congelada» |
+| Membresía congelada | El check-in se bloqueó y la campana avisó que el miembro intentó ingresar y fue bloqueado por membresía congelada |
 | Retos | El reto «3 asistencias» quedó con 1 inscrito y un avance de 33,3 % (un día con ingresos de tres) |
 | Campañas con la Ley 2300 | La campaña a todos los miembros activos dejó a cada destinatario como OMITIDO con su motivo: «No aceptó mensajes comerciales» o «Ya se le contactó (hoy, u otro canal esta semana)» |
 | Clave del QR dinámico en Render | En Configuración, «Exigir QR dinámico» ya no sale deshabilitado |

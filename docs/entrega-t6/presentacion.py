@@ -519,7 +519,7 @@ texto(s, 6.0, 4.15, 6.5, 2.4, [
 s = diapositiva('D4 y D5 · Documentación y calidad', (
     'Ítem 12: el README tiene la sección Pruebas y la API está documentada con 94 operaciones en OpenAPI; una prueba '
     'falla si el código y la documentación dejan de coincidir. Ítem 13: los commits usan feat para construir y fix '
-    'para corregir; desde octubre de 2026 todos siguen la convención, y el registro de defectos enlaza cada arreglo con su commit. Ítem 14: ESLint con 0 errores en backend y panel, revisado en cada PR. '
+    'para corregir; desde octubre de 2026 siguen la convención, salvo 5 «Revert» que crea git, y el registro de defectos enlaza cada arreglo con su commit. Ítem 14: ESLint con 0 errores en backend y panel, revisado en cada PR. '
     'Ítem 15: comparación de los cuatro backends y 43 elementos de deuda técnica priorizados: 5 altos, 17 medios y '
     '21 bajos.'))
 datos = CategoryChartData()
@@ -542,7 +542,7 @@ g.value_axis.visible = False
 g.value_axis.has_major_gridlines = False
 g.category_axis.tick_labels.font.size = Pt(13)
 g.category_axis.tick_labels.font.name = FUENTE
-texto(s, 0.6, 6.2, 6.0, 0.5, 'feat = construir · fix = corregir · desde octubre de 2026 todos siguen la convención', tam=12, color=GRIS)
+texto(s, 0.6, 6.2, 6.0, 0.5, 'feat = construir · fix = corregir · desde octubre de 2026 siguen la convención (salvo 5 «Revert» de git)', tam=12, color=GRIS)
 for i, (n, num, etq) in enumerate([(12, '94', 'operaciones de la API documentadas en OpenAPI'),
                                    (14, '0', 'errores de ESLint en backend y panel'),
                                    (15, '43', 'elementos de deuda técnica: 5 altos, 17 medios y 21 bajos')]):
