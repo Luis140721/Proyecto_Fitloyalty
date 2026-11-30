@@ -5,22 +5,25 @@ Los archivos que se presentan están en la carpeta [`Documentación/`](../../Doc
 | Archivo | Qué es |
 |---|---|
 | `Documentación/Informe de Cierre T6 FitLoyalty.pdf` | Informe con los 15 ítems de la Lista de Chequeo T6: qué pide cada uno, qué hicimos, dónde se comprueba y el resultado. Incluye la prueba de humo del 2026-11-30, lo que pasa a T7, un glosario y la fuente de cada cifra |
-| `Documentación/Presentación T6 FitLoyalty.pptx` | Presentación de la sustentación (15 diapositivas, con notas para quien presenta) |
+| `Documentación/Presentación T6 FitLoyalty.pptx` | Presentación de la sustentación (10 diapositivas, con notas para quien presenta) |
 | `Documentación/Presentación T6 FitLoyalty.pdf` | La misma presentación en PDF, para verla en GitHub sin PowerPoint |
 
 ## Cómo se generan
 
-Los dos documentos salen de scripts de esta carpeta, para que las cifras se puedan revisar y actualizar en un solo lugar:
+El informe sale de un script de esta carpeta, para que las cifras se puedan revisar y actualizar en un solo lugar:
 
 ```bash
 # Informe: escribe el HTML y lo convierte a PDF con Edge o Chrome (sin ventana)
 python docs/entrega-t6/informe.py
-
-# Presentación: escribe el .pptx con python-pptx
-python docs/entrega-t6/presentacion.py
 ```
 
-El PDF de la presentación se exporta desde PowerPoint («Guardar como» → PDF).
+La presentación se diseñó en [Gamma](https://gamma.app) con las mismas cifras del informe y se exportó a PowerPoint y a PDF. La exportación no trae notas: las notas para quien presenta están en `notas.py`, que las agrega al `.pptx`:
+
+```bash
+python docs/entrega-t6/notas.py "Documentación/Presentación T6 FitLoyalty.pptx"
+```
+
+Si cambia una cifra, se corrige en el informe, en Gamma y en `notas.py`; luego se exportan de nuevo el PDF y el `.pptx` desde Gamma y se vuelven a agregar las notas.
 
 Requisitos: Python 3 con `pypdf` y `python-pptx`, y Microsoft Edge o Google Chrome instalado.
 

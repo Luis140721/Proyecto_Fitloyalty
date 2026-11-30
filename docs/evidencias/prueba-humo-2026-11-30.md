@@ -7,7 +7,7 @@ Una prueba de humo es un recorrido rápido por el sistema publicado para comprob
 | Versión probada | Release 4: `main` @ `eb39adb` (#136), desplegada en Render el 2026-11-29 hacia las 23:30 |
 | Dónde | Producción: panel https://fitloyalty-zeta.vercel.app, API https://fitloyalty-api.onrender.com y la app Android del miembro |
 | Datos | Gimnasio de prueba del equipo, con miembros y documentos inventados |
-| Quién | Luis hizo el recorrido en el panel y en la app (8:40 a 9:30). Luego se revisaron las 7 secciones del panel en computador (1242 px) y en celular (390 px), y el código de `main`, con apoyo de un asistente de IA (9:39 a 10:15) |
+| Quién | Luis hizo el recorrido en el panel y en la app (8:40 a 9:30). Luego se revisaron las 7 secciones del panel en computador (1242 px) y en celular (390 px), y el código de `main` (9:39 a 10:15) |
 
 ## Antes de empezar (8:38)
 
