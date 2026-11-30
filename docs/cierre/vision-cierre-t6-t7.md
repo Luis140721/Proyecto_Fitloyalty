@@ -1,6 +1,6 @@
 # Visión de cierre: qué queda terminado en T6 y qué se lleva a T7
 
-Documento de cierre de T6 — 2026-11-23, actualizado el 2026-11-25 y el 2026-11-29
+Documento de cierre de T6 — 2026-11-23, actualizado el 2026-11-25, el 2026-11-29 y el 2026-11-30
 
 > **Criterio que cubre (lista T6, ítem 1, D1):** «Visión de cierre documentada: qué queda terminado en T6 y qué se lleva a T7, de forma honesta.»
 >
@@ -10,7 +10,7 @@ Documento de cierre de T6 — 2026-11-23, actualizado el 2026-11-25 y el 2026-11
 
 1. **Requisitos:** 40 en total (22 RF y 18 RNF), **los 40 Implementados (100 %)** desde la actualización del 2026-11-29 de `docs/estado.md`. Los dos últimos fueron RQNF-04 (3 de 3 personas sin formación técnica registraron el ingreso en 2 interacciones) y RQNF-02 (la semana del 23 al 29 de noviembre cerró sin caídas en el horario operativo).
 2. **Pruebas:** seis checks obligatorios en `main` y `develop` (`rama`, `backend`, `frontend`, `integracion`, `e2e`, `evidencia-individual`), con umbral de cobertura y linter. 10 defectos registrados: 9 verificados y cerrados y 1 en corrección, con 7 ciclos detectar → corregir → verificar.
-3. **Producción:** la release 4 (#136) se fusionó en `main` el 2026-11-29 a las 22:01 y Santiago la desplegó en Render esa noche. Después de la prueba de humo del 2026-11-30, producción queda congelada hasta la sustentación del 2026-12-01.
+3. **Producción:** la release 4 (#136) se fusionó en `main` el 2026-11-29 a las 22:01 y Santiago la desplegó en Render esa noche. Después de la prueba de humo del 2026-11-30, producción queda congelada hasta la sustentación, salvo la release 5 (#147) con los arreglos del panel que pidió esa prueba del 2026-12-01.
 4. **En `develop`, para la siguiente release:** el arreglo del #98 (#141) y los documentos de defectos y de cierre (#140, #144 y este).
 5. **A T7 pasan:** el #99 (arreglo en los PR #142 y #143, abiertos), lo pendiente de seguridad y despliegue, las historias a medias y los documentos que pide T7 (manuales, implantación, capacitación, mantenimiento).
 
@@ -45,7 +45,7 @@ RQNF-16 tuvo seis revisiones independientes en su PR (#108), la última sin bloq
 | Umbral de cobertura del backend | sentencias 90, ramas 84, funciones 89, líneas 91 | `backend/jest.config.js:35-37` |
 | CI de `develop` @ `799eb60` (2026-11-25) | backend 1492 pasan (263 de integración se saltan en ese job), con 95,15 % de líneas, 87,76 % de ramas y 93,09 % de funciones; integración 283 de 283; panel 983 de 983, con 92,34 % de líneas, 93,37 % de ramas y 93,72 % de funciones; E2E 44 de 44, sin saltadas ni inestables | Workflow `tests`, run 45692786821 |
 | Linter | ESLint en el backend y el panel, sin errores, en el CI (ítem 14) | #130, `docs/evidencias/t6-linter.md` |
-| Plan, matriz de 29 casos, colección Postman, reporte y defectos | 2.017 pruebas ejecutadas el 2026-11-22, 1 falla (CP-12, defecto #117, corregido en el #83 y verificado el 2026-11-23) | Daniel, #118 y #124: `docs/pruebas/reporte-ejecucion-2026-11-22.md` y `docs/pruebas/defectos.md` |
+| Plan, matriz de 29 casos, colección Postman, reporte y defectos | 1.946 pruebas distintas el 2026-11-22 (2.512 en la re-ejecución del 23), 1 falla (CP-12, defecto #117, corregido en el #83 y verificado el 2026-11-23) | Daniel, #118 y #124: `docs/pruebas/reporte-ejecucion-2026-11-22.md` y `docs/pruebas/defectos.md` |
 | Defectos en GitHub Issues | 10 registrados con etiqueta de severidad y estado: 9 verificados y cerrados (#24, #80, #87, #88, #89, #95, #98, #111 y #117) y 1 en corrección (#99, con su arreglo en los PR #142 y #143) | `gh issue list --label bug`; tabla en `docs/pruebas/defectos.md` |
 | Ciclos detectar → corregir → verificar | 7 completos: #80 y #24 (re-ejecución del 2026-11-22); D-03 (#87), D-05 (#89), D-08 (#111) y D-09 (#88), verificados por Daniel el 2026-11-29 (#140); y D-06 (#98), corregido por Daniel y verificado por Santiago el 2026-11-29 (#144). Además, 2 verificaciones de arreglos que ya existían (#117 y #95) | `docs/pruebas/defectos.md` |
 | Usabilidad | 3 sesiones con personas sin formación técnica (2026-11-26 y 2026-11-29): las 3 en 2 interacciones | `docs/evidencias/rqnf-04-usabilidad.md` |
@@ -64,11 +64,11 @@ RQNF-16 tuvo seis revisiones independientes en su PR (#108), la última sin bloq
 - **Release 4 comprobada desde afuera** el 2026-11-29 a las 23:30: `/api/health` responde con la base conectada, `/api/baja/x` responde `ENLACE_INVALIDO` y `POST /api/admin/campanas/1/reintentar` responde 401; las dos rutas solo existen desde la release 4. Santiago confirmó en el log de Render que la 017, la 018 y la 021 quedaron aplicadas.
 - **Claves de Render:** con la release 4 se definió `QR_DINAMICO_SECRET` (ya se puede activar «Exigir QR dinámico») y se cambió la `JWT_SECRET`.
 - **Render se despliega a mano:** el aviso de GitHub no le llega (ver #115), así que cada release con cambios de backend hay que desplegarla con «Manual Deploy → Deploy latest commit». Vercel despliega solo el panel.
-- **Después de la release 4 entraron a `develop`:** #140 y #144 (documentos de defectos), #141 (arreglo del #98) y este cierre. Llegan a `main` con la siguiente release, después de la sustentación.
+- **Después de la release 4 entraron a `develop`:** #140 y #144 (documentos de defectos), #141 (arreglo del #98), este cierre y los arreglos del panel de la prueba de humo (#146). Van a `main` con la release 5 (#147), que solo cambia el panel web.
 
 ## 3. Lo que se cerró antes de la entrega de T6
 
-**Fechas:** la revisión del profesor prevista para el viernes 2026-11-27 se aplazó; la sustentación es el martes 2026-12-01.
+**Sustentación:** martes 2026-12-01.
 
 | # | Qué | Estado | Responsable | Efecto en el avance |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ RQNF-16 tuvo seis revisiones independientes en su PR (#108), la última sin bloq
 | 5 | Release 4: `develop` → `main` y despliegue a mano en Render | **Hecho** el 2026-11-29 | Luis fusionó el #136; Santiago lo aprobó y lo desplegó | — |
 | 6 | Verificar y cerrar los defectos corregidos (#95, #117, #87, #88, #89, #111 y #98) | **Hecho** (#118, #140 y #144) | Daniel; el #98 lo verificó Santiago | — |
 | 7 | Definir `QR_DINAMICO_SECRET` en Render | **Hecho** con la release 4 | Santiago | — |
-| 8 | Prueba de humo en producción y congelar producción hasta la sustentación | Programada para el lunes 2026-11-30 a las 7:00 a. m. | Luis | — |
+| 8 | Prueba de humo en producción y congelar producción hasta la sustentación | **Hecha** el 2026-11-30 (`docs/evidencias/prueba-humo-2026-11-30.md`). Producción queda congelada hasta la sustentación, salvo la release 5 (#147) con los arreglos del panel que pidió esa prueba | Luis | — |
 
 **Ítem 14 (linter):** ESLint corre en el CI sin errores en el backend y el panel (#130, `docs/evidencias/t6-linter.md`).
 
@@ -96,8 +96,9 @@ RQNF-16 tuvo seis revisiones independientes en su PR (#108), la última sin bloq
 | Prioridad | Qué pasa a T7 | Por qué (evidencia) | Ítem de la lista T7 |
 |---|---|---|---|
 | P1 | Despliegue confiable: despliegue automático de Render, servicio que no se duerma y horas gratuitas de Render (750 al mes) | #115 (Render no desplegó el release 2), issue #13 (plan gratuito, se duerme a los 15 minutos), `rqnf-02-disponibilidad.md` («Pendiente para completar D3», punto 3) | 5, 6 |
-| P1 | Pendientes de seguridad: clave del QR con valor por defecto (A5), vigencia del token de 24 h en Render, cuentas de los gimnasios de ejemplo y la revocación de la contraseña de aplicación de Gmail que quedó en el historial (la `JWT_SECRET` ya se cambió) | Detalle y ubicación en `docs/cierre/deuda-tecnica.md` | 3 |
-| P1 | Subir a producción lo que quedó en `develop` después de la release 4 (el arreglo del #98, #141), con su prueba de humo | Producción congelada hasta la sustentación | 5 |
+| P1 | Pendientes de seguridad: clave del QR con valor por defecto (A5), vigencia del token de 24 h en Render, cuentas de los gimnasios de ejemplo y la revocación de la contraseña de aplicación de Gmail que quedó en el historial (la `JWT_SECRET` ya se cambió); además, cabeceras de seguridad que faltan: el panel se puede mostrar dentro de otra página (no envía `X-Frame-Options` ni CSP) y la API anuncia `x-powered-by: Express` (prueba de humo del 2026-11-30) | Detalle y ubicación en `docs/cierre/deuda-tecnica.md` | 3 |
+| P1 | Subir a producción lo que quedó en `develop` después de la release 4 (el arreglo del #98, #141), con su prueba de humo | Va en la release 5 (#147) con los arreglos del panel de la prueba de humo (#146) | 5 |
+| P1 | Hallazgos del servidor en la prueba de humo del 2026-11-30: fechas calculadas en hora UTC (de 7 p. m. a medianoche el servidor toma el día siguiente: un plan que vence ese día sale vencido en Check-in y en Miembros), token del miembro de 30 días que no se vuelve a revisar contra la base (un miembro desactivado sigue viendo la app), un celular repetido en varios miembros (la app entra con el más antiguo), «En riesgo» que cuenta miembros nuevos y congelados, y «Asistencia hoy» que cuenta entradas y no personas | Prueba de humo del 2026-11-30; los arreglos del panel que encontró van en el #146 | 5 |
 | P2 | Errores de la BD que se responden como 503 «intenta de nuevo» (#99), invitación con un correo de otro gimnasio (M21) y mensaje de campaña que puede repetirse si la base no vuelve a tiempo (B14) | El #99 tiene su arreglo en los PR #142 y #143, abiertos y pendientes de revisión; el #142 también arregla en parte M21 | 1, 11 |
 | P2 | Documentos que T7 pide y hoy no existen: plan de implantación (migración, respaldo, contingencia), manual técnico, manual de usuario con capturas del sistema desplegado, plan de capacitación con ≥5 pruebas de aceptación, plan de mantenimiento, estándar de calidad (ISO 25010 u otro) y hoja de ruta a la etapa productiva | Lista T7, ítems 4, 7, 8, 12, 13, 14 y 17 | 4, 7, 8, 12, 13, 14, 17 |
 | P2 | Historias a medias (HU-04, HU-20, HU-25, HU-34, HU-36, HU-37, HU-46, HU-49 y HU-52) y sin hacer (HU-33, HU-35, HU-38, HU-43, HU-44, HU-47, HU-48, HU-51 y HU-53): decidir cuáles se terminan y cuáles salen del alcance | El tablero de Azure y los Excel del backlog se actualizaron el 2026-11-24: 35 de 53 historias se pueden usar (66,0 %); `docs/cierre/estado-historias.md` | 2 |
@@ -107,6 +108,7 @@ RQNF-16 tuvo seis revisiones independientes en su PR (#108), la última sin bloq
 | P3 | Otros horarios de contacto a pedido del miembro (Ley 2300, art. 3) | No implementado (`rqnf-16-ley-2300.md`, «Límites y riesgos») | — |
 | P3 | Etiquetas de comportamiento del miembro (HU-47 y HU-48) | El segmento ETIQUETA existe en la base pero la aplicación no tiene etiquetas (`docs/evidencias/rqf-10-12-qr-dinamico.md:58`) | 2 |
 | P3 | Notificaciones push en la app | La bandeja se actualiza al abrir la app (matriz, fila RQF-12) | — |
+| P3 | Hallazgos de la app del miembro en la prueba de humo del 2026-11-30: hora de los ingresos con 5 horas de diferencia, nombre del gimnasio que no aparece, perfil con «—» en datos guardados, membresía congelada que se ve «al día», campo «Código o NIT del gimnasio» que el servidor no usa y textos sin tilde; y el pago en línea del plan del gimnasio («Activar plan»), que no está construido; y detalles del panel: una campaña sin envíos queda como «ENVIADA», el campo «Días de prueba» de Configuración no se usa (la prueba gratis es de 14 días) y recepción ve botones que la API no le deja usar | Prueba de humo del 2026-11-30 | — |
 
 **Responsables y fechas:** se reparten al planear T7; en T6 no se fijaron. Como punto de partida, cada fila la toma el dueño del área en `docs/plan-trabajo.md`: Render y Vercel, Santiago; las pruebas y los defectos, Daniel; el panel, las releases y la matriz de requisitos, Luis.
 
@@ -129,4 +131,4 @@ Dos pendientes más, que se registran aquí:
 - **Render gratuito:** se duerme tras 15 minutos sin tráfico; UptimeRobot lo mantiene despierto, pero eso gasta casi todas las horas gratuitas del mes (`rqnf-02-disponibilidad.md`).
 - **Producción congelada:** después de la prueba de humo del 2026-11-30 no se sube nada a `main` hasta la sustentación, salvo un arreglo que esa prueba pida. Plan B para la demo: un video grabado de la demo y la versión local con Docker.
 - **Dos pruebas del panel son inestables** (B22 en la deuda técnica): pueden poner el CI en rojo sin que cambie el código.
-- **Bootcamp de pruebas:** las partes de Daniel de la semana 2 a la 8 las cubrió Luis (#91, #93, #96, según `docs/matriz-rotacion.md`). Daniel entregó los documentos de pruebas de T6 (#118, #124) y, en la última semana, la sesión P3, la verificación de #88, #89 y #111 (#140), el arreglo del #98 (#141) y su registro (#144). En la sustentación el instructor puede preguntarle a cualquiera por cualquier test (`docs/plan-pruebas-bootcamp.md`).
+- **Bootcamp de pruebas:** el reparto por semanas está en `docs/matriz-rotacion.md`. Daniel entregó los documentos de pruebas de T6 (#118, #124) y, en la última semana, la sesión P3, la verificación de #88, #89 y #111 (#140), el arreglo del #98 (#141) y su registro (#144).

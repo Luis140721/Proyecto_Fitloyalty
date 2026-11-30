@@ -12,6 +12,7 @@
 | [`evidencias/`](evidencias/) | Evidencias de los requisitos no funcionales (cobertura, disponibilidad, navegadores, usabilidad) |
 | [`pruebas/`](pruebas/README.md) | Proceso de pruebas de T6: plan, matriz de casos, colección Postman, reporte de ejecución y defectos |
 | [`decisiones/`](decisiones/) | Decisiones de arquitectura (ADR): [`0001-qr-dinamico-del-miembro.md`](decisiones/0001-qr-dinamico-del-miembro.md) |
+| [`entrega-t6/`](entrega-t6/) | **Entrega de T6:** el [informe de cierre en PDF](../Documentación/Informe%20de%20Cierre%20T6%20FitLoyalty.pdf), con los 15 ítems de la lista de chequeo y sus evidencias, y la [presentación](../Documentación/Presentación%20T6%20FitLoyalty.pdf); los scripts que los generan |
 | [`cierre/`](cierre/) | Cierre de T6: [visión T6 → T7](cierre/vision-cierre-t6-t7.md), [retrospectivas](cierre/retrospectivas.md), [estado de las historias](cierre/estado-historias.md) y [deuda técnica con la reflexión de los 4 backends](cierre/deuda-tecnica.md) |
 | [`archivo/`](archivo/) | Versiones anteriores que se conservan por historia |
 
@@ -26,4 +27,4 @@
 | [`Proyecto FitLoyalty - requisitos actualizados.docx`](Proyecto%20FitLoyalty%20-%20requisitos%20actualizados.docx) | Documento del proyecto con los requisitos y su estado |
 | [`kanban-testing.md`](kanban-testing.md) | Tablero de pruebas |
 
-Los documentos del proyecto original (backlog, casos de uso, estimación de costos, propuesta técnica) siguen en [`../Documentación/`](../Documentación/).
+Los documentos oficiales (backlog, casos de uso, estimación de costos, propuesta técnica y, desde T6, el informe de cierre y la presentación) están en [`../Documentación/`](../Documentación/).
