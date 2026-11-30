@@ -18,21 +18,20 @@ con un día más.
 | D-03 | [#87](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/87) | Dos altas simultáneas pueden crear dos miembros con el mismo documento (en el esquema de migraciones el índice `(id_gimnasio, documento)` no es único; en ConsultasDB sí) | Revisión de código | Alta | ✅ Verificado (cerrado el 2026-11-25 por el PR; verificado el 2026-11-29) | PR #137 (`e4da07a`); prueba `integracion/miembro-duplicado.test.js` |
 | D-04 | [#95](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/95) | Si falla el INSERT del plan, el miembro queda guardado sin plan | Prueba de valores límite (`referencia_pago`, `valor_total`) | Alta | ✅ Verificado (cerrado el 2026-11-23) | Transacción del PR #102; prueba nueva `alta-miembro-atomica.test.js` |
 | D-05 | [#89](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/89) | La app del miembro deja guardar textos más largos que sus columnas y responde 503 | Prueba de valores límite | Media | ✅ Verificado (cerrado el 2026-11-29) | PR #129 (`f60c64d`) |
-| D-06 | [#98](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/98) | Un corte de red al comprobar la sesión manda al login aunque el token siga vigente | Revisión de código | Media | 🟡 En corrección | PR #141 (en revisión) |
+| D-06 | [#98](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/98) | Un corte de red al comprobar la sesión manda al login aunque el token siga vigente | E2E (`auth.setup.js`, revisión del #79) | Media | ✅ Verificado por Santiago (cerrado el 2026-11-29) | PR #141 (`22d3272`) |
 | D-07 | [#99](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/99) | Cualquier error de la BD se responde 503 `DB_UNREACHABLE` y esconde la causa real | Revisión de código | Media | 🟡 En corrección | PR #142 y #143 (en revisión) |
 | D-08 | [#111](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/111) | Un WhatsApp de campaña enviado queda como FALLIDO si falla guardar su constancia | Revisión de código | Media | ✅ Verificado (cerrado el 2026-11-29) | PR #128 (`23af072`) y ajustes del #134 (`b817d2b`) |
 | D-09 | [#88](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/88) | Los hitos muestran el error de validación en inglés; un id no numérico da 503 | Prueba de valores límite | Baja | ✅ Verificado (cerrado el 2026-11-29) | PR #127 (`0db3592`) |
 | D-10 | [#117](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/117) | Alta de miembro con nombre de 101 caracteres responde 503 en vez de 400 en `develop` | **Postman CP-12** (2026-11-22) | Media | ✅ Verificado (cerrado el 2026-11-23) | PR #83 (Santiago), corregido el 2026-11-19 y fusionado el 2026-11-23 |
 
-**Totales:** 10 defectos · 8 verificados y cerrados · 2 en corrección · ninguno de
+**Totales:** 10 defectos · 9 verificados y cerrados · 1 en corrección · ninguno de
 severidad crítica.
 
-**En corrección:** D-06 (#98, PR #141) y D-07 (#99, PR #142 y #143), los dos de
-severidad media. Sus issues siguen abiertos hasta que pruebas verifique los arreglos
-en `develop`.
+**En corrección:** D-07 (#99, PR #142 y #143), de severidad media. Su issue sigue
+abierto hasta que se verifique el arreglo en `develop`.
 
 Los arreglos de D-03, D-05, D-08 y D-09 están en `develop` desde el 2026-11-25.
-Llegan a producción con la release 4 (`develop` → `main`, PR #136).
+Llegaron a producción con la release 4 (#136, 2026-11-29).
 
 Defectos anteriores corregidos con PR pero sin issue (historial, no cuentan en
 los totales): #55 (fecha de nacimiento vacía al editar), #56 (el ingreso por
@@ -52,7 +51,9 @@ regresión copiada del commit que corrige.
 Después vienen dos verificaciones de arreglos que ya existían cuando se
 probaron: la del #83 (D-10) y la del #102 (D-04). Al final, los
 [ciclos 3 a 6](#ciclos-3-a-6--arreglos-del-2026-11-25-d-03-d-05-d-08-y-d-09)
-verifican con el mismo método los arreglos del 2026-11-25.
+verifican con el mismo método los arreglos del 2026-11-25, y la última sección
+recoge la [verificación de D-06](#verificación-del-arreglo-del-141--d-06-98-sesión-sin-comprobar),
+que hizo otra persona porque el arreglo era de Daniel.
 
 ### Ciclo 1 — D-02 (#80): check-in duplicado por concurrencia
 
@@ -125,3 +126,18 @@ integración, contra PostgreSQL 16 en el contenedor `db-test`
 
 Con esta evidencia se cerraron el #88, el #89 y el #111 el 2026-11-29. El #87
 ya lo había cerrado el PR #137 al fusionarse; aquí queda su verificación.
+
+### Verificación del arreglo del #141 — D-06 (#98): sesión sin comprobar
+
+El arreglo lo hizo Daniel, así que lo verificó otra persona: Santiago, el
+2026-11-29 a las 23:21, sobre `develop` (`22d3272`, PR #141 fusionado con
+«Squash and merge» a las 22:39).
+
+- ✅ `AuthContext.test.jsx` y `ProtectedRoute.test.jsx`: 34 de 34.
+- ✅ En la app, con el frontend local sin backend y un token guardado: al abrir
+  `/admin/dashboard` se queda en esa ruta con el aviso «No pudimos comprobar tu
+  sesión…», «Reintentar» y el enlace al inicio de sesión. Al pulsar Reintentar
+  sin red sigue el aviso, el token se conserva y no manda al login.
+
+Queda pendiente, aparte, el E2E con `page.route` que proponía el issue. El
+arreglo está en `develop`; llega a producción con la siguiente release.
