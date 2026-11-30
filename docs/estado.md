@@ -1,11 +1,24 @@
 # Estado: avance real de requisitos
 
-- **Fecha:** 2026-11-24 (actualizaciones tras las fusiones en `develop` del 18, el 19, el 20, el 25 y el 27 de octubre y el 13, el 14, el 20, el 21, el 22, el 23 y el 24 de noviembre; la medición inicial fue el 2026-10-16)
-- **Rama:** `docs/avance-2026-11-23` (PR hacia `develop`). Las anteriores fueron `docs/avance-2026-11-21` (PR #107), `docs/avance-2026-11-20-legal` (PR #103), `docs/avance-2026-11-14` (PR #74), `docs/avance-2026-11-06` (PR #70), `docs/avance-2026-10-18` (PR #20), `docs/avance-2026-10-19` (PR #25), `docs/avance-2026-10-19-b` (PR #29), `docs/avance-2026-10-20` (PR #35) y `docs/avance-2026-10-25` (PR #44); la medición inicial se hizo en `docs/avance-requisitos` (PR #6, ya en `main`).
-- **Código verificado:** `develop` @ `9fb3f7b` para la actualización del 2026-11-23 y para todas las citas archivo:línea de `docs/matriz-requisitos.md`, que se auditaron otra vez ese día (la fila de RQF-17 y las evidencias EV-26 y EV-27 citan `develop` @ `902c8fa`, con el #120); las secciones anteriores citan el commit de su fecha. El resto, `main` @ `54b19fa`. El PR #5 (`8acab31`) solo agregó `CONTRIBUTING.md` y el check de nombre de rama al CI (sin cambios en el código de la app); se fusionó en esta rama y es la base de la evidencia del CI.
+- **Fecha:** 2026-11-29 (actualizaciones tras las fusiones en `develop` del 18, el 19, el 20, el 25 y el 27 de octubre y el 13, el 14, el 20, el 21, el 22, el 23, el 24 y el 29 de noviembre; la medición inicial fue el 2026-10-16)
+- **Rama:** `docs/t6-cierre` (PR hacia `develop`). Las anteriores fueron `docs/avance-2026-11-23`, `docs/avance-2026-11-21` (PR #107), `docs/avance-2026-11-20-legal` (PR #103), `docs/avance-2026-11-14` (PR #74), `docs/avance-2026-11-06` (PR #70), `docs/avance-2026-10-18` (PR #20), `docs/avance-2026-10-19` (PR #25), `docs/avance-2026-10-19-b` (PR #29), `docs/avance-2026-10-20` (PR #35) y `docs/avance-2026-10-25` (PR #44); la medición inicial se hizo en `docs/avance-requisitos` (PR #6, ya en `main`).
+- **Código verificado:** `develop` @ `5119059` y `main` @ `eb39adb` (release 4) para la actualización del 2026-11-29; `develop` @ `9fb3f7b` para la actualización del 2026-11-23 y para todas las citas archivo:línea de `docs/matriz-requisitos.md`, que se auditaron otra vez ese día (la fila de RQF-17 y las evidencias EV-26 y EV-27 citan `develop` @ `902c8fa`, con el #120); las secciones anteriores citan el commit de su fecha. El resto, `main` @ `54b19fa`. El PR #5 (`8acab31`) solo agregó `CONTRIBUTING.md` y el check de nombre de rama al CI (sin cambios en el código de la app); se fusionó en esta rama y es la base de la evidencia del CI.
 - **Base de la documentación:** por decisión de Luis, los archivos de Santiago del PR #4 (`docs/borrador-matriz-requisitos` @ `00cdcdb`), verificados y corregidos aquí.
 - **Copias de seguridad:** los originales de `Documentación/` están en `54b19fa` y los archivos de Santiago sin corregir en el commit `5db4e2a` de esta rama (o en `00cdcdb`). Ejemplo: `git show 00cdcdb:docs/avance-requisitos.xlsx > copia.xlsx`.
 - **Responsable de esta tarea:** agente ejecutor (Claude de Luis). Solo documentación y Excel; el reparto de las implementaciones está en `docs/plan-trabajo.md`.
+
+## Actualización del 2026-11-29
+
+**El avance llega a 100 % (40/40): RF 100,0 % y RNF 100,0 %.** Se marcan los dos RNF que quedaban en Parcial, con su evidencia completa.
+
+| Req. | Antes | Ahora | PR | Evidencia y motivo |
+|---|---|---|---|---|
+| RQNF-04 | Parcial | **Implementado** | #53 (protocolo de Daniel) y esta rama | Tres personas sin formación técnica registraron el ingreso de un miembro con su documento, en producción y con documentos de prueba (1000000001 a 1000000003): las tres en 2 interacciones según la regla del protocolo, en 45,07 s, 18 s y 40 s, sin pedir ayuda y con el método MANUAL. `docs/evidencias/rqnf-04-usabilidad.md`, con las diferencias frente al protocolo. |
+| RQNF-02 | Parcial | **Implementado** | Esta rama | Del lunes 2026-11-23 al domingo 2026-11-29, UptimeRobot no registró ninguna caída entre las 5:00 y las 22:00: 0 minutos caídos de 7.140 (100 %; el máximo permitido era 71 minutos y 24 segundos). La única caída del monitor fue su primera comprobación, el domingo 22 a las 23:31, fuera de la semana y del horario. `docs/evidencias/rqnf-02-disponibilidad.md`, sección «Reporte de la semana del 23 al 29 de noviembre»; datos en `docs/evidencias/rqnf-02-uptimerobot-2026-11-29.json`. |
+
+- **Release 4 en producción.** El #136 se fusionó en `main` el 2026-11-29 a las 22:01 (`eb39adb`) y Santiago lo desplegó en Render esa noche, con `QR_DINAMICO_SECRET` y una `JWT_SECRET` nuevas; las migraciones 017, 018 y 021 quedaron aplicadas. Comprobado desde afuera a las 23:30: `/api/health` responde con la base conectada, `/api/baja/x` responde `ENLACE_INVALIDO` y `POST /api/admin/campanas/1/reintentar` responde 401 (dos rutas que solo existen desde la release 4). Con esto, RQNF-16 también está en producción.
+- **Defectos:** 10 registrados, 9 verificados y cerrados; el #99 sigue en corrección (#142 y #143, abiertos y pendientes de revisión). El #98 lo corrigió Daniel en el #141 (en `develop`) y lo verificó Santiago (#144).
+- **Después de la prueba de humo del 2026-11-30, producción queda congelada** hasta la sustentación del 2026-12-01: solo entra un arreglo si esa prueba lo pide.
 
 ## Actualización del 2026-11-23
 
@@ -183,16 +196,16 @@ Solo se marcó lo que está fusionado en `develop` y revisado por el verificador
 
 | Alcance | RF | RNF | Global |
 |---|---:|---:|---:|
-| **Final (RQF-01..22, RQNF-01..18)** | 100,0 % (22 puntos de 22) | 94,4 % (17 puntos de 18) | **97,5 % (39 puntos de 40)** |
-| Solo original del docx (RQF-01..12, RQNF-01..08) | 100,0 % (12 puntos de 12) | 87,5 % (7 puntos de 8) | 95,0 % (19 puntos de 20) |
+| **Final (RQF-01..22, RQNF-01..18)** | 100,0 % (22 puntos de 22) | 100,0 % (18 puntos de 18) | **100,0 % (40 puntos de 40)** |
+| Solo original del docx (RQF-01..12, RQNF-01..08) | 100,0 % (12 puntos de 12) | 100,0 % (8 puntos de 8) | 100,0 % (20 puntos de 20) |
 
-Fórmula: (implementados + 0,5 × parciales) / total; los puntos son esa suma. El 2026-10-16 el avance era 62,2 % (23/37, la cifra conciliada con el verificador); RQF-22 suma 1 punto, y RQNF-05, RQF-07, RQF-02 y RQF-01 medio cada uno; el 2026-10-19 RQF-09 resta medio (issue #24) y RQNF-10 y RQF-06 suman medio cada uno; el 2026-10-20 RQF-11 suma 1 punto y RQF-14, RQF-13, RQF-04 y RQNF-07 medio cada uno; el 2026-10-25 RQNF-01 y RQNF-15 suman 1 punto cada uno y RQF-08 y RQNF-09 medio cada uno. El 2026-11-14, RQF-09 y RQNF-06 suman medio punto cada uno. El 2026-11-20 entran RQNF-16, RQNF-17 y RQNF-18 (el total pasa a 40) y RQNF-17 y RQNF-18 suman un punto cada uno. El 2026-11-21, RQF-10 y RQF-12 suman un punto cada uno. El 2026-11-23, RQNF-16 suma un punto (como es un requisito nuevo, el alcance original no cambia por él) y RQNF-02, del alcance original, suma medio punto con el primer día operativo medido. **La meta del Excel es el 90 % (decisión de Luis del 2026-10-25): con 40 requisitos son 36 puntos y ya se supera, con 39.** La del 80 % pedida para la entrega (32 puntos con 40 requisitos) ya está superada; ver la hoja «Trabajo pendiente». El PR #4 decía 80,5 % porque daba por implementados requisitos que el código no respalda y contaba aparte funciones que repetían otras (ver «Correcciones»).
+Fórmula: (implementados + 0,5 × parciales) / total; los puntos son esa suma. El 2026-10-16 el avance era 62,2 % (23/37, la cifra conciliada con el verificador); RQF-22 suma 1 punto, y RQNF-05, RQF-07, RQF-02 y RQF-01 medio cada uno; el 2026-10-19 RQF-09 resta medio (issue #24) y RQNF-10 y RQF-06 suman medio cada uno; el 2026-10-20 RQF-11 suma 1 punto y RQF-14, RQF-13, RQF-04 y RQNF-07 medio cada uno; el 2026-10-25 RQNF-01 y RQNF-15 suman 1 punto cada uno y RQF-08 y RQNF-09 medio cada uno. El 2026-11-14, RQF-09 y RQNF-06 suman medio punto cada uno. El 2026-11-20 entran RQNF-16, RQNF-17 y RQNF-18 (el total pasa a 40) y RQNF-17 y RQNF-18 suman un punto cada uno. El 2026-11-21, RQF-10 y RQF-12 suman un punto cada uno. El 2026-11-23, RQNF-16 suma un punto (como es un requisito nuevo, el alcance original no cambia por él) y RQNF-02, del alcance original, suma medio punto con el primer día operativo medido. **La meta del Excel es el 90 % (decisión de Luis del 2026-10-25): con 40 requisitos son 36 puntos y ya se supera, con 40.** El 2026-11-29, RQNF-04 y RQNF-02 suman medio punto cada uno y el avance llega a 40 de 40. La del 80 % pedida para la entrega (32 puntos con 40 requisitos) ya está superada; ver la hoja «Trabajo pendiente». El PR #4 decía 80,5 % porque daba por implementados requisitos que el código no respalda y contaba aparte funciones que repetían otras (ver «Correcciones»).
 
 **Decisión de Luis aplicada (2026-10-16):** se retiraron RQF-23 (repetía RQF-08), RQF-24 (repetía RQF-05) y RQF-25 (repetía RQF-03 y es un defecto de seguridad), y RQF-26 (editar el perfil) se fusionó en RQF-15. La numeración queda consecutiva, sin renumerar. Con los cuatro, el avance habría sido 63,4 % (26 puntos de 41).
 
 **Ruta al 100 %** (hoja «Trabajo pendiente», en el mismo orden):
-- RQNF-04: las 3 sesiones con participantes → 98,8 %.
-- RQNF-02: 7 días seguidos (de lunes a domingo) al 99 % o más pasa a Implementado → 100 %. Se mide por minutos caídos según el registro de UptimeRobot: como máximo 71 minutos y 24 segundos caídos en el horario de la semana. (El paso a Parcial con el primer día medido se cumplió el 2026-11-23.)
+- RQNF-04: las 3 sesiones con participantes → 98,8 %. **Hecho el 2026-11-29.**
+- RQNF-02: 7 días seguidos (de lunes a domingo) al 99 % o más pasa a Implementado → 100 %. **Hecho el 2026-11-29.** Se mide por minutos caídos según el registro de UptimeRobot: como máximo 71 minutos y 24 segundos caídos en el horario de la semana. (El paso a Parcial con el primer día medido se cumplió el 2026-11-23.)
 
 ## Qué se hizo
 
@@ -322,13 +335,13 @@ Ajustes de redacción:
 - **Rendimiento:** si el QR no coincide directo, `checkin.js:83-101` descifra en memoria los QR de todos los miembros del gimnasio. **Mejorado en el PR #11:** la clave se deriva una sola vez y queda un descifrado AES por miembro.
 - **Código muerto:** `frontend/src/pages/DashboardUsuario.jsx` no tiene ruta en `App.jsx`.
 - **Comentarios desactualizados:** dicen «trial de 7 días» cuando el valor es 14 (`auth.js:6, :98`, `trial.js:7`).
-- **Pendiente de evidencia:** no se construyó la imagen Docker (RQNF-08), porque Docker Desktop estaba apagado.
+- **Pendiente de evidencia:** no se construyó la imagen Docker (RQNF-08), porque Docker Desktop estaba apagado. Resuelto el 2026-11-26: `docs/evidencias/rqnf-08-portabilidad.md`.
 - **Otros Excel de `Documentación/`** (Product Backlog, Matriz de priorización, Cálculo de horas) llegan hasta HU-53; no incluyen HU-54..66.
 
 ## Cómo verificar
 
 - **Porcentajes:** `docs/avance-requisitos.xlsx` → Resumen. Todo son fórmulas sobre las hojas RF y RNF.
-- **Evidencias:** hoja Evidencias, con la ruta del archivo y la línea. Todas las filas que citan archivo y línea están fechadas el 2026-11-23 y citan `develop` @ `9fb3f7b`. Las 7 filas con fecha anterior no citan línea, y su fecha indica el commit: las del 2026-10-18 citan `develop` @ `1ddcb24` o, las de RQF-01, RQF-02, RQF-04, RQF-07 y RQF-22, `develop` @ `f3d323c` o `bdf987b`; las del 2026-10-19, `develop` @ `dcda269` (RQF-09, con el issue #24) o `66186d7` (RQNF-10 y RQF-06). Las filas fechadas el 2026-11-06 citan `develop` @ `a9f7ce1`; las del 2026-11-14, `develop` @ `b780cc9`, las del 2026-11-20, `develop` @ `907af1a`, y las del 2026-11-21, `develop` @ `f41fa7e`. La verificación inicial fue en `main` @ `54b19fa`.
+- **Evidencias:** hoja Evidencias, con la ruta del archivo y la línea. Todas las filas que citan archivo y línea están fechadas el 2026-11-23 y citan `develop` @ `9fb3f7b`, salvo EV-35 y EV-37, que se actualizaron el 2026-11-29 con la semana de disponibilidad y las sesiones de usabilidad. Las 7 filas con fecha anterior no citan línea, y su fecha indica el commit: las del 2026-10-18 citan `develop` @ `1ddcb24` o, las de RQF-01, RQF-02, RQF-04, RQF-07 y RQF-22, `develop` @ `f3d323c` o `bdf987b`; las del 2026-10-19, `develop` @ `dcda269` (RQF-09, con el issue #24) o `66186d7` (RQNF-10 y RQF-06). Las filas fechadas el 2026-11-06 citan `develop` @ `a9f7ce1`; las del 2026-11-14, `develop` @ `b780cc9`, las del 2026-11-20, `develop` @ `907af1a`, y las del 2026-11-21, `develop` @ `f41fa7e`. La verificación inicial fue en `main` @ `54b19fa`.
 - **Documento:** `docs/Proyecto FitLoyalty - requisitos actualizados.docx`, tablas 5 y 6.
 - **Cobertura:** `docs/evidencias/cobertura-backend-2026-10-16.txt`.
 - **CI:** pestaña Actions del repositorio (ejecución exitosa en `main` 8acab31). Desde el bootcamp, las pruebas corren en el workflow `tests` (`.github/workflows/tests.yml`); la corrida sobre `develop` @ `9fb3f7b` es la 45297554190.
