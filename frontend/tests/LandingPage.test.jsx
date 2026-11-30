@@ -98,9 +98,22 @@ describe('LandingPage: el contenido que decide la compra', () => {
     expect(gimnasio).toHaveClass('featured');
     expect(prueba).not.toHaveClass('featured');
     expect(within(gimnasio).getByText('Recomendado')).toBeInTheDocument();
-    expect(within(prueba).getByRole('list')).toHaveTextContent('Hasta 30 miembros activos');
+    expect(within(prueba).getByRole('list')).toHaveTextContent('Todas las funciones del panel');
     expect(within(gimnasio).getByText('Miembros ilimitados')).toBeInTheDocument();
     expect(within(gimnasio).getByText('$39.900')).toBeInTheDocument();
+  });
+
+  test('should not promise automatic payments, invented figures or a testimonial', () => {
+    // Act
+    abrirLanding();
+
+    // Assert: no hay pasarela de pagos ni clientes reales (prueba de humo del 2026-11-30).
+    const texto = document.body.textContent;
+    for (const promesa of ['PSE', 'DaviPlata', 'automáticamente', '+12', '98%', 'Juan Ramírez', 'IronBox', 'renovación automática', 'entrenador']) {
+      expect(texto).not.toContain(promesa);
+    }
+    expect(screen.queryByRole('region', { name: 'Testimonio' })).not.toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Cifras medidas' })).toHaveTextContent('2 pasos');
   });
 
   test('should open the answer of a question when the user clicks it', async () => {
@@ -114,7 +127,7 @@ describe('LandingPage: el contenido que decide la compra', () => {
 
     // Assert
     expect(pregunta.closest('details')).toHaveAttribute('open');
-    expect(pregunta.closest('details')).toHaveTextContent('Con un clic en tu panel.');
+    expect(pregunta.closest('details')).toHaveTextContent('no pedimos tarjeta');
   });
 
   test.each([

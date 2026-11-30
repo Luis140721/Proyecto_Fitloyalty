@@ -6,8 +6,8 @@ import '../styles/landing.css';
 const SOLUTIONS = [
   {
     icon: 'account_balance',
-    title: 'Control Financiero',
-    text: 'Visualiza los ingresos, suscripciones activas y proyección de caja en tiempo real. Soporte nativo para moneda local (COP) y precisión de pago al centavo.',
+    title: 'Control de pagos',
+    text: 'Registra cada pago en la ficha del miembro (efectivo, transferencia o Nequi) y mira en el panel los cobros del mes y quién está al día. Todo en pesos colombianos.',
     span: 'wide',
   },
   {
@@ -19,13 +19,13 @@ const SOLUTIONS = [
   {
     icon: 'tune',
     title: 'Perfiles Detallados',
-    text: 'Información actualizada: estado de cuenta y renovación automática. Todo a un clic de distancia.',
+    text: 'Información al día: plan, vencimiento, pagos y autorizaciones de cada miembro. Todo a un clic de distancia.',
     span: 'narrow',
   },
   {
     icon: 'storefront',
-    title: 'Arquitectura Multi-Sede',
-    text: 'Pensada para crecer: gestiona múltiples ubicaciones bajo una misma cuenta madre. Reportes consolidados y permisos por rol para tu equipo de administradores.',
+    title: 'Cada gimnasio, aparte',
+    text: 'Cada gimnasio ve solo sus datos, y tu equipo entra con permisos por rol: administrador o recepción. Varias sedes bajo una misma cuenta: próximamente.',
     span: 'wide',
   },
 ];
@@ -38,9 +38,9 @@ const PAINS = [
 ];
 
 const STEPS = [
-  { num: '01', title: 'Crea tu gimnasio', text: 'En menos de 2 minutos: nombre, ciudad y método de cobro. Sin tarjeta de crédito.', time: '~ 2 min' },
-  { num: '02', title: 'Agrega tus miembros', text: 'Carga uno a uno o importa desde Excel. Cada quien recibe su QR automático.', time: '~ 5 min' },
-  { num: '03', title: 'Cobra y deja entrar', text: 'Configura tu día de cobro. Escanea códigos desde el celular o compu. Listo.', time: '~ 3 min' },
+  { num: '01', title: 'Crea tu gimnasio', text: 'En menos de 2 minutos: el nombre de tu gimnasio, tu correo y una contraseña. Sin tarjeta de crédito.', time: '~ 2 min' },
+  { num: '02', title: 'Agrega tus miembros', text: 'Regístralos uno a uno con su plan y su pago. Cada quien recibe su QR automático.', time: '~ 5 min' },
+  { num: '03', title: 'Registra pagos y entradas', text: 'Anota cada pago en la ficha y escanea el QR desde el celular o el computador. Listo.', time: '~ 3 min' },
 ];
 
 const PRICING = [
@@ -51,11 +51,11 @@ const PRICING = [
     featured: false,
     tag: 'Gratis',
     features: [
-      'Hasta 30 miembros activos',
+      'Todas las funciones del panel',
       'QR de acceso ilimitado',
-      'Cobros recurrentes en COP',
+      'Registro de pagos en COP',
       'Reportes de asistencia',
-      'Soporte por WhatsApp',
+      'App para tus miembros',
     ],
     cta: 'Empezar gratis',
     note: 'No pedimos tarjeta',
@@ -68,22 +68,22 @@ const PRICING = [
     tag: 'Recomendado',
     features: [
       'Miembros ilimitados',
-      'Roles: dueño, entrenador, recep',
+      'Roles: dueño, administrador y recepción',
       'Multi-sede (próximamente)',
-      'Reportes avanzados',
-      'Soporte prioritario',
+      'Campañas y retos para tus miembros',
+      'Exporta tus datos en CSV',
     ],
     cta: 'Probar 14 días',
-    note: 'Cancela cuando quieras',
+    note: 'Pago en línea: próximamente',
   },
 ];
 
 const FAQ = [
   { q: '¿Necesito conocimientos técnicos?', a: 'No. Si sabes mandar audios de WhatsApp, sabes usar FitLoyalty. Te guiamos paso a paso al activar tu gimnasio.' },
-  { q: '¿Cómo recibo el dinero de las mensualidades?', a: 'FitLoyalty cobra directo a tu cuenta de cobro (PSE, Nequi o DaviPlata). Nunca tocamos tu dinero.' },
-  { q: '¿Y si tengo muchos miembros?', a: 'Empieza con el plan de 14 días. Si tienes más de 30 miembros activos, te llevamos al plan Gimnasio.' },
+  { q: '¿Cómo recibo el dinero de las mensualidades?', a: 'Tus miembros te pagan como siempre: en efectivo, por transferencia o por Nequi. Tú registras el pago en su ficha y FitLoyalty te dice quién está al día y a quién le vence el plan. FitLoyalty no toca tu dinero.' },
+  { q: '¿Y si tengo muchos miembros?', a: 'Empieza con la prueba gratis de 14 días, con todas las funciones. El plan Gimnasio no tiene límite de miembros.' },
   { q: '¿Funciona en mi celular?', a: 'Sí. Funciona en cualquier celular moderno o computador con navegador. No necesitas instalar nada.' },
-  { q: '¿Cómo cancelo?', a: 'Con un clic en tu panel. Sin cláusulas, sin letra pequeña, sin perder tus datos.' },
+  { q: '¿Cómo cancelo?', a: 'Si dejas de usarlo, no te cobramos nada: no pedimos tarjeta. Y si quieres borrar tu gimnasio y sus datos, lo haces desde tu panel, confirmando tu contraseña.' },
 ];
 
 function HeroMock() {
@@ -166,10 +166,10 @@ export default function LandingPage() {
             <span>Diseñado para gimnasios pequeños de <strong>Colombia</strong></span>
           </div>
           <h1 className="hero-title">
-            El motor de tu <em>gimnasio</em>, sin enredos ni cobros a mano.
+            El motor de tu <em>gimnasio</em>, sin enredos ni listas en papel.
           </h1>
           <p className="hero-lead">
-            FitLoyalty te cobra mensualidades en COP automáticamente, le entrega un QR único a cada miembro y te
+            FitLoyalty lleva las mensualidades de tus miembros en COP, le entrega un QR único a cada uno y te
             deja saber quién está al día desde un solo panel. Piénsalo como un asistente que conoce a todos tus clientes.
           </p>
           <div className="hero-cta">
@@ -184,18 +184,18 @@ export default function LandingPage() {
           <div className="hero-cap">
             No pedimos tarjeta · Cancela cuando quieras · Listo en menos de 10 minutos
           </div>
-          <ul className="hero-proof" aria-label="Pruebas sociales">
+          <ul className="hero-proof" aria-label="Cifras medidas">
             <li>
-              <span className="hero-proof-num">+12</span>
-              gimnasios en Bogotá y Medellín ya lo usan
+              <span className="hero-proof-num">2 pasos</span>
+              para registrar un ingreso, probado con 3 personas
             </li>
             <li>
-              <span className="hero-proof-num">98%</span>
-              de los cobros llegan sin perseguir al miembro
+              <span className="hero-proof-num">13 ms</span>
+              tarda el servidor en registrar un ingreso (p95)
             </li>
             <li>
-              <span className="hero-proof-num">&lt; 1s</span>
-              tiempo promedio de check-in por QR
+              <span className="hero-proof-num">100&nbsp;%</span>
+              disponible de 5:00 a 22:00 en la semana medida
             </li>
           </ul>
         </div>
@@ -226,7 +226,7 @@ export default function LandingPage() {
           ¿Te suena conocido?
         </h2>
         <p className="section-lead">
-          Estos son los cuatro dolores que escuchamos de los dueños de gimnasio todas las semanas.
+          Estos son los cuatro problemas que más cuentan los dueños de gimnasios pequeños.
         </p>
         <div className="pain-grid">
           {PAINS.map((p, i) => (
@@ -423,20 +423,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ---------- TESTIMONIO ---------- */}
-      <section className="testimonial" aria-label="Testimonio">
-        <p className="testimonial-quote">
-          “Dejé de perseguir pagos por WhatsApp. Lo que más me gusta es ver, en un solo panel, quién paga, quién
-          vence hoy y quién abandonó.”
-        </p>
-        <div className="testimonial-author">
-          <div className="testimonial-avatar">JR</div>
-          <div className="testimonial-meta">
-            <strong>Juan Ramírez</strong>
-            <span>Dueño · IronBox Bogotá</span>
-          </div>
-        </div>
-      </section>
 
       {/* ---------- FAQ ---------- */}
       <section className="section" id="faq" aria-labelledby="faq-title">
@@ -456,7 +442,7 @@ export default function LandingPage() {
 
       {/* ---------- FINAL CTA ---------- */}
       <section className="landing-final">
-        <h2>Deja de perseguir pagos hoy mismo.</h2>
+        <h2>Ten tu gimnasio al día desde hoy.</h2>
         <p>Crea tu gimnasio gratis. Sin tarjeta. En menos de 2 minutos.</p>
         <button
           className="btn btn-primary btn-lg"
