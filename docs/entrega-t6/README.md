@@ -17,9 +17,15 @@ El informe sale de un script de esta carpeta, para que las cifras se puedan revi
 python docs/entrega-t6/informe.py
 ```
 
-Requisitos: Python 3 con `pypdf`, y Microsoft Edge o Google Chrome instalado.
+La presentación se diseñó en [Gamma](https://gamma.app) con las mismas cifras del informe y se exportó a PowerPoint y a PDF. La exportación no trae notas: las notas para quien presenta están en `notas.py`, que las agrega al `.pptx`:
 
-La presentación se diseñó en [Gamma](https://gamma.app) con las mismas cifras del informe y se exportó a PowerPoint y a PDF. Las notas para quien presenta se agregaron al `.pptx` después de exportarlo. Si cambia una cifra, se corrige en el informe y en Gamma, y se exportan de nuevo los dos archivos.
+```bash
+python docs/entrega-t6/notas.py "Documentación/Presentación T6 FitLoyalty.pptx"
+```
+
+Si cambia una cifra, se corrige en el informe, en Gamma y en `notas.py`; luego se exportan de nuevo el PDF y el `.pptx` desde Gamma y se vuelven a agregar las notas.
+
+Requisitos: Python 3 con `pypdf` y `python-pptx`, y Microsoft Edge o Google Chrome instalado.
 
 ## De dónde salen las cifras
 
