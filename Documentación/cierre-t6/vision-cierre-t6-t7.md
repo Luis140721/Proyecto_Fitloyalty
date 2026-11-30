@@ -131,4 +131,4 @@ Dos pendientes más, que se registran aquí:
 - **Render gratuito:** se duerme tras 15 minutos sin tráfico; UptimeRobot lo mantiene despierto, pero eso gasta casi todas las horas gratuitas del mes (`rqnf-02-disponibilidad.md`).
 - **Producción congelada:** después de la prueba de humo del 2026-11-30 no se sube nada a `main` hasta la sustentación, salvo un arreglo que esa prueba pida. Plan B para la demo: un video grabado de la demo y la versión local con Docker.
 - **Dos pruebas del panel son inestables** (B22 en la deuda técnica): pueden poner el CI en rojo sin que cambie el código.
-- **Bootcamp de pruebas:** el reparto por semanas está en `Documentación/pruebas/matriz-de-rotacion-de-capas.md`. Daniel entregó los documentos de pruebas de T6 (#118, #124) y, en la última semana, la sesión P3, la verificación de #88, #89 y #111 (#140), el arreglo del #98 (#141) y su registro (#144).
+- **Bootcamp de pruebas:** el reparto por semanas está en `docs/matriz-rotacion.md`. Daniel entregó los documentos de pruebas de T6 (#118, #124) y, en la última semana, la sesión P3, la verificación de #88, #89 y #111 (#140), el arreglo del #98 (#141) y su registro (#144).
