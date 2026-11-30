@@ -40,6 +40,7 @@ const pool = require('../db/db');
 const { authenticate, authorize } = require('../middleware/auth');
 const asyncHandler = require('../lib/asyncHandler');
 const { AppError } = require('../lib/errors');
+const { errorDeBd } = require('../lib/errores-bd');
 const { requireActiveTrial } = require('../lib/trial');
 const { formatZodError } = require('../lib/validators');
 const { SEGMENTOS, ETIQUETAS, ZONA, miembrosDelSegmento, diasDe } = require('../lib/segmentos');
@@ -115,7 +116,7 @@ function enBase(etiqueta, mensaje, fn) {
       console.error(`[${etiqueta}] Error:`, err.message);
       // El mensaje salio y no quedo su constancia (#111): el admin tiene que saberlo antes de reintentar.
       if (err.code === 'CONSTANCIA_NO_GUARDADA') throw new AppError(503, err.message, err.code);
-      throw new AppError(503, mensaje, 'DB_UNREACHABLE');
+      throw errorDeBd(err, mensaje);
     }
   });
 }

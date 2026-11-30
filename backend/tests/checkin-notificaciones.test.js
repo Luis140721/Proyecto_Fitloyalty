@@ -173,7 +173,7 @@ describe('POST /api/admin/checkin: registro y permisos', () => {
     preparar();
     const original = mockQuery.getMockImplementation();
     mockQuery.mockImplementation(async (sql, p) => {
-      if (/INSERT INTO checkin/i.test(sql)) throw new Error('caida');
+      if (/INSERT INTO checkin/i.test(sql)) throw Object.assign(new Error('caida'), { code: 'ECONNRESET' });
       return original(sql, p);
     });
     const r = await call('POST', '/api/admin/checkin', RECEP, { documento: '123' });
@@ -225,7 +225,7 @@ describe('GET /api/admin/checkin (historial)', () => {
   test('error de base de datos: 503', async () => {
     mockQuery.mockImplementation(async (sql) => {
       if (/FROM gimnasio/i.test(sql)) return { rows: [{ id_gimnasio: 7, activo: true, trial_ends_at: null }] };
-      throw new Error('caida');
+      throw Object.assign(new Error('caida'), { code: 'ECONNRESET' });
     });
     const r = await call('GET', '/api/admin/checkin', RECEP);
     expect(r.status).toBe(503);

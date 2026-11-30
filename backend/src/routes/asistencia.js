@@ -13,7 +13,7 @@ const express = require('express');
 const pool    = require('../db/db');
 const { authenticate, authorize } = require('../middleware/auth');
 const asyncHandler = require('../lib/asyncHandler');
-const { AppError } = require('../lib/errors');
+const { errorDeBd } = require('../lib/errores-bd');
 
 const router = express.Router();
 
@@ -56,7 +56,7 @@ router.get('/', asyncHandler(async (req, res) => {
     });
   } catch (err) {
     console.error('[GET /asistencia] Error:', err.message);
-    throw new AppError(503, 'No pudimos cargar la asistencia. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos cargar la asistencia. Intenta de nuevo.');
   }
 }));
 

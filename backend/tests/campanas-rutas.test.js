@@ -74,7 +74,7 @@ const pedir = (metodo, ruta) => request(app)[metodo](`/api${ruta}`).set('Authori
 const responder = (...reglas) => { mockReglas = reglas; };
 const filas = (rows) => () => ({ rows });
 const cambiadas = (rowCount) => () => ({ rows: [], rowCount });
-const falla = (code) => () => { const e = new Error('fallo de la BD'); if (code) e.code = code; throw e; };
+const falla = (code) => () => { const e = new Error('fallo de la BD'); e.code = code || 'ECONNRESET'; throw e; };
 /** Responde una cosa distinta en cada llamada; la ultima se repite. */
 const secuencia = (...respuestas) => {
   let i = 0;

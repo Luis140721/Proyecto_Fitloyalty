@@ -227,7 +227,7 @@ describe('GET /api/admin/dashboard/export: CSV of active members with their plan
     // Dobles: stub de la BD que falla en la consulta de miembros y spy en
     // console.error. Verifica la salida (JSON de error, no CSV) y el registro.
     // Arrange
-    mockBd = crearStub([reglaPrueba(), [/FROM miembro mb\s+INNER JOIN/, new Error('conexion perdida')]]);
+    mockBd = crearStub([reglaPrueba(), [/FROM miembro mb\s+INNER JOIN/, Object.assign(new Error('conexion perdida'), { code: 'ECONNRESET' })]]);
 
     // Act
     const r = await exportar();
@@ -338,7 +338,7 @@ describe('GET /api/admin/diagnostics (dashboard.js router)', () => {
     // Dobles: stub de la BD que falla en esa consulta de introspeccion y spy en
     // console.error. Verifica la salida (error controlado) y el registro.
     // Arrange
-    mockBd = crearStub(reglasDiagnostico({ [clave]: new Error('conexion perdida') }));
+    mockBd = crearStub(reglasDiagnostico({ [clave]: Object.assign(new Error('conexion perdida'), { code: 'ECONNRESET' }) }));
 
     // Act
     const r = await diagnosticar();
@@ -380,7 +380,7 @@ describe('GET /api/admin/dashboard: errors and defaults', () => {
     // Dobles: stub de la BD que falla en esa consulta (la primera o la ultima
     // de la ruta) y spy en console.error. Verifica la salida y el registro.
     // Arrange
-    mockBd = crearStub([reglaPrueba(), [patron, new Error('conexion perdida')], ...reglasDashboard()]);
+    mockBd = crearStub([reglaPrueba(), [patron, Object.assign(new Error('conexion perdida'), { code: 'ECONNRESET' })], ...reglasDashboard()]);
 
     // Act
     const r = await verDashboard();

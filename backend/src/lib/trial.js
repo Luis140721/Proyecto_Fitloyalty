@@ -14,6 +14,8 @@
  *     suscripcion de pago ya activa (modo "sin trial").
  */
 
+const { esErrorDeConexion } = require('./errores-bd');
+
 const TRIAL_DAYS = 14;
 
 function trialDays() {
@@ -73,7 +75,9 @@ function requireActiveTrial(pool) {
       return next();
     } catch (err) {
       console.error('[requireActiveTrial] Error:', err.message);
-      // Igual que las demas rutas cuando la base no responde: 503 con codigo.
+      // Igual que las demas rutas: 503 solo si la base no responde; cualquier
+      // otro error sigue al errorHandler (500) en vez de esconderse (#99).
+      if (!esErrorDeConexion(err)) return next(err);
       return res.status(503).json({ error: 'No pudimos verificar tu plan. Intenta de nuevo.', code: 'DB_UNREACHABLE' });
     }
   };

@@ -61,7 +61,7 @@ const pedir = (metodo, ruta) => request(app)[metodo](`/api${ruta}`).set('Authori
 
 const responder = (...reglas) => { mockReglas = reglas; };
 const filas = (rows) => () => ({ rows });
-const falla = (code) => () => { const e = new Error('fallo de la BD'); if (code) e.code = code; throw e; };
+const falla = (code) => () => { const e = new Error('fallo de la BD'); e.code = code || 'ECONNRESET'; throw e; };
 const llamadas = (patron) => mockLlamadas.filter(({ sql }) => patron.test(sql));
 /** BEGIN, COMMIT, ROLLBACK y release, en el orden en que pasaron. */
 const transacciones = () => mockLlamadas.map(({ sql }) => sql).filter((sql) => /^(BEGIN|COMMIT|ROLLBACK|release)$/.test(sql));
@@ -233,7 +233,7 @@ describe('POST /api/admin/retos/:id/cancelar: cancel a challenge', () => {
   test('should roll back, release the client and answer 503 DB_UNREACHABLE when the participations cannot be cancelled', async () => {
     // Arrange
     responder(elReto(), [/UPDATE reto SET estado = 'CANCELADO', activo = FALSE/, () => ({ rows: [], rowCount: 1 })]);
-    cancelarParticipaciones.mockRejectedValue(new Error('fallo de la BD'));
+    cancelarParticipaciones.mockRejectedValue(Object.assign(new Error('fallo de la BD'), { code: 'ECONNRESET' }));
 
     // Act
     const r = await pedir('post', '/admin/retos/9/cancelar');
