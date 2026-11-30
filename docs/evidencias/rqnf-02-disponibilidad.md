@@ -25,6 +25,11 @@ el registro sin caídas ni pausas, pero UptimeRobot no muestra cada
 comprobación, ni en la página pública ni en la cuenta (ver «Revisión en la
 cuenta de UptimeRobot»).
 
+**Estado al 2026-11-29 a las 22:00: Implementado.** La semana completa, del
+lunes 23 al domingo 29, cerró sin ninguna caída en el horario operativo: 0
+minutos caídos de 7.140 (100 %; el máximo permitido era 71 minutos y 24
+segundos). Ver «Reporte de la semana del 23 al 29 de noviembre».
+
 ## Requisito
 
 Texto de RQNF-02 en la matriz y en el documento de requisitos:
@@ -360,8 +365,13 @@ Después no hay ningún otro evento: la API siguió arriba.
 | Día (Colombia) | Minutos caídos en el horario | Disponibilidad en el horario | Estado |
 |---|---:|---:|---|
 | Lunes 2026-11-23 | 0 | **100 %** (0 minutos caídos registrados de 1.020) | Medido |
-| Martes 2026-11-24 a domingo 2026-11-29 | — | — | En medición |
-| **Semana** (7.140 minutos) | — | — | Se llena el lunes 2026-11-30 |
+| Martes 2026-11-24 | 0 | **100 %** | Medido |
+| Miércoles 2026-11-25 | 0 | **100 %** | Medido |
+| Jueves 2026-11-26 | 0 | **100 %** | Medido |
+| Viernes 2026-11-27 | 0 | **100 %** | Medido |
+| Sábado 2026-11-28 | 0 | **100 %** | Medido |
+| Domingo 2026-11-29 | 0 | **100 %** | Medido |
+| **Semana** (7.140 minutos) | **0** | **100 %** | **Implementado** (ver «Reporte de la semana del 23 al 29 de noviembre») |
 
 Con este día, RQNF-02 pasa a **Parcial** (ver el criterio de abajo).
 
@@ -444,13 +454,53 @@ pausas ni caídas, no con un conteo de comprobaciones, porque UptimeRobot no las
 muestra todas. Por el mismo motivo, la semana se mide por minutos caídos (ver
 «Criterio para la semana con UptimeRobot»).
 
+## Reporte de la semana del 23 al 29 de noviembre
+
+Datos de la página pública de estado (https://stats.uptimerobot.com/zqKSy3C8RT),
+consultados el 2026-11-29 a las 23:45 de Colombia (2026-11-30 04:45 UTC),
+después del cierre de la semana. Extracto con los campos que usa este reporte y
+sus cifras sin cambios: `docs/evidencias/rqnf-02-uptimerobot-2026-11-29.json`.
+
+**Registro de eventos.** Sigue teniendo solo tres eventos, los mismos del
+reporte del lunes 23: el inicio del monitor (domingo 22 a las 23:30), la caída
+de la primera comprobación (de 23:31:30 a 23:36:34, HTTP 503 mientras Render
+despertaba) y la vuelta. Del lunes 23 a las 5:00 al domingo 29 a las 22:00 no
+hay ningún evento: ni caídas ni pausas. El monitor sigue configurado para
+comprobar cada 5 minutos («Checked every 5 minutes»).
+
+**Cuenta de la semana** (criterio de «Criterio para la semana con UptimeRobot»):
+
+| Concepto | Valor |
+|---|---:|
+| Horario operativo de la semana (7 días × 1.020 minutos) | 7.140 minutos |
+| Minutos caídos registrados dentro del horario | 0 |
+| Disponibilidad en el horario | **100 %** |
+| Máximo permitido para el 99 % | 71 minutos y 24 segundos |
+
+**Lo que muestra UptimeRobot.** Al consultarla marcaba 100 % en los últimos 7
+días y 99,950 % en los últimos 30 (esta cifra incluye la caída del domingo 22).
+Las barras por día van por días UTC (en Colombia, de 19:00 a 19:00): la del 23
+marca 99,648 % porque incluye la caída del domingo 22 a las 23:31; las del 24
+al 29 marcan 100 %.
+
+**Despliegue de la release 4.** El domingo 29 en la noche, después de las
+22:00, se desplegó la release 4 en Render. El monitor no registró ninguna caída
+por ese despliegue, y de todos modos quedó fuera del horario y de la semana.
+
+**Límite, igual que en el reporte del lunes 23:** UptimeRobot no muestra cada
+comprobación, así que el 100 % sale del registro de eventos (sin caídas ni
+pausas) y no de contar comprobaciones (ver «Revisión en la cuenta de
+UptimeRobot»). Lo ideal son 30 días medidos; queda para T7.
+
+Con esta semana, RQNF-02 pasa a **Implementado**.
+
 ## Criterio de estado de RQNF-02
 
 | Estado | Condición |
 |---|---|
 | Pendiente | Mientras no haya un día operativo completo medido. Un monitor sin datos no demuestra disponibilidad |
-| Parcial | Al menos un día operativo completo (5:00 a 22:00) de mediciones cada 5 minutos, con el reporte lleno. También si la medición de 7 días da menos de 99 %. **Estado actual, desde el 2026-11-23** |
-| Implementado | 7 días seguidos (una semana completa de lunes a domingo) con 99 % o más del horario operativo sin caídas, según el registro de eventos de UptimeRobot: como máximo 71 minutos y 24 segundos caídos de los 7.140 de la semana (ver «Criterio para la semana con UptimeRobot»; antes del 2026-11-24 decía «unas 1.428 mediciones nominales con 99 % o más de mediciones exitosas»). Lo ideal son 30 días |
+| Parcial | Al menos un día operativo completo (5:00 a 22:00) de mediciones cada 5 minutos, con el reporte lleno. También si la medición de 7 días da menos de 99 %. Estado del 2026-11-23 al 2026-11-29 |
+| Implementado | 7 días seguidos (una semana completa de lunes a domingo) con 99 % o más del horario operativo sin caídas, según el registro de eventos de UptimeRobot: como máximo 71 minutos y 24 segundos caídos de los 7.140 de la semana (ver «Criterio para la semana con UptimeRobot»; antes del 2026-11-24 decía «unas 1.428 mediciones nominales con 99 % o más de mediciones exitosas»). Lo ideal son 30 días. **Estado actual, desde el 2026-11-29** |
 
 ## Pendiente para completar D3
 
@@ -460,9 +510,10 @@ muestra todas. Por el mismo motivo, la semana se mide por minutos caídos (ver
    ver «Monitor externo (UptimeRobot)».
 3. Confirmar con Santiago que el workspace de Render no tenga otro servicio
    gratuito que consuma las 750 horas del mes.
-4. Al cierre del período (lunes 2026-11-30), llenar el reporte con los datos
-   del monitor externo, con una fila por día de Colombia y una fila con la suma
-   de la semana, como dice «Cómo se arma el reporte».
+4. ~~Al cierre del período, llenar el reporte con los datos del monitor
+   externo, con una fila por día de Colombia y una fila con la suma de la
+   semana.~~ Hecho el 2026-11-29: ver «Reporte de la semana del 23 al 29 de
+   noviembre».
 5. Decidir si se apaga `availability-monitor.yml`, que ya no aporta evidencia.
 6. ~~Unificar cómo se mide antes del reporte de la semana.~~ Hecho el
    2026-11-24: Luis decidió medir la semana por minutos caídos según el

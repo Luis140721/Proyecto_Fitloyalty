@@ -2,14 +2,18 @@
 
 **Requisito:** RQNF-04
 
-**Responsable:** Daniel
+**Responsable:** Daniel (protocolo). Sesiones: Luis (P1), Santiago (P2) y
+Daniel (P3).
 
-**Rama:** `docs/rqnf-04-usabilidad`
+**Rama del protocolo:** `docs/rqnf-04-usabilidad` (PR #53)
 
 **Fecha de preparación:** 2026-10-26
 
-**Estado:** Protocolo y revisión del flujo preparados; las tres sesiones con
-participantes aún no se han ejecutado.
+**Fechas de las sesiones:** 2026-11-26 (P1 y P3) y 2026-11-29 (P2)
+
+**Estado: completada.** Las tres personas registraron el ingreso en 2
+interacciones, sin pedir ayuda, y el ingreso quedó como MANUAL. RQNF-04 pasa
+a **Implementado** el 2026-11-29.
 
 ## Trabajo realizado
 
@@ -24,44 +28,31 @@ participantes aún no se han ejecutado.
   para P1–P3, el conteo de interacciones y tiempo, y la limpieza entre
   sesiones.
 - Se definió no registrar nombres, contactos, imágenes, audio o video, y no
-  realizar la prueba en producción.
-
-Esta inspección confirma qué flujo se debe observar; no demuestra que una
-persona pueda completarlo en dos interacciones ni sustituye las sesiones.
-La posición separada del campo de documento respecto al campo QR y al botón
-es un aspecto que se debe observar sin orientar a los participantes.
+  realizar la prueba en producción. Lo que se hizo distinto está en
+  «Diferencias con el protocolo».
 
 ## Ejecución de sesiones
 
-Se confirmó la disponibilidad de tres voluntarios, pero no se recibieron
-mediciones observadas de las sesiones ni evidencia de que se hayan ejecutado.
-Por ello, no se atribuyen resultados a P1–P3 ni se inventan tiempos,
-interacciones, solicitudes de ayuda o confirmaciones del método guardado.
-Tampoco se modificó ni se borró ningún registro de participantes.
+**Preparación de octubre (no se usó).** El 2026-10-26 se dejó lista una base
+local aislada (`fitloyalty_d5_test_20261026`, migraciones 002–014, una cuenta
+administradora sintética y el miembro de prueba `79123456`), sin Docker porque
+no estaba disponible en el equipo. Las sesiones no se hicieron entonces.
 
-**Sesiones observadas:** ninguna; el entorno preparado no se usó con
-participantes.
+**Sesiones de noviembre.** Se hicieron en producción
+(https://fitloyalty-zeta.vercel.app), en el gimnasio de prueba del equipo, con
+tres miembros de prueba creados para esto: «Prueba Usabilidad P1», «P2» y
+«P3», con los documentos sintéticos 1000000001, 1000000002 y 1000000003 y un
+plan vigente. Desde el PR #109, producción registra como MANUAL un documento
+escrito en el campo del QR.
 
-**Preparación local:** existe la base aislada
-`fitloyalty_d5_test_20261026`, con migraciones 002–014, una cuenta
-administradora sintética y el miembro de prueba `79123456` con plan vigente.
-El backend y el frontend respondieron localmente; el scheduler y WhatsApp se
-mantuvieron deshabilitados. Esta base usa el servicio PostgreSQL local, no un
-contenedor Docker. Al revisar este estado, Docker no estaba disponible en el
-equipo, por lo que la preparación solicitada con Docker sigue pendiente y no
-se deben iniciar las sesiones hasta dejar listo ese entorno aislado. No se
-usó producción.
+| Sesión | Fecha y hora (Colombia) | Observador | Cómo se hizo |
+|---|---|---|---|
+| P1 | 2026-11-26, 20:01 | Luis | A distancia, por videollamada grabada con permiso. La persona usó su propio computador, en una ventana de incógnito, con la cuenta de administrador de Luis, y compartió solo la ventana del navegador |
+| P2 | 2026-11-29, 17:06 (ingreso guardado a las 17:05:56) | Santiago | Con la hoja de sesiones; el reporte no dice si fue presencial o a distancia |
+| P3 | 2026-11-26, 22:46 | Daniel | Con una cuenta de recepción creada para la prueba (entra directo a Check-in); el reporte no dice si fue presencial o a distancia |
 
-## Objetivo y criterio
-
-Observar a tres personas sin formación técnica mientras registran el ingreso
-de un miembro por documento, sin recibir instrucciones de interfaz. Registrar
-si completan la tarea, cuántas interacciones necesitan y cuánto tardan.
-
-El objetivo de diseño es completar la tarea en un máximo de dos interacciones:
-introducir el documento y activar «Registrar». La prueba no se considera
-aprobada hasta que tres participantes reales hayan realizado el recorrido y
-se hayan guardado sus resultados. No se asignan resultados anticipadamente.
+Las tres personas dieron su permiso, no son de sistemas y no conocían
+FitLoyalty.
 
 ## Preparación
 
@@ -87,6 +78,10 @@ se hayan guardado sus resultados. No se asignan resultados anticipadamente.
    > Una persona va a ingresar al gimnasio. Registra su ingreso usando el
    > documento de prueba **79123456**. Avísame cuando hayas terminado.
 
+   En noviembre se usó el documento de cada miembro de prueba (1000000001,
+   1000000002 o 1000000003) en vez de 79123456 (ver «Diferencias con el
+   protocolo»).
+
 3. Iniciar el cronómetro al terminar de leer la tarea. No ayudar ni señalar
    elementos. Si la persona pide ayuda, responder: «Haz lo que te parezca más
    natural»; anotar la solicitud.
@@ -107,35 +102,70 @@ estado de la aplicación con datos sintéticos.
 
 ## Resultados
 
-**Pendientes de ejecución.** Las filas son marcadores para las sesiones
-futuras; no representan sesiones ejecutadas.
-
 | Código | Sin formación técnica (sí/no) | Completó (sí/no) | Interacciones | Tiempo (s) | Ayuda solicitada | Método registrado | Observaciones |
 |---|---|---|---:|---:|---|---|---|
-| P1 | Pendiente | Pendiente | — | — | — | — | — |
-| P2 | Pendiente | Pendiente | — | — | — | — | — |
-| P3 | Pendiente | Pendiente | — | — | — | — | — |
+| P1 | Sí | Sí | 2 | 45,07 | No | MANUAL | Escribió el documento en el primer campo (el del QR) y activó «Registrar». Anotado aparte: 1 clic para poner el cursor en el campo (la ventana del navegador no era la activa por la videollamada) y 1 corrección dentro del campo (borró un cero sin querer y lo volvió a escribir) |
+| P2 | Sí | Sí | 2 | 18 | No | MANUAL | Escribió el documento y activó «Registrar». Sin observaciones |
+| P3 | Sí | Sí | 2 | 40 | No | MANUAL | Escribió el documento en «O por documento» y pulsó «Registrar»; le pareció fácil de entender. En la hoja de la sesión se anotó «Pasos: 5»; el detalle que dio el observador muestra 2 acciones de la persona, y lo demás era la respuesta del sistema |
 
 ### Cálculo y decisión
 
-- Participantes que completaron: 0 observados; faltan las tres sesiones.
-- Interacciones por participante: pendiente de ejecutar.
-- Tiempo por participante y mediana: pendiente de ejecutar.
-- Ayuda y dificultades observadas: pendiente de ejecutar.
-- Método guardado como MANUAL en las tres sesiones: pendiente de ejecutar.
+- Participantes que completaron: **3 de 3**.
+- Interacciones por participante: **2, 2 y 2**. Ninguna pasó del máximo de 2.
+- Tiempos: 45,07 s, 18 s y 40 s; **mediana de 40 s**. El de P1 lo tomó el
+  observador con un cronómetro e incluye el retraso de la videollamada y el
+  arranque y la parada a mano: en la grabación pasan unos 32 s entre el fin de
+  la lectura de la tarea y la confirmación.
+- Ayuda solicitada: ninguna.
+- Método guardado como MANUAL en las tres sesiones: sí. P1 usó el campo del QR
+  y P3 el de documento; los dos caminos quedan como MANUAL.
+- Con la regla más estricta de la hoja de sesiones, que suma 1 por «borrar y
+  volver a escribir», P1 serían 3 interacciones. Este protocolo cuenta
+  «localizar y completar el campo» como una sola y anota aparte lo demás, así
+  que son 2. Se deja anotado para que se vea la diferencia.
 
-**Veredicto:** Preparación completada; validación con usuarios no ejecutada.
-No se puede determinar si se alcanza el máximo de dos interacciones. RQNF-04
-permanece Parcial hasta observar a los tres participantes, completar esta
-tabla y analizar sus resultados.
+**Veredicto:** se cumple el criterio de RQNF-04. Tres personas sin formación
+técnica registraron el ingreso por documento en un máximo de dos
+interacciones, sin ayuda y con el método MANUAL. RQNF-04 pasa a
+**Implementado** el 2026-11-29.
+
+## Diferencias con el protocolo
+
+1. **En producción, no en Docker local.** Docker no estaba disponible en todos
+   los equipos, y producción ya tenía el #109. Se usó el gimnasio de prueba del
+   equipo, con miembros y documentos sintéticos.
+2. **P1 fue a distancia y grabada**, con el permiso de la persona, compartiendo
+   solo la ventana del navegador. Al iniciar sesión con la cuenta de
+   administrador, la persona vio unos segundos del Dashboard antes de que se
+   abriera Check-in. El número se le dictó y lo anotó en un papel.
+3. **Otro documento:** el protocolo decía 79123456, pero el campo «O por
+   documento» muestra ese mismo número como ejemplo (`CheckinPage.jsx:404`,
+   observación de Daniel). Se usaron 1000000001 a 1000000003.
+4. **Los ingresos de prueba no se borraron** entre sesiones. Cada persona usó
+   un miembro distinto, así que un ingreso no se podía confundir con otro.
+5. **P3 entró con una cuenta de recepción** creada para la prueba, porque el
+   correo de Daniel ya tenía cuenta en otro gimnasio (deuda M21 en
+   `docs/cierre/deuda-tecnica.md`).
+
+## Privacidad
+
+Las personas aparecen solo como P1, P2 y P3. La grabación de P1 y las
+capturas con datos de la sesión las guarda Luis fuera del repositorio y no se
+publican, porque muestran datos de la persona y de un tercero; se propone
+borrarlas cuando salga la nota final. En el repositorio solo quedan los
+resultados.
 
 ## Incidencias a observar
 
 - El campo de documento y el campo de QR son entradas separadas; anotar si la
-  persona encuentra el campo adecuado sin indicaciones.
+  persona encuentra el campo adecuado sin indicaciones. **Resultado:** P1
+  escribió el documento en el campo del QR (donde arranca el cursor) y P3 en
+  «O por documento»; las dos formas registraron el ingreso.
 - Verificar que la actividad reciente registre el método MANUAL cuando se usa
   un documento. Si aparece QR, conservar la observación como defecto funcional
   y avisar al responsable del archivo antes de modificar código ajeno.
+  **Resultado:** MANUAL en las tres sesiones.
 - Si una persona supera dos interacciones, no alterar ni descartar el
   resultado: registrar el recorrido observado y dejar el criterio como no
-  satisfecho.
+  satisfecho. **Resultado:** ninguna superó dos interacciones con la regla de
+  este protocolo.
