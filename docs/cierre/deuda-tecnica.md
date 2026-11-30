@@ -114,13 +114,13 @@ Para dar contexto de la tendencia; no cuenta en la tabla.
 
 ## 4. Reflexión comparativa de los 4 backends del programa
 
-> **Correspondencia con los trimestres: deducida.** No hay un documento que la fije; sale de las fechas de los repositorios y de las listas de chequeo de ergrato-dev (T3: «primer backend REST»; T4: «2.° backend REST» con React y Propuesta Técnica; T5: «3.er backend (Express)» con MongoDB; T6: «4.° backend»).
+> **Orden:** el de las fechas de cada repositorio en GitHub (abril, mayo, julio y noviembre de 2026). Las listas de chequeo de ergrato-dev piden un backend nuevo por trimestre: T3 «primer backend REST», T4 «2.° backend REST» con React y Propuesta Técnica, T5 «3.er backend (Express)» con MongoDB y T6 «4.° backend».
 >
 > **Fuentes:** de los repositorios de los bootcamps se leyeron el README y el `package.json` o el `pyproject.toml` con `gh api` (solo lectura). `Luis140721/Luis_Sanchez_3228973A` no tiene README; de ese repositorio se leyeron además `src/app.js`, `src/db.js`, un controlador y `database/schema.sql`. Lo que no aparece en esas fuentes va marcado.
 
 ### 4.1 Los cuatro backends
 
-| | 1. CDAutoAlert (T3, deducido) | 2. FitLoyalty API (T4, deducido) | 3. Acuario, bootcamp bc-expressjs (T5, deducido) | 4. AI Knowledge Assistant (T6, deducido) |
+| | 1. CDAutoAlert (abril de 2026) | 2. FitLoyalty API (desde mayo de 2026) | 3. Acuario, bootcamp bc-expressjs (julio a septiembre de 2026) | 4. AI Knowledge Assistant (noviembre de 2026) |
 |---|---|---|---|---|
 | **Repositorio** | `Luis140721/Luis_Sanchez_3228973A` (2026-04-09, 2 commits) | Este repositorio, `backend/` (primer commit 2026-05-31) | `Luis140721/bc-expressjs-acuario`, ramas `week-01` a `week-09` (2026-07-30 a 2026-09-24) | `Luis140721/ai-knowledge-assistant` (2026-11-05, 1 commit) |
 | **Responsabilidad** | CRUD de CDA, usuarios del CDA y vehículos (con fechas de vencimiento del SOAT y la tecnomecánica) | API del CRM de gimnasios: personal, miembros, membresías, check-in, retención, campañas, retos, cumplimiento legal y jobs programados; la consumen el panel React y la app Flutter | API de una tienda de acuario: peces (recurso principal), usuarios con roles y venta con descuento de stock | API de chat que valida la pregunta y la responde con un modelo de lenguaje (Anthropic, MiniMax u OpenRouter) o con una respuesta local; base para RAG en módulos siguientes |
@@ -155,14 +155,10 @@ Lo que sigue se ve en el código y los README. Lo que el equipo sintió o decidi
 
 El ítem 3 pide: «**(FINAL)** 4.° backend arranca sin errores; responsabilidad diferenciada justificada frente a los backends anteriores».
 
-FitLoyalty tiene **un solo backend** (`backend/`, Node.js + Express + PostgreSQL). En toda la historia del repositorio no hay otro servicio: ni Python, ni Java, ni MongoDB. Los cuatro backends de la sección 4 viven en repositorios distintos; solo uno de ellos es FitLoyalty, y el «4.°» por fechas sería el AI Knowledge Assistant, que no forma parte de este sistema.
+FitLoyalty tiene **un solo backend** (`backend/`, Node.js + Express + PostgreSQL). En toda la historia del repositorio no hay otro servicio: ni Python, ni Java, ni MongoDB. Los cuatro backends de la sección 4 viven en repositorios distintos; solo uno de ellos es FitLoyalty, y por fechas el cuarto es el AI Knowledge Assistant, que no forma parte de este sistema.
 
-**El riesgo:** la lista de T5 pide que cada backend nuevo sea un servicio del mismo sistema que no repita lo que ya existe. Si el jurado lee el ítem 3 así, FitLoyalty no lo cumple y no conviene presentarlo como si lo cumpliera.
-
-**Lo que sí se puede mostrar:**
+**Cómo lo presenta el equipo:** la lista de T5 describe cada backend nuevo como un servicio del mismo sistema. FitLoyalty no tiene un cuarto servicio aparte, y el equipo lo dice así. Lo que muestra es lo siguiente:
 
 - El único backend arranca sin errores: el workflow `tests` levanta la API contra PostgreSQL en la integración y en los E2E de cada PR; la imagen de Docker se construyó y arrancó desde cero el 2026-11-26 (`docs/evidencias/rqnf-08-portabilidad.md`), y la release 4 corre en Render desde el 2026-11-29.
 - Por dentro está dividido en módulos con responsabilidades separadas: un archivo de rutas por módulo en `backend/src/routes/` (autenticación, personal, miembros, check-in, tablero, configuración, notificaciones, campañas, retos, mensajes comerciales, app del miembro y contrato) y las tareas programadas en `backend/src/jobs/`. Cada módulo tiene sus pruebas. No se presentan como «backends» distintos: son partes de un mismo servicio.
 - La comparación de la sección 4 con los cuatro backends que el equipo construyó en el programa.
-
-Al 2026-11-29 no quedó por escrito una respuesta del instructor sobre cómo evalúa este ítem en un proyecto con un solo backend.

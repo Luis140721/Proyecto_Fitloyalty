@@ -68,7 +68,7 @@ RQNF-16 tuvo seis revisiones independientes en su PR (#108), la última sin bloq
 
 ## 3. Lo que se cerró antes de la entrega de T6
 
-**Fechas:** la revisión del profesor prevista para el viernes 2026-11-27 se aplazó; la sustentación es el martes 2026-12-01.
+**Sustentación:** martes 2026-12-01.
 
 | # | Qué | Estado | Responsable | Efecto en el avance |
 |---|---|---|---|---|
@@ -98,6 +98,7 @@ RQNF-16 tuvo seis revisiones independientes en su PR (#108), la última sin bloq
 | P1 | Despliegue confiable: despliegue automático de Render, servicio que no se duerma y horas gratuitas de Render (750 al mes) | #115 (Render no desplegó el release 2), issue #13 (plan gratuito, se duerme a los 15 minutos), `rqnf-02-disponibilidad.md` («Pendiente para completar D3», punto 3) | 5, 6 |
 | P1 | Pendientes de seguridad: clave del QR con valor por defecto (A5), vigencia del token de 24 h en Render, cuentas de los gimnasios de ejemplo y la revocación de la contraseña de aplicación de Gmail que quedó en el historial (la `JWT_SECRET` ya se cambió) | Detalle y ubicación en `docs/cierre/deuda-tecnica.md` | 3 |
 | P1 | Subir a producción lo que quedó en `develop` después de la release 4 (el arreglo del #98, #141), con su prueba de humo | Producción congelada hasta la sustentación | 5 |
+| P1 | Hallazgos del servidor en la prueba de humo del 2026-11-30: fechas calculadas en hora UTC (de 7 p. m. a medianoche el servidor toma el día siguiente: un plan que vence ese día sale vencido en Check-in y en Miembros), token del miembro de 30 días que no se vuelve a revisar contra la base (un miembro desactivado sigue viendo la app), un celular repetido en varios miembros (la app entra con el más antiguo), «En riesgo» que cuenta miembros nuevos y congelados, y «Asistencia hoy» que cuenta entradas y no personas | Prueba de humo del 2026-11-30; los arreglos del panel que encontró van en el #146 | 5 |
 | P2 | Errores de la BD que se responden como 503 «intenta de nuevo» (#99), invitación con un correo de otro gimnasio (M21) y mensaje de campaña que puede repetirse si la base no vuelve a tiempo (B14) | El #99 tiene su arreglo en los PR #142 y #143, abiertos y pendientes de revisión; el #142 también arregla en parte M21 | 1, 11 |
 | P2 | Documentos que T7 pide y hoy no existen: plan de implantación (migración, respaldo, contingencia), manual técnico, manual de usuario con capturas del sistema desplegado, plan de capacitación con ≥5 pruebas de aceptación, plan de mantenimiento, estándar de calidad (ISO 25010 u otro) y hoja de ruta a la etapa productiva | Lista T7, ítems 4, 7, 8, 12, 13, 14 y 17 | 4, 7, 8, 12, 13, 14, 17 |
 | P2 | Historias a medias (HU-04, HU-20, HU-25, HU-34, HU-36, HU-37, HU-46, HU-49 y HU-52) y sin hacer (HU-33, HU-35, HU-38, HU-43, HU-44, HU-47, HU-48, HU-51 y HU-53): decidir cuáles se terminan y cuáles salen del alcance | El tablero de Azure y los Excel del backlog se actualizaron el 2026-11-24: 35 de 53 historias se pueden usar (66,0 %); `docs/cierre/estado-historias.md` | 2 |
@@ -107,6 +108,7 @@ RQNF-16 tuvo seis revisiones independientes en su PR (#108), la última sin bloq
 | P3 | Otros horarios de contacto a pedido del miembro (Ley 2300, art. 3) | No implementado (`rqnf-16-ley-2300.md`, «Límites y riesgos») | — |
 | P3 | Etiquetas de comportamiento del miembro (HU-47 y HU-48) | El segmento ETIQUETA existe en la base pero la aplicación no tiene etiquetas (`docs/evidencias/rqf-10-12-qr-dinamico.md:58`) | 2 |
 | P3 | Notificaciones push en la app | La bandeja se actualiza al abrir la app (matriz, fila RQF-12) | — |
+| P3 | Hallazgos de la app del miembro en la prueba de humo del 2026-11-30: hora de los ingresos con 5 horas de diferencia, nombre del gimnasio que no aparece, perfil con «—» en datos guardados, membresía congelada que se ve «al día», campo «Código o NIT del gimnasio» que el servidor no usa y textos sin tilde; y el pago en línea del plan del gimnasio («Activar plan»), que no está construido | Prueba de humo del 2026-11-30 | — |
 
 **Responsables y fechas:** se reparten al planear T7; en T6 no se fijaron. Como punto de partida, cada fila la toma el dueño del área en `docs/plan-trabajo.md`: Render y Vercel, Santiago; las pruebas y los defectos, Daniel; el panel, las releases y la matriz de requisitos, Luis.
 
@@ -129,4 +131,4 @@ Dos pendientes más, que se registran aquí:
 - **Render gratuito:** se duerme tras 15 minutos sin tráfico; UptimeRobot lo mantiene despierto, pero eso gasta casi todas las horas gratuitas del mes (`rqnf-02-disponibilidad.md`).
 - **Producción congelada:** después de la prueba de humo del 2026-11-30 no se sube nada a `main` hasta la sustentación, salvo un arreglo que esa prueba pida. Plan B para la demo: un video grabado de la demo y la versión local con Docker.
 - **Dos pruebas del panel son inestables** (B22 en la deuda técnica): pueden poner el CI en rojo sin que cambie el código.
-- **Bootcamp de pruebas:** las partes de Daniel de la semana 2 a la 8 las cubrió Luis (#91, #93, #96, según `docs/matriz-rotacion.md`). Daniel entregó los documentos de pruebas de T6 (#118, #124) y, en la última semana, la sesión P3, la verificación de #88, #89 y #111 (#140), el arreglo del #98 (#141) y su registro (#144). En la sustentación el instructor puede preguntarle a cualquiera por cualquier test (`docs/plan-pruebas-bootcamp.md`).
+- **Bootcamp de pruebas:** el reparto por semanas está en `docs/matriz-rotacion.md`. Daniel entregó los documentos de pruebas de T6 (#118, #124) y, en la última semana, la sesión P3, la verificación de #88, #89 y #111 (#140), el arreglo del #98 (#141) y su registro (#144).
