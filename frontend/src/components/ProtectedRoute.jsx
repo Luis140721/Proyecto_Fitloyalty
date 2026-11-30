@@ -2,7 +2,7 @@ import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function ProtectedRoute({ roles, children }) {
-  const { user, loading, ready } = useAuth();
+  const { user, loading, ready, sinVerificar, reintentando, reintentarSesion } = useAuth();
   const location = useLocation();
 
   // 1) Mientras revalidamos la sesión, mostrar spinner. NUNCA redirigir a /login
@@ -13,7 +13,28 @@ export default function ProtectedRoute({ roles, children }) {
     return <div className="boot-shell"><div className="spinner" role="status" aria-label="Cargando" /></div>;
   }
 
-  // 2) Tras revalidar: si NO hay user (token inválido/expirado), a login.
+  // 2) Hay token pero /auth/me no respondió (red, 503): la sesión puede seguir
+  //    vigente. Se ofrece reintentar en vez de mandar al login y perder la
+  //    pantalla (#98).
+  if (!user && sinVerificar) {
+    return (
+      <div className="boot-shell">
+        <div className="alert alert-warning" role="alert" style={{ maxWidth: 420 }}>
+          <span className="material-symbols-outlined icon" aria-hidden="true">wifi_off</span>
+          <div>
+            <p style={{ margin: '0 0 12px' }}>
+              No pudimos comprobar tu sesión. Revisa tu conexión e intenta de nuevo.
+            </p>
+            <button type="button" className="btn btn-primary" onClick={reintentarSesion} disabled={reintentando}>
+              {reintentando ? 'Comprobando…' : 'Reintentar'}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // 3) Tras revalidar: si NO hay user (token inválido/expirado), a login.
   if (!user) {
     return <Navigate to="/login" state={{ from: location.pathname }} replace />;
   }

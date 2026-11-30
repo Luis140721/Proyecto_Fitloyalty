@@ -107,6 +107,32 @@ describe('ProtectedRoute', () => {
     expect(screen.getByText('Contenido protegido')).toBeInTheDocument();
   });
 
+  // Defecto #98: con el token guardado y /auth/me sin responder (red, 503), la
+  // persona terminaba en /login aunque su sesion siguiera vigente.
+  test('should offer to retry and not send to login when the session could not be checked', async () => {
+    // Arrange
+    const reintentarSesion = vi.fn();
+    sesion = { user: null, loading: false, ready: true, sinVerificar: true, reintentando: false, reintentarSesion };
+
+    // Act
+    abrir(['admin']);
+    screen.getByRole('button', { name: 'Reintentar' }).click();
+
+    // Assert
+    expect(screen.getByRole('alert')).toHaveTextContent('No pudimos comprobar tu sesión.');
+    expect(reintentarSesion).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText(/Pantalla de login/)).not.toBeInTheDocument();
+    expect(screen.queryByText('Contenido protegido')).not.toBeInTheDocument();
+  });
+
+  test('should disable the retry button while the session is being checked again', () => {
+    sesion = { user: null, loading: false, ready: true, sinVerificar: true, reintentando: true, reintentarSesion: vi.fn() };
+
+    abrir(['admin']);
+
+    expect(screen.getByRole('button', { name: 'Comprobando…' })).toBeDisabled();
+  });
+
   test('should keep showing the content while revalidating if the user is already known', () => {
     // loading con ready en true: es un refresco de /auth/me, no el arranque.
     sesion = { user: { id: 1, role: 'admin' }, loading: true, ready: true };

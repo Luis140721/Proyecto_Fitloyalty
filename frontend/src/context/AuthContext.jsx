@@ -82,6 +82,11 @@ export function AuthProvider({ children }) {
   const [gym, setGym]         = useState(null);
   const [loading, setLoading] = useState(true);
   const [ready, setReady]     = useState(false);
+  // Hay token guardado pero /auth/me no respondio (red, 503, tiempo agotado):
+  // no se sabe si la sesion sirve. ProtectedRoute muestra «Reintentar» en vez
+  // de mandar al login (#98).
+  const [sinVerificar, setSinVerificar] = useState(false);
+  const [reintentando, setReintentando] = useState(false);
   const { pushApiError, dismiss } = useApiError();
   // Id del aviso de "sesion cerrada" en el banner, para quitarlo al volver a entrar.
   const avisoRef = useRef(null);
@@ -96,6 +101,7 @@ export function AuthProvider({ children }) {
     guardarActividad(null);
     setUser(null);
     setGym(null);
+    setSinVerificar(false);
     if (motivo && avisoRef.current === null) {
       avisoRef.current = pushApiError(
         { status: 401, code: motivo === 'inactividad' ? 'INACTIVITY_LOGOUT' : motivo === 'desactivada' ? 'ACCOUNT_DISABLED' : 'SESSION_EXPIRED', message: AVISOS[motivo] },
@@ -104,15 +110,18 @@ export function AuthProvider({ children }) {
     }
   }, [pushApiError]);
 
-  useEffect(() => {
-    const token = getToken();
-    if (!token) {
-      setLoading(false);
-      setReady(true);
-      return;
+  /** Pregunta a /auth/me quien es el dueno del token guardado. */
+  const comprobarSesion = useCallback(() => {
+    if (!getToken()) {
+      setSinVerificar(false);
+      return Promise.resolve();
     }
-    api.get('/auth/me')
-      .then(({ data }) => { setUser(normalizeUser(data.user)); setGym(data.gym || null); })
+    return api.get('/auth/me')
+      .then(({ data }) => {
+        setUser(normalizeUser(data.user));
+        setGym(data.gym || null);
+        setSinVerificar(false);
+      })
       .catch((err) => {
         /*
          * Un fallo de red no debe cerrar la sesion: puede ser un bajon de
@@ -128,13 +137,25 @@ export function AuthProvider({ children }) {
           clearToken();
           setUser(null);
           setGym(null);
+          setSinVerificar(false);
+        } else {
+          setSinVerificar(true);
         }
-      })
-      .finally(() => {
-        setLoading(false);
-        setReady(true);
       });
   }, []);
+
+  useEffect(() => {
+    comprobarSesion().finally(() => {
+      setLoading(false);
+      setReady(true);
+    });
+  }, [comprobarSesion]);
+
+  /** El boton «Reintentar» del aviso de sesion sin comprobar (#98). */
+  const reintentarSesion = useCallback(() => {
+    setReintentando(true);
+    return comprobarSesion().finally(() => setReintentando(false));
+  }, [comprobarSesion]);
 
   // Un 401 de cualquier peticion con el token vigente (api.js) cierra la sesion.
   useEffect(() => {
@@ -191,6 +212,7 @@ export function AuthProvider({ children }) {
       // Sesion nueva: el reloj de inactividad arranca ahora.
       guardarActividad(Date.now());
       if (avisoRef.current !== null) { dismiss(avisoRef.current); avisoRef.current = null; }
+      setSinVerificar(false);
       setUser(normalizeUser(data.user));
       setGym(data.gym || null);
     }
@@ -226,7 +248,7 @@ export function AuthProvider({ children }) {
   }, [cerrarSesion]);
 
   return (
-    <AuthContext.Provider value={{ user, gym, loading, ready, login, register, acceptInvite, logout, marcarActividad, api }}>
+    <AuthContext.Provider value={{ user, gym, loading, ready, sinVerificar, reintentando, reintentarSesion, login, register, acceptInvite, logout, marcarActividad, api }}>
       {children}
     </AuthContext.Provider>
   );

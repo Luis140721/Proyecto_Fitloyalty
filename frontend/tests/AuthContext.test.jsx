@@ -106,7 +106,56 @@ describe('AuthContext: la sesion guardada al abrir la app', () => {
     expect(await screen.findByText('Sin sesión')).toBeInTheDocument();
     expect(localStorage.getItem(TOKEN_KEY)).toBe('token-guardado');
   });
+
+  // Defecto #98: sin red o con un 503, la sesion queda «sin comprobar» (no
+  // «sin sesion»), y Reintentar la recupera sin volver a iniciar sesion.
+  test.each([
+    ['there is no connection', { status: 0, code: 'NETWORK', message: 'Sin conexion', isNetwork: true }],
+    ['the server answers 503', { status: 503, code: 'DB_UNREACHABLE', message: 'Intenta de nuevo', isNetwork: false }],
+  ])('should mark the session as not checked and recover it on retry when %s', async (_caso, error) => {
+    // Arrange: /auth/me falla la primera vez y responde la segunda
+    mockGet = vi.fn()
+      .mockImplementationOnce(async () => { throw error; })
+      .mockImplementation(yo());
+    renderWithProviders(
+      <ErrorProvider><AuthProvider><SesionSinComprobar /></AuthProvider></ErrorProvider>,
+      { route: '/admin/dashboard' },
+    );
+    expect(await screen.findByText('Sesión sin comprobar')).toBeInTheDocument();
+
+    // Act
+    await act(async () => { screen.getByRole('button', { name: 'Reintentar' }).click(); });
+
+    // Assert
+    expect(await screen.findByText('Sesión de Luis (admin)')).toBeInTheDocument();
+    expect(mockGet).toHaveBeenCalledTimes(2);
+    expect(localStorage.getItem(TOKEN_KEY)).toBe('token-guardado');
+  });
+
+  test('should not mark the session as not checked when /auth/me answers 403', async () => {
+    mockGet = vi.fn(async () => { throw { status: 403, code: 'FORBIDDEN', message: 'No', isNetwork: false }; });
+
+    renderWithProviders(
+      <ErrorProvider><AuthProvider><SesionSinComprobar /></AuthProvider></ErrorProvider>,
+      { route: '/admin/dashboard' },
+    );
+
+    expect(await screen.findByText('Sin sesión')).toBeInTheDocument();
+  });
 });
+
+/** Muestra si la sesion quedo sin comprobar y ofrece reintentar (#98). */
+function SesionSinComprobar() {
+  const { user, ready, sinVerificar, reintentarSesion } = useAuth();
+  if (!ready) return <p>Revisando la sesión</p>;
+  if (user) return <p>{`Sesión de ${user.nombre} (${user.role})`}</p>;
+  return (
+    <>
+      <p>{sinVerificar ? 'Sesión sin comprobar' : 'Sin sesión'}</p>
+      <button type="button" onClick={reintentarSesion}>Reintentar</button>
+    </>
+  );
+}
 
 describe('AuthContext: el rol', () => {
   test.each([
