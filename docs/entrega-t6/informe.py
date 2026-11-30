@@ -30,6 +30,8 @@ CARP = REPO + '/tree/develop/'
 
 # Estado de la release 5 al generar el PDF. Se cambia y se vuelve a generar.
 RELEASE_5 = os.environ.get('RELEASE_5', 'en revisión en el PR #147')
+RELEASES = int(os.environ.get('RELEASES', '4'))
+RELEASES_TXT = os.environ.get('RELEASES_TXT', 'cuatro releases, la última el 29 de noviembre de 2026')
 
 
 def e(t):
@@ -163,7 +165,7 @@ DIAGRAMA = """
     <div class="flecha">→</div>
     <div class="caja central"><b>API (backend)</b><br>Node.js + Express<br><small>Render · un solo servicio dividido en módulos</small></div>
     <div class="flecha">→</div>
-    <div class="caja"><b>Base de datos</b><br>PostgreSQL 16<br><small>Neon · 22 migraciones</small></div>
+    <div class="caja"><b>Base de datos</b><br>PostgreSQL<br><small>Neon · 22 migraciones</small></div>
   </div>
   <div class="fila">
     <div class="caja"><b>App del miembro</b><br>Flutter (Android)<br><small>QR que cambia cada 30 s, plan, retos</small></div>
@@ -201,23 +203,24 @@ D4 Documentación (15 %) y D5 Calidad (15 %). El ítem 6 es una bonificación op
 # ---------------------------------------------------------------- D1
 d1 = item(1, 'Visión de cierre', '', f"""
 <p>Escribimos un documento que dice, sin adornos, qué quedó terminado en T6 y qué pasa a T7:</p>
-{ul('<b>Lo terminado:</b> los 40 requisitos por bloque, las pruebas que se corren en cada cambio y lo que está en producción (cuatro releases, la última el 29 de noviembre de 2026).',
+{ul(f'<b>Lo terminado:</b> los 40 requisitos por bloque, las pruebas que se corren en cada cambio y lo que está en producción ({RELEASES_TXT}).',
     '<b>Lo que pasa a T7, con prioridad:</b> P1 son los temas que afectan datos, seguridad u operación diaria (por ejemplo, que el servidor de Render no se despliega solo); P2, lo que pide la lista de T7 y todavía no existe (manuales, plan de implantación); P3, mejoras que el gimnasio puede esperar.',
     '<b>Lo que no se va a alcanzar y por qué</b>, y los <b>riesgos</b> para la entrega.')}
 """, [arch('docs/cierre/vision-cierre-t6-t7.md') + ' (' + pr(145) + ')'],
-    '40 de 40 requisitos implementados, 4 releases en producción y 12 pendientes para T7 ordenados por prioridad.')
+    f'40 de 40 requisitos implementados, {RELEASES} releases en producción y 14 pendientes para T7 ordenados por prioridad (4 P1, 5 P2 y 5 P3).')
 
 d2 = item(2, 'Retrospectivas con reflexión sobre las pruebas', '', f"""
 <p>Hicimos la retrospectiva de dos sprints de Azure DevOps: el <b>Sprint 8</b> (26 de octubre a 6 de noviembre de 2026) y el
-<b>Sprint 9</b> (9 al 20 de noviembre). Cada una tiene el objetivo, lo que se entregó, qué salió bien, qué salió mal, una sección
-<b>«Qué aprendimos sobre las pruebas»</b>, la opinión de los tres integrantes y las acciones acordadas, con su cumplimiento.</p>
+<b>Sprint 9</b> (9 al 20 de noviembre). Cada una tiene lo que se entregó, qué salió bien, qué salió mal, una sección
+<b>«Qué aprendimos sobre las pruebas»</b> y las acciones acordadas, con su cumplimiento. Las opiniones del equipo están en las dos:
+Luis respondió en cada sprint, y Santiago y Daniel respondieron una vez para los dos.</p>
 <p>Algunas de las lecciones sobre pruebas que quedaron escritas:</p>
 {ul('<b>Una prueba en verde puede no probar nada.</b> Por eso cada prueba nueva se hizo fallar a propósito al menos una vez antes de confiar en ella.',
-    '<b>Una prueba que simula todo no prueba nada del backend.</b> Las pruebas de punta a punta van contra la API y la base reales.',
+    '<b>Una prueba que simula todo no prueba nada del backend.</b> Una prueba de punta a punta tiene que ir contra la API y la base reales, o simular solo lo que no se puede provocar.',
     '<b>El SQL se prueba contra la base.</b> Las pruebas de integración corren contra PostgreSQL 16 en cada cambio.',
-    '<b>La revisión independiente encuentra lo que el autor no busca.</b> Cada cambio importante lo revisa alguien distinto de quien lo escribió.')}
+    '<b>La revisión independiente encuentra lo que el autor no busca.</b> En el #108, las revisiones encontraron que «Guardar plan» podía guardar el plan en el miembro equivocado.')}
 """, [arch('docs/cierre/retrospectivas.md'), carp('docs/historias-de-usuario/Capturas_Azure', 'Capturas del tablero de Azure por sprint')],
-    'Dos retrospectivas completas (Sprints 8 y 9), con la opinión de los tres integrantes y la reflexión sobre las pruebas.')
+    'Dos retrospectivas (Sprints 8 y 9) con la reflexión sobre las pruebas y las opiniones de los tres integrantes.')
 
 seccion('d1', '5', 'D1 · Gestión', d1 + d2)
 
@@ -232,7 +235,10 @@ MODULOS = ul('<b>auth:</b> registrar el gimnasio, iniciar sesión, recuperar la 
              '<b>campañas y retos:</b> mensajes a grupos de miembros y metas de asistencia.',
              '<b>preferencias:</b> aceptar o cancelar mensajes comerciales (Ley 2300) y el enlace de baja.',
              '<b>cliente:</b> todo lo que usa la app del miembro.',
-             '<b>admin-contrato:</b> enviar el contrato al miembro.')
+             '<b>admin-contrato:</b> enviar el contrato al miembro.',
+             '<b>billing:</b> el estado de la prueba gratis del gimnasio.',
+             '<b>vista:</b> la lista de miembros activos desde una vista de la base.',
+             '<b>admin:</b> tareas de mantenimiento protegidas con una clave aparte.')
 
 COMPARA = tabla(['', 'CDAutoAlert', 'FitLoyalty', 'Acuario', 'AI Knowledge Assistant'], [
     ['<b>Fecha del repositorio</b>', 'Abril de 2026', 'Desde mayo de 2026', 'Julio a septiembre de 2026', 'Noviembre de 2026'],
@@ -240,39 +246,39 @@ COMPARA = tabla(['', 'CDAutoAlert', 'FitLoyalty', 'Acuario', 'AI Knowledge Assis
     ['<b>Lenguaje</b>', 'JavaScript + Express 4', 'JavaScript + Express 4', 'TypeScript + Express 5', 'Python + FastAPI'],
     ['<b>Datos</b>', 'PostgreSQL, SQL a mano', 'PostgreSQL, SQL a mano y 22 migraciones', 'PostgreSQL con Prisma y luego MongoDB', 'Sin base de datos'],
     ['<b>Pruebas</b>', 'Ninguna', 'Unitarias, integración, de punta a punta y Postman, con umbral de cobertura', '65 pruebas', '37 pruebas'],
-    ['<b>Despliegue</b>', 'Sin despliegue', 'Render, Vercel y Neon', 'Local con Docker', 'Local'],
+    ['<b>Despliegue</b>', 'Sin despliegue registrado', 'Render, Vercel y Neon', 'Local con Docker', 'Local'],
 ], 'compara')
 
 d3 = item(3, 'El cuarto backend', '', f"""
 <p><b>Aclaración:</b> FitLoyalty tiene <b>un solo backend</b>, una API en Node.js con Express y PostgreSQL. No construimos un cuarto
-servicio aparte. Preferimos un solo backend bien probado que atiende al panel web y a la app del miembro. Por dentro está dividido
-en módulos, cada uno con su trabajo y sus pruebas:</p>
+servicio aparte: el mismo backend atiende al panel web y a la app del miembro. Por dentro está dividido en módulos, cada uno con
+su trabajo y sus pruebas. Cada módulo tiene sus archivos de rutas en <code>backend/src/routes/</code> (17 archivos):</p>
 {MODULOS}
 <p><b>Arranca sin errores</b> en tres lugares distintos:</p>
 {ul('En la <b>integración continua</b>: en cada PR, GitHub Actions levanta la API contra PostgreSQL 16 y le corre las pruebas de integración y de punta a punta.',
-    'En <b>Docker, desde cero</b>: el 26 de noviembre de 2026 se construyeron las imágenes, se aplicaron las 22 migraciones en una base vacía y se registró un gimnasio.',
+    'En <b>Docker, desde cero</b>: el 26 de noviembre de 2026 se construyeron las imágenes y se arrancaron como en <code>docker-compose.yml</code>, sobre una base vacía: se aplicaron las 22 migraciones y se registró un gimnasio.',
     'En <b>producción</b> (Render): del 23 al 29 de noviembre de 2026 respondió el 100 % del tiempo entre las 5:00 y las 22:00, según UptimeRobot.')}
 <p><b>Responsabilidad diferenciada frente a los backends anteriores:</b> el equipo construyó cuatro backends en el programa. Cada uno
 resuelve un problema distinto y muestra un avance técnico distinto:</p>
 {COMPARA}
-""", [carp('backend/src/routes', 'backend/src/routes/ (un archivo por módulo)'), arch('README.md', 'README.md, sección «Arranque rápido con Docker»'),
+""", [carp('backend/src/routes', 'backend/src/routes/ (17 archivos de rutas)'), arch('README.md', 'README.md, sección «Arranque rápido con Docker»'),
       arch('docs/evidencias/rqnf-08-portabilidad.md'), arch('docs/evidencias/rqnf-02-disponibilidad.md'),
       arch('docs/cierre/deuda-tecnica.md', 'docs/cierre/deuda-tecnica.md, secciones 4 (comparación) y 5 (este ítem)')],
     'Un backend que arranca sin errores en el CI, en Docker y en producción, y una comparación documentada de los cuatro backends del programa.')
 
 d4 = item(4, 'Validación de datos, JWT e instalación desde cero', '', f"""
 {ul('<b>Validación de entrada:</b> la API revisa cada dato que recibe con la librería zod. Si algo está mal, responde 400 y dice qué campo falló, en vez de guardar datos dañados.',
-    '<b>Inicio de sesión con JWT:</b> el personal recibe un token con vencimiento (8 horas por defecto) y el miembro uno de 30 días. Cada ruta revisa el rol (administrador, recepción o miembro), las contraseñas se guardan con bcrypt y hay un límite de intentos de inicio de sesión por minuto.',
-    '<b>Instalable desde cero:</b> los archivos <code>.env.example</code> (en la raíz, para Docker, y en <code>backend/</code>) traen todas las variables que hay que llenar, y el README explica paso a paso el arranque con Docker. El 26 de noviembre de 2026 se instaló desde cero siguiendo esos pasos.')}
+    '<b>Inicio de sesión con JWT:</b> el personal recibe un token con vencimiento (8 horas por defecto; en producción, <code>render.yaml</code> lo pone en 24 horas, y ajustarlo es un pendiente de seguridad de T7) y el miembro uno de 30 días. Cada ruta privada revisa el rol (administrador, recepción o miembro), las contraseñas se guardan con bcrypt y hay un límite de intentos de inicio de sesión por minuto.',
+    '<b>Instalable desde cero:</b> los archivos <code>.env.example</code> (en la raíz, para Docker, y en <code>backend/</code>) traen las variables para arrancar el sistema, y el README explica paso a paso el arranque con Docker. El 26 de noviembre de 2026 se construyeron las imágenes y se arrancaron desde cero.')}
 """, [arch('.env.example'), arch('backend/.env.example'), arch('README.md', 'README.md, secciones «Arranque rápido con Docker» y «Variables de entorno»'),
       arch('docs/evidencias/rqnf-08-portabilidad.md')],
-    'La API rechaza los datos inválidos con un 400 claro, protege cada ruta con JWT y roles, y se instala desde cero con Docker.')
+    'La API rechaza los datos inválidos con un 400 claro, protege las rutas privadas con JWT y roles, y se instala desde cero con Docker.')
 
 d5 = item(5, 'Diagrama de arquitectura y demo de todo el sistema', '', f"""
 <p>El documento de arquitectura tiene el diagrama de las partes del sistema, los ambientes (local, pruebas y producción), las capas
 del backend, los flujos principales (el check-in con QR que cambia cada 30 segundos y una campaña con las reglas de la Ley 2300)
 y un <b>guion de demostración de punta a punta</b> en 15 pasos: una persona usa el panel y otra la app del miembro.</p>
-<p>Además, 44 pruebas automáticas de punta a punta (Playwright) recorren el sistema completo con la API y la base reales en cada cambio.</p>
+<p>Además, 44 pruebas automáticas de punta a punta (Playwright) recorren el panel en cada cambio; la mayoría va contra la API y la base reales.</p>
 """, [arch('docs/arquitectura/ARQUITECTURA.md'), 'Panel en producción: <a href="https://fitloyalty-zeta.vercel.app">fitloyalty-zeta.vercel.app</a>'],
     'Diagrama actualizado y guion de demo listo para la sustentación.')
 
@@ -338,15 +344,18 @@ CICLOS = tabla(['Defecto', 'Qué pasaba', 'Corrección', 'Verificación'], [
     [f'D-02 ({issue(80)}) · alta', 'Dos check-in casi al mismo tiempo guardaban dos ingresos', 'Commit <code>67478b9</code>: bloqueo en la base', 'Prueba con dos ingresos al mismo tiempo: antes del arreglo quedaban 2; después, 1'],
     [f'D-01 ({issue(24)}) · alta', 'El registro de mensajes de retención no guardaba nada', f'{pr(73)}, commit <code>30cb421</code>', 'Re-ejecución: 5 de 7 pruebas fallan sin el arreglo y 7 de 7 pasan con él'],
     [f'D-03 ({issue(87)}) · alta', 'Dos altas simultáneas podían crear dos miembros con el mismo documento', f'{pr(137)}, commit <code>e4da07a</code>', 'Prueba de integración <code>miembro-duplicado</code>; verificado el 29 de noviembre'],
-    [f'D-10 ({issue(117)}) · media', 'Un nombre de 101 caracteres respondía 503 en vez de 400', f'{pr(83)}', 'El caso CP-12 pasó en la re-ejecución del 23 de noviembre'],
+    [f'D-08 ({issue(111)}) · media', 'Un WhatsApp de campaña enviado quedaba como FALLIDO si fallaba guardar su constancia', f'{pr(128)}, commit <code>23af072</code>', 'Verificado por Daniel el 29 de noviembre (' + pr(140) + ')'],
     [f'D-06 ({issue(98)}) · media', 'Un corte de red al comprobar la sesión mandaba al inicio de sesión', f'{pr(141)}, commit <code>22d3272</code>', 'Lo verificó otra persona: 34 pruebas de la sesión y prueba manual sin red'],
 ])
 d11 = item(11, 'Ciclos detectar → corregir → verificar', '', f"""
-<p>Para cada defecto queda el caso que lo detectó, el commit que lo corrigió y la re-ejecución que lo verificó. Algunos ejemplos:</p>
+<p>Para cada defecto queda el caso que lo detectó, el commit que lo corrigió y la re-ejecución que lo verificó. Hay <b>7 ciclos
+completos</b> (D-01, D-02, D-03, D-05, D-06, D-08 y D-09). Algunos ejemplos:</p>
 {CICLOS}
-<p>Los demás ciclos (D-04, D-05, D-08 y D-09) están en el registro de defectos con el mismo formato.</p>
+<p>Los ciclos de D-05 y D-09 están en el registro de defectos con el mismo formato. Además hay <b>2 verificaciones</b> de arreglos
+que ya existían: D-04, que no se presenta como ciclo completo porque la versión anterior al arreglo no puede correr la prueba,
+y D-10, cuyo caso CP-12 pasó en la re-ejecución del 23 de noviembre.</p>
 """, [arch('docs/pruebas/defectos.md'), pr(140) + ' (verificación de los ciclos 3 a 6)'],
-    'Nueve defectos con el ciclo completo documentado; la lista pide dos.')
+    'Siete defectos con el ciclo completo documentado y dos verificaciones; la lista pide dos ciclos.')
 
 seccion('d3', '7', 'D3 · Pruebas de software', d7 + d8 + d9 + d10 + d11)
 
@@ -360,18 +369,23 @@ d12 = item(12, 'README con pruebas y API documentada', '', f"""
     'README con sección de pruebas y 94 operaciones de la API documentadas y comprobadas por una prueba.')
 
 d13 = item(13, 'Commits que distinguen construir de corregir', '', f"""
-<p>Los commits siguen la convención <code>tipo(área): qué cambia</code>, escrita en CONTRIBUTING.md:</p>
+<p>La convención es <code>tipo(área): qué cambia</code>, escrita en CONTRIBUTING.md. Desde octubre de 2026 todos los commits de
+<code>develop</code> la siguen; los de antes no siempre. Así quedan los 697 commits de <code>develop</code>, sin contar las fusiones:</p>
 {tabla(['Tipo', 'Para qué', 'Commits en develop'], [
     ['<code>feat</code>', 'Funcionalidad nueva (construcción)', '69'],
     ['<code>fix</code>', 'Corrección de un error', '179'],
     ['<code>test</code>', 'Pruebas', '181'],
     ['<code>docs</code>', 'Documentación', '157'],
     ['<code>chore</code>', 'Mantenimiento, dependencias, CI', '33'],
+    ['Otros tipos', '<code>refactor</code>, <code>style</code>, <code>perf</code>, <code>ci</code> y <code>debug</code>', '17'],
+    ['Sin la convención (hasta septiembre de 2026)', 'Sin tipo, con «santiago:» o «Revert»', '61'],
 ], 'num')}
-<p>Las correcciones de defectos citan el issue que cierran, por ejemplo:
-<code>fix(sesion): sin red al comprobar la sesión, ofrecer reintentar en vez de mandar al login (cierra #98)</code>.</p>
+<p>Los arreglos de D-05, D-06, D-08 y D-09 citan el issue en el commit, por ejemplo:
+<code>fix(sesion): sin red al comprobar la sesión, ofrecer reintentar en vez de mandar al login (cierra #98)</code>.
+Los anteriores no siempre: D-02, D-03 y D-10 se corrigieron con commits <code>fix</code> sin el número del issue, y D-01 y D-04
+con commits <code>feat</code>. El registro de defectos dice qué commit corrigió cada uno.</p>
 """, [arch('CONTRIBUTING.md'), f'<a href="{REPO}/commits/develop">Historial de commits de develop</a>'],
-    '697 commits sin contar las fusiones; los de corrección (fix) están separados de los de construcción (feat).')
+    'Desde octubre de 2026 todos los commits siguen la convención, que separa construir (feat) de corregir (fix); el registro de defectos enlaza cada arreglo con su commit.')
 
 seccion('d4', '8', 'D4 · Documentación', d12 + d13)
 
@@ -384,7 +398,7 @@ d14 = item(14, 'Linter sin errores críticos', '', f"""
     'Backend y panel con 0 errores de ESLint, revisados en cada PR.')
 
 d15 = item(15, 'Reflexión comparativa y deuda técnica', '', f"""
-{ul('<b>Reflexión comparativa:</b> la sección 4 compara los cuatro backends que el equipo construyó en el programa (tabla del ítem 3): para qué sirve cada uno, el lenguaje, la base de datos, la validación, la autenticación, las pruebas y el despliegue, y qué aprendió el equipo con cada uno.',
+{ul('<b>Reflexión comparativa:</b> la sección 4 compara los cuatro backends que el equipo construyó en el programa (tabla del ítem 3): para qué sirve cada uno, el lenguaje, la base de datos, la validación, la autenticación, las pruebas y el despliegue, y qué cambió de uno al siguiente.',
     '<b>Deuda técnica:</b> 43 elementos en tres niveles: <b>5 de prioridad alta</b> (pueden dañar datos, exponer credenciales o dejar producción distinta de lo que se probó), <b>17 media</b> y <b>21 baja</b>. Cada uno dice qué es, su impacto, el esfuerzo estimado y en qué parte del código está. Lo que se pagó durante T6 está aparte, en la sección 3.')}
 """, [arch('docs/cierre/deuda-tecnica.md')],
     'Comparación de los cuatro backends y 43 elementos de deuda técnica priorizados.')
@@ -394,16 +408,19 @@ seccion('d5', '9', 'D5 · Calidad', d14 + d15)
 # ---------------------------------------------------------------- Producción
 seccion('humo', '10', 'Verificación en producción: prueba de humo del 30 de noviembre', f"""
 <p>Una <b>prueba de humo</b> es un recorrido rápido por el sistema publicado para comprobar que lo principal funciona después de
-subir una versión. El 30 de noviembre de 2026 se hizo sobre la release 4, en el gimnasio de prueba del equipo y con datos inventados.</p>
-<p><b>Lo que funcionó:</b> el inicio de sesión, el tablero, el alta de miembros, la app del miembro, el check-in con QR y por documento,
-la congelación de membresías, la creación de retos y las campañas. Todas las llamadas a la API respondieron bien y no hubo errores en el navegador.</p>
+subir una versión. El 30 de noviembre de 2026 se hizo sobre la release 4, en el gimnasio de prueba del equipo y con datos inventados.
+El registro completo, con cómo se comprobó cada punto, está en {arch('docs/evidencias/prueba-humo-2026-11-30.md')}.</p>
+<p><b>Lo que funcionó:</b> el inicio de sesión, el alta de miembros, la app del miembro, el check-in con QR y por documento,
+el bloqueo por membresía congelada, los retos y las campañas con las reglas de la Ley 2300. En el recorrido por las siete secciones
+del panel, todas las llamadas a la API respondieron bien y no hubo errores en el navegador.</p>
 <p><b>Lo que se encontró y se corrigió el mismo día</b> en el panel web ({pr(146)}; release 5 {e(RELEASE_5)}):</p>
 {ul('La página de inicio prometía cobro automático por PSE o Nequi, cifras y un testimonio que no eran reales. Ahora solo dice lo que el sistema hace y muestra cifras medidas.',
     'El botón «Enviar QR por WhatsApp» no ponía el indicativo 57 y WhatsApp decía que el número no existía.',
     'La ficha del miembro dejaba guardar el celular con +57, y entonces la app del miembro no lo encontraba.',
     'En Equipo, los textos se salían de la tarjeta y la fecha mostrada era la de vencimiento de la invitación; además ofrecía un rol que la API no acepta.',
     'En el tablero, «Actividad reciente» no tenía estilos y las tablas partían números y fechas.')}
-<p><b>Lo que se encontró y pasa a T7</b>, porque exige cambiar el servidor o la app del celular un día antes de la sustentación:</p>
+<p><b>Lo que se encontró y pasa a T7</b>, porque arreglarlo exige cambiar el servidor o la app del celular, y eso no se cambia un día
+antes de la sustentación:</p>
 {ul('Algunas fechas se calculan en hora UTC: entre las 7 p. m. y la medianoche el servidor toma el día siguiente (por ejemplo, un plan que vence ese día sale vencido).',
     'El token del miembro dura 30 días y no se vuelve a revisar: un miembro desactivado sigue viendo la app hasta que vence.',
     'Si un celular está en varios miembros, la app entra con el más antiguo.',
@@ -429,19 +446,33 @@ seccion('t7', '11', 'Lo que pasa a T7', f"""
 
 # ---------------------------------------------------------------- Glosario
 GLOSARIO = [
+    ('400, 401, 404, 503', 'Códigos con que la API responde un error: 400, datos inválidos; 401, falta iniciar sesión; 404, no existe; 503, el servidor no pudo atender.'),
     ('API', 'La parte del sistema que recibe lo que piden el panel y la app, aplica las reglas y guarda en la base de datos.'),
     ('Backend', 'Lo que corre en el servidor. En FitLoyalty es la API.'),
     ('CI (integración continua)', 'Revisiones automáticas que GitHub corre en cada cambio propuesto: pruebas, cobertura y linter.'),
+    ('bcrypt', 'Un método para guardar las contraseñas de forma que no se puedan leer, ni siquiera desde la base de datos.'),
     ('Cobertura', 'Qué porcentaje del código se ejecuta cuando corren las pruebas.'),
-    ('Defecto', 'Un error encontrado por una prueba. Se registra, se corrige y se verifica.'),
+    ('CRM', 'Sistema para llevar la relación con los clientes; en FitLoyalty, con los miembros del gimnasio.'),
+    ('CRUD', 'Crear, leer, actualizar y borrar registros: lo básico de una API.'),
+    ('Defecto', 'Un error encontrado por una prueba o por una revisión del código. Se registra, se corrige y se verifica.'),
     ('Despliegue', 'Publicar una versión nueva del sistema para que la gente la use.'),
+    ('Docker', 'Una forma de empaquetar el sistema con todo lo que necesita, para que arranque igual en cualquier computador.'),
+    ('IoT', 'Internet de las cosas: aparatos físicos, como sensores, que envían datos a un sistema.'),
     ('JWT (token)', 'Una credencial que el sistema entrega al iniciar sesión y que vence; con ella cada petición dice quién la hace.'),
     ('Linter', 'Un programa que revisa el código y avisa de errores y malas prácticas antes de que el código corra.'),
     ('Migración', 'Un archivo que cambia la estructura de la base de datos de forma ordenada y repetible.'),
+    ('OpenAPI', 'Un formato estándar para describir todas las rutas de una API, sus datos y sus respuestas.'),
+    ('Postman y Newman', 'Postman guarda una colección de llamadas a la API con sus verificaciones; Newman la corre de forma automática.'),
     ('PR (pull request)', 'Una propuesta de cambio que otros revisan antes de juntarla con el resto del código.'),
     ('Prueba de punta a punta (E2E)', 'Una prueba que usa el sistema como una persona: abre el navegador, hace clic y revisa el resultado.'),
     ('Prueba de humo', 'Un recorrido rápido por el sistema publicado para ver que lo principal funciona.'),
+    ('Prueba de integración', 'Una prueba que revisa varias partes juntas, por ejemplo la API con la base de datos real.'),
+    ('Prueba unitaria', 'Una prueba pequeña que revisa una sola parte del código, sin la base de datos ni el navegador.'),
     ('Release', 'Pasar lo nuevo de la rama de desarrollo (develop) a la de producción (main).'),
+    ('Retrospectiva', 'Reunión al final de un sprint para revisar qué salió bien, qué salió mal y qué cambiar.'),
+    ('Sprint', 'Un periodo corto de trabajo, aquí de dos semanas, con metas definidas.'),
+    ('UTC', 'La hora universal. Colombia va 5 horas atrás: las 7 p. m. de Colombia son la medianoche en UTC.'),
+    ('zod', 'Una librería que revisa que cada dato que llega a la API tenga el formato correcto.'),
 ]
 seccion('glosario', '12', 'Glosario', tabla(['Término', 'Qué quiere decir'], [[f'<b>{e(t)}</b>', e(d)] for t, d in GLOSARIO], 'glosario'))
 
@@ -458,7 +489,16 @@ seccion('fuentes', '13', 'Fuentes de las cifras', tabla(['Cifra', 'Fuente en el 
     ['100 % de disponibilidad del 23 al 29 de noviembre', arch('docs/evidencias/rqnf-02-disponibilidad.md')],
     ['0 errores de ESLint', arch('docs/evidencias/t6-linter.md')],
     ['43 elementos de deuda técnica', arch('docs/cierre/deuda-tecnica.md')],
-    ['Commits por tipo', 'Historial de <code>develop</code> sin contar las fusiones, contado el 30 de noviembre de 2026'],
+    ['44 pruebas de punta a punta', arch('docs/pruebas/reporte-ejecucion-2026-11-22.md')],
+    ['Guion de demo de 15 pasos', arch('docs/arquitectura/ARQUITECTURA.md', 'ARQUITECTURA.md') + ', sección 4'],
+    ['Releases en producción', arch('docs/cierre/vision-cierre-t6-t7.md', 'vision-cierre-t6-t7.md') + ', sección 2.3'],
+    ['6 revisiones obligatorias en cada PR', arch('.github/workflows/tests.yml') + ' y la protección de la rama develop en GitHub'],
+    ['Token de 8 horas (24 en producción) y de 30 días', arch('backend/src/lib/auth-helpers.js') + ' y ' + arch('render.yaml')],
+    ['Base de pruebas en el puerto 5433', arch('docs/pruebas/plan-de-pruebas.md')],
+    ['7 ciclos, 2 verificaciones y las 34 pruebas de la sesión', arch('docs/pruebas/defectos.md')],
+    ['Prueba de humo del 30 de noviembre', arch('docs/evidencias/prueba-humo-2026-11-30.md')],
+    ['14 pendientes para T7', arch('docs/cierre/vision-cierre-t6-t7.md', 'vision-cierre-t6-t7.md') + ', sección 4.2'],
+    ['Commits por tipo', 'Historial de <code>develop</code> antes de este informe: <code>git log --no-merges --format=%s</code>, contado el 30 de noviembre de 2026'],
 ], 'fuentes'))
 
 

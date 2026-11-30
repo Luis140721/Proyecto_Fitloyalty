@@ -1,6 +1,6 @@
 # Deuda técnica priorizada y reflexión de los 4 backends
 
-Documento de cierre de T6 — 2026-11-23, actualizado el 2026-11-26 y el 2026-11-29
+Documento de cierre de T6 — 2026-11-23, actualizado el 2026-11-26, el 2026-11-29 y el 2026-11-30
 
 > **Criterio que cubre (lista T6, ítem 15, D5):** «Reflexión comparativa de los 4 backends del programa; deuda técnica documentada y priorizada.» La sección 5 trata también el ítem 3 (D2), que habla del «4.° backend».
 >

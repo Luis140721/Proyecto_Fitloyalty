@@ -40,6 +40,7 @@ LAVANDA = RGBColor(0xCF, 0xC4, 0xF5)
 
 FUENTE = 'Calibri'
 REPO = 'github.com/Luis140721/Proyecto_Fitloyalty'
+RELEASES = os.environ.get('RELEASES', '4')
 
 prs = Presentation()
 prs.slide_width = Inches(13.333)
@@ -212,14 +213,14 @@ texto(s, 0.8, 5.0, 11.5, 1.4, ['Luis Fernando Sánchez Loaiza · Santiago Salama
       tam=15, color=BLANCO)
 texto(s, 0.8, 6.45, 7, 0.4, 'Bogotá D.C., 1 de diciembre de 2026', tam=14, color=LAVANDA)
 s.notes_slide.notes_text_frame.text = (
-    'Presentarse: nombres del equipo y ficha. Decir en una frase qué es FitLoyalty: un sistema para que los gimnasios '
+    'Equipo y ficha. FitLoyalty en una frase: un sistema para que los gimnasios '
     'pequeños lleven a sus miembros, sus pagos y sus ingresos, y no los pierdan. La presentación sigue la lista de '
     'chequeo T6, ítem por ítem. El detalle y las evidencias están en el informe de cierre en PDF, en la carpeta '
     'Documentación del repositorio.')
 
 # ---------------------------------------------------------------- 2. Qué es
 s = diapositiva('Qué es FitLoyalty', (
-    'El problema: los gimnasios de barrio llevan todo en papel o en Excel y no saben a tiempo quién dejó de venir o '
+    'El problema: los gimnasios de barrio operan sin herramientas digitales especializadas y no saben a tiempo quién dejó de venir o '
     'quién está por vencer. FitLoyalty lo resuelve con tres partes: el panel web para el dueño y recepción, la app '
     'para el miembro y la API que guarda todo y aplica las reglas. Es SaaS: cada gimnasio crea su cuenta y ve solo '
     'sus datos.'))
@@ -270,14 +271,14 @@ s = diapositiva('El cierre en seis cifras', (
     'Estas son las cifras para recordar. 40 de 40 requisitos implementados. 2.512 pruebas automáticas en verde en la '
     're-ejecución del 23 de noviembre. El check-in, que es el módulo crítico, tiene 97,45 % de cobertura (la lista '
     'pide 50 %). 100 % de disponibilidad de 5:00 a 22:00 la semana del 23 al 29 de noviembre. 10 defectos registrados '
-    'y 9 verificados. 4 releases a producción.'), oscura=True)
+    f'y 9 verificados. {RELEASES} releases a producción.'), oscura=True)
 cifras = [
     ('40 / 40', 'requisitos implementados'),
     ('2.512', 'pruebas automáticas en verde'),
     ('97,45 %', 'cobertura del check-in (pide 50 %)'),
     ('100 %', 'disponible de 5:00 a 22:00 en la semana medida'),
     ('9 de 10', 'defectos corregidos y verificados'),
-    ('4', 'releases en producción'),
+    (RELEASES, 'releases en producción'),
 ]
 for i, (num, etq) in enumerate(cifras):
     col, fila = i % 3, i // 3
@@ -314,14 +315,14 @@ for i, (n, dim, txt, est) in enumerate(items):
 s = diapositiva('D1 · Gestión: cierre honesto y retrospectivas', (
     'Ítem 1: la visión de cierre dice qué quedó terminado y qué pasa a T7, con prioridad P1, P2 y P3. Ítem 2: '
     'retrospectivas de los Sprints 8 y 9 con la opinión de los tres y una sección de lo que aprendimos sobre las '
-    'pruebas. Leer una lección en voz alta: una prueba en verde puede no probar nada; por eso cada prueba nueva se '
+    'pruebas. Una lección para citar: una prueba en verde puede no probar nada; por eso cada prueba nueva se '
     'hizo fallar a propósito al menos una vez.'))
 for i, (n, tit, puntos, ev) in enumerate([
-    (1, 'Visión de cierre', ['Lo terminado: 40 requisitos, pruebas y 4 releases',
+    (1, 'Visión de cierre', [f'Lo terminado: 40 requisitos, pruebas y {RELEASES} releases',
                              'Lo que pasa a T7, con prioridad P1, P2 y P3',
                              'Lo que no se alcanza y los riesgos'], 'docs/cierre/vision-cierre-t6-t7.md'),
     (2, 'Retrospectivas', ['Sprints 8 y 9 de Azure DevOps',
-                           'Opinión de los tres integrantes',
+                           'Opiniones de los tres integrantes',
                            '«Qué aprendimos sobre las pruebas» en cada una'], 'docs/cierre/retrospectivas.md'),
 ]):
     x = 0.6 + i * 6.2
@@ -337,8 +338,8 @@ texto(s, 0.9, 5.4, 11.5, 1.2, [[('Una lección sobre pruebas: ', {'negrita': Tru
 
 # ---------------------------------------------------------------- 7. D2 backend
 s = diapositiva('D2 · El cuarto backend: lo explicamos tal cual', (
-    'Decirlo sin rodeos: FitLoyalty tiene un solo backend. No construimos un cuarto servicio aparte; preferimos un '
-    'solo backend bien probado que atiende al panel y a la app. Por dentro está dividido en módulos, cada uno con su '
+    'FitLoyalty tiene un solo backend: no hay un cuarto servicio aparte, y el mismo backend atiende al panel y a la app. '
+    'Por dentro está dividido en módulos, cada uno con su '
     'trabajo y sus pruebas. Arranca sin errores en tres lugares: el CI de cada PR, Docker desde cero (26 de noviembre) '
     'y producción en Render (100 % de disponibilidad la semana medida). La diferencia con los backends anteriores está '
     'en la siguiente diapositiva.'))
@@ -346,7 +347,8 @@ texto(s, 0.6, 1.35, 12.1, 0.9, [[('Un solo backend', {'negrita': True, 'color': 
                                  (', Node.js + Express + PostgreSQL, dividido en módulos con su trabajo y sus pruebas. '
                                   'No hay un cuarto servicio aparte.', {})]], tam=19)
 mods = ['auth', 'staff', 'miembros', 'checkin y asistencia', 'dashboard', 'config', 'notificaciones y tareas',
-        'campañas y retos', 'preferencias (Ley 2300)', 'cliente (app)', 'contrato']
+        'campañas y retos', 'preferencias (Ley 2300)', 'cliente (app)', 'contrato', 'billing (prueba gratis)',
+        'vista', 'admin (mantenimiento)']
 for i, m in enumerate(mods):
     col, fila = i % 4, i // 4
     x, y = 0.6 + col * 1.95, 2.45 + fila * 0.72
@@ -362,7 +364,7 @@ for i, m in enumerate(mods):
     r.font.size = Pt(12)
     r.font.color.rgb = OSCURO
     tf.vertical_anchor = MSO_ANCHOR.MIDDLE
-texto(s, 0.6, 4.75, 7.6, 0.4, 'Un archivo por módulo en backend/src/routes/', tam=12, color=VIOLETA)
+texto(s, 0.6, 5.45, 7.6, 0.4, '17 archivos de rutas en backend/src/routes/', tam=12, color=VIOLETA)
 caja(s, 8.6, 2.45, 4.1, 4.2, OSCURO, nombre='Arranca sin errores')
 texto(s, 8.9, 2.6, 3.6, 0.5, 'Arranca sin errores en', tam=18, negrita=True, color=BLANCO)
 for i, (t1, t2) in enumerate([('CI de cada PR', 'API contra PostgreSQL 16'), ('Docker desde cero', '26-nov: 22 migraciones'),
@@ -373,9 +375,9 @@ for i, (t1, t2) in enumerate([('CI de cada PR', 'API contra PostgreSQL 16'), ('D
     texto(s, 9.55, y + 0.35, 3.0, 0.4, t2, tam=13, color=LAVANDA)
 
 # ---------------------------------------------------------------- 8. D2 comparación
-s = diapositiva('D2 · Cuatro backends, cuatro aprendizajes', (
+s = diapositiva('D2 · Cuatro backends, cuatro problemas distintos', (
     'Esta tabla es la responsabilidad diferenciada: cada backend del programa resuelve un problema distinto y muestra un '
-    'avance técnico. De CDAutoAlert, sin pruebas ni despliegue, a FitLoyalty, con cuatro niveles de prueba, umbral de '
+    'cambio técnico. De CDAutoAlert, sin pruebas ni despliegue, a FitLoyalty, con cuatro niveles de prueba, umbral de '
     'cobertura y producción. El detalle completo está en la sección 4 de docs/cierre/deuda-tecnica.md.'))
 filas = [
     ['', 'CDAutoAlert', 'FitLoyalty', 'Acuario', 'AI Knowledge Assistant'],
@@ -384,7 +386,7 @@ filas = [
     ['Lenguaje', 'JavaScript + Express 4', 'JavaScript + Express 4', 'TypeScript + Express 5', 'Python + FastAPI'],
     ['Datos', 'PostgreSQL', 'PostgreSQL + 22 migraciones', 'PostgreSQL y MongoDB', 'Sin base de datos'],
     ['Pruebas', 'Ninguna', '4 niveles + umbral', '65 pruebas', '37 pruebas'],
-    ['Despliegue', 'No', 'Render, Vercel, Neon', 'Local', 'Local'],
+    ['Despliegue', 'Sin registro', 'Render, Vercel, Neon', 'Local', 'Local'],
 ]
 tbl = s.shapes.add_table(len(filas), 5, Inches(0.6), Inches(1.5), Inches(12.1), Inches(4.9)).table
 anchos = [1.7, 2.45, 2.85, 2.45, 2.65]
@@ -475,7 +477,7 @@ for i, (num, etq) in enumerate([('97,45 %', 'cobertura del check-in (pide 50 %)'
 # ---------------------------------------------------------------- 11. D3 defectos
 s = diapositiva('D3 · Defectos: detectar, corregir, verificar', (
     'Ítems 10 y 11. Los defectos están en GitHub Issues con etiquetas de severidad y de estado: 10 en total, 9 '
-    'verificados y 1 en corrección (el #99, con su arreglo en revisión). Contar un ciclo completo, por ejemplo D-06: '
+    'verificados y 1 en corrección (el #99, con su arreglo en revisión). Hay 7 ciclos completos y 2 verificaciones. Ejemplo, D-06: '
     'si se caía la red al comprobar la sesión, el panel mandaba al inicio de sesión. Lo corrigió Daniel en el PR #141 '
     'y lo verificó otra persona, Santiago, con 34 pruebas y una prueba manual sin red.'))
 datos = CategoryChartData()
@@ -517,12 +519,12 @@ texto(s, 6.0, 4.15, 6.5, 2.4, [
 s = diapositiva('D4 y D5 · Documentación y calidad', (
     'Ítem 12: el README tiene la sección Pruebas y la API está documentada con 94 operaciones en OpenAPI; una prueba '
     'falla si el código y la documentación dejan de coincidir. Ítem 13: los commits usan feat para construir y fix '
-    'para corregir, y los fix citan el issue. Ítem 14: ESLint con 0 errores en backend y panel, revisado en cada PR. '
+    'para corregir; desde octubre de 2026 todos siguen la convención, y el registro de defectos enlaza cada arreglo con su commit. Ítem 14: ESLint con 0 errores en backend y panel, revisado en cada PR. '
     'Ítem 15: comparación de los cuatro backends y 43 elementos de deuda técnica priorizados: 5 altos, 17 medios y '
     '21 bajos.'))
 datos = CategoryChartData()
 datos.categories = ['test', 'fix', 'docs', 'feat', 'chore']
-datos.add_series('Commits en develop', (181, 179, 157, 69, 33))
+datos.add_series('Commits en develop', (181, 179, 157, 69, 33))  # de 697; 17 de otros tipos y 61 sin la convención (hasta septiembre)
 g = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(0.6), Inches(1.5), Inches(6.0), Inches(4.6), datos).chart
 g.has_legend = False
 g.has_title = True
@@ -540,7 +542,7 @@ g.value_axis.visible = False
 g.value_axis.has_major_gridlines = False
 g.category_axis.tick_labels.font.size = Pt(13)
 g.category_axis.tick_labels.font.name = FUENTE
-texto(s, 0.6, 6.2, 6.0, 0.5, 'feat = construir · fix = corregir (citan el issue, por ejemplo «cierra #98»)', tam=12, color=GRIS)
+texto(s, 0.6, 6.2, 6.0, 0.5, 'feat = construir · fix = corregir · desde octubre de 2026 todos siguen la convención', tam=12, color=GRIS)
 for i, (n, num, etq) in enumerate([(12, '94', 'operaciones de la API documentadas en OpenAPI'),
                                    (14, '0', 'errores de ESLint en backend y panel'),
                                    (15, '43', 'elementos de deuda técnica: 5 altos, 17 medios y 21 bajos')]):
@@ -554,10 +556,11 @@ for i, (n, num, etq) in enumerate([(12, '94', 'operaciones de la API documentada
 s = diapositiva('Prueba de humo en producción, 30 de noviembre', (
     'La prueba de humo es un recorrido rápido por el sistema publicado. Lo principal funcionó. Encontró detalles en el '
     'panel y en la página de inicio, y se corrigieron el mismo día en el PR #146, con su revisión y sus pruebas. Lo que '
-    'exige cambiar el servidor o la app del celular pasa a T7, porque no cambiamos eso un día antes de la sustentación.'))
+    'exige cambiar el servidor o la app del celular pasa a T7: eso no se cambia un día antes de la sustentación. '
+    'El registro está en docs/evidencias/prueba-humo-2026-11-30.md.'))
 cols = [
-    ('Funcionó', VERDE, ['Inicio de sesión y tablero', 'Alta de miembros y app del miembro', 'Check-in con QR y por documento',
-                         'Congelación, retos y campañas']),
+    ('Funcionó', VERDE, ['Inicio de sesión y alta de miembros', 'App del miembro', 'Check-in con QR y por documento',
+                         'Congelación, retos y campañas (Ley 2300)']),
     ('Corregido el mismo día (PR #146)', VIOLETA, ['Página de inicio sin promesas que no se cumplen', 'WhatsApp con el indicativo 57',
                                                    'Celular de 10 dígitos en la ficha', 'Equipo y tablero ordenados']),
     ('Pasa a T7', MAGENTA, ['Fechas en hora UTC después de las 7 p. m.', 'Token del miembro desactivado',
@@ -592,8 +595,8 @@ for i, (p, col, tit, puntos) in enumerate(prios):
 
 # ---------------------------------------------------------------- 15. Cierre
 s = diapositiva('Gracias', (
-    'Cerrar con la idea principal: el sistema está construido, probado y en producción, y lo que falta está escrito y '
-    'priorizado. Invitar a preguntas. Si piden ver algo, abrir el informe de cierre en PDF (carpeta Documentación) o el '
+    'Idea principal: el sistema está construido, probado y en producción, y lo que falta está escrito y '
+    'priorizado. Para las preguntas, si piden ver algo, abrir el informe de cierre en PDF (carpeta Documentación) o el '
     'panel en producción.'), oscura=True)
 texto(s, 0.6, 1.6, 12, 1.2, 'Construido, probado y en producción. Lo que falta, escrito y priorizado.',
       tam=28, color=LAVANDA)
