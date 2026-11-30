@@ -9,7 +9,7 @@
 -- la BD de pruebas, una instalacion nueva) no los tenia, y con muchos gimnasios
 -- se nota: con 50 gimnasios de 200 miembros y 30 ingresos cada uno, la lista
 -- de miembros tardaba 1,6 s y el dashboard 1,6 s; con los indices, 16 ms y
--- 44 ms de p95 (docs/evidencias/rqnf-05-escalabilidad.md).
+-- 44 ms de p95 (Documentación/evidencias/rqnf-05-escalabilidad.md).
 --
 -- Mismos nombres y columnas que en ConsultasDB. En produccion ya existen, asi
 -- que IF NOT EXISTS no hace nada; en las demas bases se crean.

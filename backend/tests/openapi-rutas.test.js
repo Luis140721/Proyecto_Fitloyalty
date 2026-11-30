@@ -1,10 +1,10 @@
 /**
- * T6, item 12: la especificacion OpenAPI (docs/api/openapi.json) dice las
+ * T6, item 12: la especificacion OpenAPI (Documentación/arquitectura-y-api/openapi.json) dice las
  * mismas rutas que monta Express, ni una mas ni una menos.
  *
  * Se carga la app real de src/index.js (no abre puertos ni migra al
  * importarse) y se recorre su pila de rutas y middlewares, igual que se saco
- * la lista de docs/api/API.md. Si alguien agrega, quita o cambia de metodo una
+ * la lista de Documentación/arquitectura-y-api/rutas-de-la-api.md. Si alguien agrega, quita o cambia de metodo una
  * ruta sin tocar la especificacion, aqui falla con la ruta que sobra o falta.
  *
  * Ademas compara el acceso: una ruta sin `authenticate` en el codigo tiene que
@@ -45,7 +45,7 @@ const FUENTE_AUTHORIZE = authorize('rol').toString();
 const FUENTE_PRUEBA_GRATIS = requireActiveTrial({}).toString();
 const ROLES_DEL_PERSONAL = ['admin', 'receptionist'];
 
-const SPEC = JSON.parse(fs.readFileSync(path.join(__dirname, '../../docs/api/openapi.json'), 'utf8'));
+const SPEC = JSON.parse(fs.readFileSync(path.join(__dirname, '../../Documentación/arquitectura-y-api/openapi.json'), 'utf8'));
 // La URL de cada servidor de la especificacion ya termina en /api.
 const BASE = '/api';
 const METODOS = ['get', 'post', 'put', 'patch', 'delete', 'options', 'head'];
@@ -156,7 +156,7 @@ for (const [ruta, item] of Object.entries(SPEC.paths)) {
   }
 }
 
-describe('docs/api/openapi.json frente a las rutas de Express', () => {
+describe('Documentación/arquitectura-y-api/openapi.json frente a las rutas de Express', () => {
   test('should document in the spec every route that Express mounts', () => {
     // Act
     const faltan = [...delCodigo.keys()].filter((clave) => !deLaSpec.has(clave)).sort();
