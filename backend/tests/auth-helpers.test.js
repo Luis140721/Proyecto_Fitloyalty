@@ -380,7 +380,7 @@ describe('RQF-02: vigencia del token del personal', () => {
   });
 
   test('RQF-01: si la base falla, responde 503 por el manejador de errores', async () => {
-    establecerBusquedaPersonal(async () => { throw new Error('sin conexion'); });
+    establecerBusquedaPersonal(async () => { throw Object.assign(new Error('sin conexion'), { code: 'ECONNRESET' }); });
     const errorLog = console.error;
     console.error = () => {};
     try {

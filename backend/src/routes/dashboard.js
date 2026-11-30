@@ -16,6 +16,7 @@ const { authenticate, authorize } = require('../middleware/auth');
 const asyncHandler = require('../lib/asyncHandler');
 const { ULTIMO_PLAN } = require('../lib/planes');
 const { AppError } = require('../lib/errors');
+const { errorDeBd } = require('../lib/errores-bd');
 const { requireActiveTrial } = require('../lib/trial');
 
 const router = express.Router();
@@ -328,7 +329,7 @@ router.get(
       });
     } catch (err) {
       console.error('[GET /admin/dashboard] Error:', err.message);
-      throw new AppError(503, 'No pudimos cargar las metricas del dashboard. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos cargar las metricas del dashboard. Intenta de nuevo.');
     }
   })
 );
@@ -377,7 +378,7 @@ router.get(
       return res.json({ periodo, etiqueta, zona: ZONA_GIMNASIO, total, horas, horaPico: pico });
     } catch (err) {
       console.error('[GET /admin/dashboard/horas-pico] Error:', err.message);
-      throw new AppError(503, 'No pudimos cargar las horas pico. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos cargar las horas pico. Intenta de nuevo.');
     }
   })
 );
@@ -434,7 +435,7 @@ router.get(
       return res.send(body);
     } catch (err) {
       console.error('[GET /admin/dashboard/export] Error:', err.message);
-      throw new AppError(503, 'No pudimos generar el CSV. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos generar el CSV. Intenta de nuevo.');
     }
   })
 );

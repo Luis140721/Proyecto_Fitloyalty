@@ -31,11 +31,13 @@ const FALSO = firmar({ id: 1, role: 'admin', gymId: 7 }, 'otro-secreto');
 
 // Un error de pg trae el SQL en el mensaje: no debe llegar nunca al cliente.
 const ERROR_PG = Object.assign(new Error('relation "config_gimnasio" does not exist: SELECT * FROM config_gimnasio'), { code: '42P01' });
+// La base caida (#99: solo esto es 503), tambien con el SQL en el mensaje.
+const BD_CAIDA = Object.assign(new Error('Connection terminated unexpectedly: SELECT * FROM config_gimnasio'), { code: 'ECONNRESET' });
 const GIMNASIO_ACTIVO = { id_gimnasio: 7, activo: true, trial_ends_at: null };
 
 function simularBd({ falla = false } = {}) {
   mockQuery.mockImplementation(async (sql) => {
-    if (falla) throw ERROR_PG;
+    if (falla) throw falla === true ? BD_CAIDA : falla;
     if (/FROM gimnasio WHERE id_gimnasio/i.test(sql)) return { rows: [GIMNASIO_ACTIVO] };
     if (/FROM config_gimnasio/i.test(sql)) return { rows: [{ id_gimnasio: 7, moneda: 'COP' }] };
     return { rows: [] };
@@ -172,5 +174,24 @@ describe('contrato de errores de todo el API', () => {
     const r = await request(app)[metodo](ruta).set('Authorization', `Bearer ${ADMIN}`);
 
     esErrorDelContrato(r, 503, 'DB_UNREACHABLE');
+  });
+
+  // #99: un error de la consulta (aqui, una tabla que no existe) ya no se
+  // disfraza de 503; va al errorHandler, que en produccion no muestra el SQL.
+  test.each([
+    ['get', '/api/admin/config'],
+    ['get', '/api/admin/miembros'],
+    ['get', '/api/admin/dashboard'],
+  ])('%s %s con un error de la consulta responde 500 INTERNAL_ERROR sin el SQL en produccion', async (metodo, ruta) => {
+    simularBd({ falla: ERROR_PG });
+    const antes = process.env.NODE_ENV;
+    process.env.NODE_ENV = 'production';
+    try {
+      const r = await request(app)[metodo](ruta).set('Authorization', `Bearer ${ADMIN}`);
+
+      esErrorDelContrato(r, 500, 'INTERNAL_ERROR');
+    } finally {
+      process.env.NODE_ENV = antes;
+    }
   });
 });

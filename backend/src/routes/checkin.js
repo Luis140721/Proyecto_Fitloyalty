@@ -9,6 +9,7 @@ const pool    = require('../db/db');
 const { authenticate, authorize } = require('../middleware/auth');
 const asyncHandler = require('../lib/asyncHandler');
 const { AppError } = require('../lib/errors');
+const { errorDeBd } = require('../lib/errores-bd');
 const { requireActiveTrial } = require('../lib/trial');
 const { ULTIMO_PLAN } = require('../lib/planes');
 const { registrarAccesoBloqueado } = require('../lib/accesos');
@@ -311,7 +312,7 @@ router.post(
     } catch (err) {
       if (err instanceof AppError) throw err;
       console.error('[POST /admin/checkin] Error:', err.message);
-      throw new AppError(503, 'No pudimos registrar el ingreso. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos registrar el ingreso. Intenta de nuevo.');
     }
   })
 );
@@ -344,7 +345,7 @@ router.get(
       return res.json({ checkins: rows });
     } catch (err) {
       console.error('[GET /admin/checkin] Error:', err.message);
-      throw new AppError(503, 'No pudimos cargar el historial. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos cargar el historial. Intenta de nuevo.');
     }
   })
 );

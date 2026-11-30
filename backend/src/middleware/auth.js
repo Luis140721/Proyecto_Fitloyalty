@@ -1,7 +1,7 @@
 const jwt = require('jsonwebtoken');
 const pool = require('../db/db');
 const { mapRol } = require('../lib/auth-helpers');
-const { AppError } = require('../lib/errors');
+const { errorDeBd } = require('../lib/errores-bd');
 
 /**
  * Lee el estado actual de un usuario del personal. Mismo mapeo de rol que el
@@ -72,7 +72,7 @@ async function authenticate(req, res, next) {
     actual = await buscarPersonal(payload);
   } catch (err) {
     console.error('[authenticate] Error leyendo al usuario:', err.code, err.message);
-    return next(new AppError(503, 'No pudimos validar tu sesión. Intenta de nuevo.', 'DB_UNREACHABLE'));
+    return next(errorDeBd(err, 'No pudimos validar tu sesión. Intenta de nuevo.'));
   }
   if (!actual || !actual.activo || actual.id_gimnasio !== payload.gymId) {
     return res.status(401).json({ error: 'Tu cuenta está desactivada o ya no pertenece a este gimnasio.', code: 'ACCOUNT_DISABLED' });

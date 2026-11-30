@@ -14,6 +14,7 @@ const pool    = require('../db/db');
 const { authenticate, authorize } = require('../middleware/auth');
 const asyncHandler = require('../lib/asyncHandler');
 const { AppError } = require('../lib/errors');
+const { errorDeBd } = require('../lib/errores-bd');
 
 const router = express.Router();
 
@@ -57,7 +58,7 @@ router.get('/miembros-activos', asyncHandler(async (req, res) => {
     });
   } catch (err) {
     console.error('[GET /vista/miembros-activos] Error:', err.message);
-    throw new AppError(503, 'No pudimos cargar los miembros activos. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos cargar los miembros activos. Intenta de nuevo.');
   }
 }));
 

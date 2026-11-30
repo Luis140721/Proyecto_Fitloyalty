@@ -31,6 +31,7 @@ const pool = require('../db/db');
 const { authenticate, authorize } = require('../middleware/auth');
 const asyncHandler = require('../lib/asyncHandler');
 const { AppError } = require('../lib/errors');
+const { errorDeBd } = require('../lib/errores-bd');
 const { ULTIMO_PLAN } = require('../lib/planes');
 const { telefonoWhatsapp, mensajeParaMiembro } = require('../lib/mensajes');
 const { TIPO_ACCESO_BLOQUEADO, TITULO_ACCESO_BLOQUEADO } = require('../lib/accesos');
@@ -276,7 +277,7 @@ router.get(
       return res.json({ total: avisos.length, avisos, umbrales });
     } catch (err) {
       console.error('[GET /admin/notificaciones] Error:', err.message);
-      throw new AppError(503, 'No pudimos cargar los avisos. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos cargar los avisos. Intenta de nuevo.');
     }
   })
 );
@@ -304,7 +305,7 @@ router.post(
     } catch (err) {
       if (err instanceof AppError) throw err;
       console.error('[POST /admin/notificaciones/acceso-bloqueado/:id/leida] Error:', err.message);
-      throw new AppError(503, 'No pudimos marcar el aviso. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos marcar el aviso. Intenta de nuevo.');
     }
   })
 );
@@ -331,7 +332,7 @@ router.post(
     } catch (err) {
       if (err instanceof AppError) throw err;
       console.error('[POST /admin/notificaciones/reto/:id/leida] Error:', err.message);
-      throw new AppError(503, 'No pudimos marcar el aviso. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos marcar el aviso. Intenta de nuevo.');
     }
   })
 );
@@ -585,7 +586,7 @@ router.post(
       if (client) await client.query('ROLLBACK').catch(() => {});
       if (err instanceof AppError) throw err;
       console.error('[POST /admin/notificaciones/enviado] Error:', err.message);
-      throw new AppError(503, 'No pudimos dejar constancia del envio.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos dejar constancia del envio.');
     } finally {
       if (client) client.release();
     }

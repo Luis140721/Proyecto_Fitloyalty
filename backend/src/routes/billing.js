@@ -12,6 +12,7 @@ const pool = require('../db/db');
 const { authenticate } = require('../middleware/auth');
 const asyncHandler = require('../lib/asyncHandler');
 const { AppError } = require('../lib/errors');
+const { errorDeBd } = require('../lib/errores-bd');
 const { trialStatus } = require('../lib/trial');
 
 const router = express.Router();
@@ -37,7 +38,7 @@ router.get('/billing/trial-status', authenticate, asyncHandler(async (req, res) 
   } catch (err) {
     if (err instanceof AppError) throw err;
     console.error('[GET /billing/trial-status] Error:', err.message);
-    throw new AppError(503, 'No pudimos consultar el estado del trial. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos consultar el estado del trial. Intenta de nuevo.');
   }
 }));
 

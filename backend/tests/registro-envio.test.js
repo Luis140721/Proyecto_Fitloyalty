@@ -104,7 +104,7 @@ function prepararBD({ miembro = { id_miembro: 12, nombre: 'Ana' }, canales = [],
     }
     if (/^SELECT nombre FROM gimnasio WHERE id_gimnasio = \$1$/.test(s)) return { rows: [{ nombre: 'Gym Demo' }] };
     if (/FROM miembro/.test(s)) {
-      if (fallaMiembro) throw new Error('caida');
+      if (fallaMiembro) throw Object.assign(new Error('caida'), { code: 'ECONNRESET' });
       return { rows: miembro ? [miembro] : [] };
     }
     if (/FROM alerta_abandono/.test(s)) return { rows: alerta && params[0] === alerta ? [{ id_alerta: alerta }] : [] };
@@ -128,7 +128,7 @@ function prepararBD({ miembro = { id_miembro: 12, nombre: 'Ana' }, canales = [],
       return { rows: [{ id_canal: c.id_canal }] };
     }
     if (/^INSERT INTO envio_mensaje/.test(s)) {
-      if (fallaEnvio) throw new Error('caida');
+      if (fallaEnvio) throw Object.assign(new Error('caida'), { code: 'ECONNRESET' });
       return { rows: [{ id_envio: 900, estado: 'ENVIADO', fecha_envio: new Date() }] };
     }
     if (/^INSERT INTO notificacion/.test(s)) return { rowCount: 1 };
@@ -387,7 +387,7 @@ describe('POST /api/admin/notificaciones/enviado: lo que se guarda', () => {
 
   test('si no se puede pedir la conexion: 503, no 500', async () => {
     prepararBD();
-    mockConnect.mockRejectedValue(new Error('sin conexiones'));
+    mockConnect.mockRejectedValue(Object.assign(new Error('sin conexiones'), { code: 'ECONNREFUSED' }));
     const r = await enviar({ idMiembro: 12, mensaje: TEXTO });
     expect(r.status).toBe(503);
     expect(r.body.code).toBe('DB_UNREACHABLE');

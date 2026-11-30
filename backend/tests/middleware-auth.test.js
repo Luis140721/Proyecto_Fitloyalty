@@ -78,7 +78,7 @@ describe('authenticate: the staff member is read from the database', () => {
 
   test('should pass a 503 DB_UNREACHABLE to the error handler when the staff query fails', async () => {
     // Arrange
-    mockConsulta.mockRejectedValue(new Error('conexion perdida'));
+    mockConsulta.mockRejectedValue(Object.assign(new Error('conexion perdida'), { code: 'ECONNRESET' }));
     const next = jest.fn();
 
     // Act
@@ -86,6 +86,21 @@ describe('authenticate: the staff member is read from the database', () => {
 
     // Assert
     expect(next).toHaveBeenCalledWith(expect.objectContaining({ status: 503, code: 'DB_UNREACHABLE' }));
+  });
+
+  // #99: un error de la consulta no es «intenta de nuevo»: llega tal cual al
+  // errorHandler, que responde 500.
+  test('should pass the original error, not a 503, when the staff query fails for a reason other than the connection', async () => {
+    // Arrange
+    const error = Object.assign(new Error('column "activo" does not exist'), { code: '42703' });
+    mockConsulta.mockRejectedValue(error);
+    const next = jest.fn();
+
+    // Act
+    await authenticate(conToken({ id: 3, role: 'admin', gymId: 7 }), crearRes(), next);
+
+    // Assert
+    expect(next).toHaveBeenCalledWith(error);
   });
 
   test('should let a member token through without reading the staff table', async () => {

@@ -28,6 +28,7 @@ const pool = require('../db/db');
 const { authenticate, authorize } = require('../middleware/auth');
 const asyncHandler = require('../lib/asyncHandler');
 const { AppError } = require('../lib/errors');
+const { errorDeBd } = require('../lib/errores-bd');
 const { requireActiveTrial } = require('../lib/trial');
 const { formatZodError } = require('../lib/validators');
 const { SEGMENTOS, HOY, miembrosDelSegmento } = require('../lib/segmentos');
@@ -97,7 +98,7 @@ function enBase(etiqueta, mensaje, fn) {
       if (err instanceof AppError) throw err;
       if (err.code === '23514') throw new AppError(400, 'Los datos del reto no son validos.', 'VALIDATION_ERROR');
       console.error(`[${etiqueta}] Error:`, err.message);
-      throw new AppError(503, mensaje, 'DB_UNREACHABLE');
+      throw errorDeBd(err, mensaje);
     }
   });
 }

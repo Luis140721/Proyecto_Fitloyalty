@@ -34,6 +34,7 @@ const pool = require('../db/db');
 const { authenticate, requireClient } = require('../middleware/auth');
 const asyncHandler = require('../lib/asyncHandler');
 const { AppError } = require('../lib/errors');
+const { errorDeBd } = require('../lib/errores-bd');
 const { formatZodError } = require('../lib/validators');
 const { verificarTokenBaja } = require('../lib/baja-mensajes');
 const { esMenorDeEdad, textoAutorizacion, VERSION_AUTORIZACIONES } = require('../lib/autorizaciones');
@@ -98,7 +99,7 @@ function errorDeBase(ruta, mensaje) {
   return (err) => {
     if (err instanceof AppError) throw err;
     console.error(`[${ruta}] Error:`, err.message);
-    throw new AppError(503, mensaje, 'DB_UNREACHABLE');
+    throw errorDeBd(err, mensaje);
   };
 }
 

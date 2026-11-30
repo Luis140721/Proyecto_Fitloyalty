@@ -212,11 +212,24 @@ describe('trial', () => {
       const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
       const r = res();
       const next = jest.fn();
-      const pool = { query: jest.fn().mockRejectedValue(new Error('caida')) };
+      const pool = { query: jest.fn().mockRejectedValue(Object.assign(new Error('caida'), { code: 'ECONNRESET' })) };
       await requireActiveTrial(pool)({ user: { gymId: 7 } }, r, next);
       expect(r.status).toHaveBeenCalledWith(503);
       expect(r.json).toHaveBeenCalledWith(expect.objectContaining({ code: 'DB_UNREACHABLE' }));
       expect(next).not.toHaveBeenCalled();
+      spy.mockRestore();
+    });
+
+    // #99: un error de la consulta sigue al errorHandler (500), no es 503.
+    test('un error de la consulta que no es de conexion: pasa al manejador de errores, sin 503', async () => {
+      const spy = jest.spyOn(console, 'error').mockImplementation(() => {});
+      const r = res();
+      const next = jest.fn();
+      const error = Object.assign(new Error('column "trial_ends_at" does not exist'), { code: '42703' });
+      const pool = { query: jest.fn().mockRejectedValue(error) };
+      await requireActiveTrial(pool)({ user: { gymId: 7 } }, r, next);
+      expect(next).toHaveBeenCalledWith(error);
+      expect(r.status).not.toHaveBeenCalled();
       spy.mockRestore();
     });
   });
