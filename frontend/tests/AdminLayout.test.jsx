@@ -38,6 +38,19 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe('AdminLayout: el encabezado', () => {
+  test.each([
+    ['/admin/retos', 'Retos'],
+    ['/admin/campanas', 'Campañas'],
+  ])('should title the section %s with its name and not with Panel', (ruta, titulo) => {
+    // Act
+    abrirPanel(ruta);
+
+    // Assert
+    const encabezado = screen.getByRole('banner');
+    expect(within(encabezado).getByText(titulo)).toBeInTheDocument();
+    expect(within(encabezado).queryByText('Panel')).not.toBeInTheDocument();
+  });
+
   test('should show only a spinner when the session is still being checked', () => {
     // Arrange
     sesion = { ...sesion, loading: true, ready: false };

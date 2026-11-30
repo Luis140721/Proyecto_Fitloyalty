@@ -434,6 +434,25 @@ describe('MiembrosPage: el miembro recien creado', () => {
     expect(fetch).toHaveBeenCalledWith('data:image/png;base64,UVI=');
     expect(descargar).not.toHaveBeenCalled();
   });
+  test('should save only the 10 digits of the phone when the member is created with +57 and spaces', async () => {
+    // Arrange
+    const { user } = await abrirAlta();
+
+    // Act
+    await user.type(campo(/^Nombre completo/), 'Sofía Gómez');
+    await user.type(campo(/^Número documento/), '1033444555');
+    await user.type(campo(/^Teléfono \/ WhatsApp/), '+57 320 111 2233');
+    for (let paso = 2; paso <= 5; paso += 1) await user.click(siguiente());
+    await user.click(screen.getByRole('checkbox', { name: /^Contrato y términos/ }));
+    await user.click(screen.getByRole('checkbox', { name: /^Tratamiento de datos/ }));
+    await user.click(screen.getByRole('button', { name: 'Crear miembro' }));
+
+    // Assert: la app del miembro busca el celular con sus 10 digitos.
+    await screen.findByRole('dialog', { name: '¡Miembro creado exitosamente!' });
+    const alta = mockPost.mock.calls.find(([url]) => url === '/admin/miembros');
+    expect(alta[1]).toMatchObject({ telefono: '3201112233' });
+  });
+
   test('should offer WhatsApp with the phone and a welcome message when the member is created', async () => {
     // Arrange y Act
     await crearASofia();
@@ -443,7 +462,7 @@ describe('MiembrosPage: el miembro recien creado', () => {
     expect(within(aviso).getByRole('img', { name: 'Código QR del miembro' })).toHaveAttribute('src', 'data:image/png;base64,UVI=');
     expect(within(aviso).getByText('QR-SOFIA')).toBeInTheDocument();
     const enlace = within(aviso).getByRole('link', { name: 'Enviar QR por WhatsApp' });
-    expect(enlace.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/3201112233\?text=Hola%20Sof%C3%ADa%20G%C3%B3mez%2C%20bienvenido/);
+    expect(enlace.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/573201112233\?text=Hola%20Sof%C3%ADa%20G%C3%B3mez%2C%20bienvenido/);
   });
 
   test('should download the QR and explain it when the browser cannot copy images', async () => {

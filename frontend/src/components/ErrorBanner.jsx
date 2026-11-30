@@ -88,9 +88,9 @@ function ErrorBanner({ item, dismiss }) {
   let title = 'Error';
   let action = null;
 
-  if (status === 0) { tone = 'net'; title = 'Sin conexion'; }
+  if (status === 0) { tone = 'net'; title = 'Sin conexión'; }
   else if (status === 401) {
-    tone = 'warn'; title = 'Sesion expirada';
+    tone = 'warn'; title = 'Sesión expirada';
     action = (
       <button
         type="button"
@@ -101,11 +101,11 @@ function ErrorBanner({ item, dismiss }) {
           navigate('/login');
         }}
       >
-        Iniciar sesion
+        Iniciar sesión
       </button>
     );
   }
-  else if (status === 402) { tone = 'warn'; title = 'Tu periodo de prueba expiro'; }
+  else if (status === 402) { tone = 'warn'; title = 'Tu periodo de prueba expiró'; }
   else if (status === 403) { tone = 'warn'; title = 'Sin permiso'; }
   else if (status === 404) { tone = 'error'; title = 'No encontrado'; }
   else if (status === 409) { tone = 'warn'; title = 'Conflicto'; }

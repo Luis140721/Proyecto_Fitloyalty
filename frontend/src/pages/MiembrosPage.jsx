@@ -26,6 +26,12 @@ import QRCode from 'qrcode';
 // CampoFecha usa locale="es": sin registrarlo, el calendario sale en ingles.
 registerLocale('es', es);
 
+/** El celular solo con dígitos y sin el 57 delante: así lo busca la app del miembro. */
+function soloDigitosCelular(telefono) {
+  const d = String(telefono || '').replace(/\D/g, '');
+  return d.length === 12 && d.startsWith('57') ? d.slice(2) : d;
+}
+
 /** Mensaje de error bajo un campo. No renderiza nada si no hay error. */
 function ErrorCampo({ msg }) {
   if (!msg) return null;
@@ -333,6 +339,8 @@ export default function MiembrosPage() {
   // para llevar ahi a la persona si el error no esta a la vista.
   const [errorClaveEdit, setErrorClaveEdit] = useState('');
   const campoClaveFicha = useRef(null);
+  const campoTelefonoFicha = useRef(null);
+  const [errorTelefonoEdit, setErrorTelefonoEdit] = useState('');
   const [editLoading, setEditLoading] = useState(false);
   // La ficha solo se guarda con el registro completo ya cargado: antes de eso
   // el formulario es la fila de la lista, y guardarla vaciaba campos y
@@ -422,7 +430,7 @@ export default function MiembrosPage() {
       else if (f.nombre.trim().length < 2) e.nombre = 'El nombre es demasiado corto.';
       if (!f.documento?.trim()) e.documento = 'Escribe el número de documento.';
       else if (f.documento.trim().length < 5) e.documento = 'El documento parece incompleto.';
-      const tel = (f.telefono || '').replace(/\D/g, '');
+      const tel = soloDigitosCelular(f.telefono);
       if (!tel) e.telefono = 'Escribe el teléfono.';
       else if (tel.length !== 10) e.telefono = `Debe tener 10 dígitos (escribiste ${tel.length}).`;
       if (f.email?.trim() && !EMAIL_RE.test(f.email.trim())) e.email = 'Este correo no tiene un formato válido.';
@@ -703,6 +711,8 @@ export default function MiembrosPage() {
       // de datos sensibles no viajan condiciones medicas ni alergias.
       for (const k of [...CAMPOS_REPRESENTANTE, 'autoriza_representante']) delete payload[k];
       Object.assign(payload, payloadLegal(form, menorAlta));
+      // La app del miembro busca el celular tal cual: se guarda solo con dígitos.
+      payload.telefono = soloDigitosCelular(payload.telefono);
 
       // Convertir fechas de DD/MM/YYYY a formato ISO para el backend
       if (payload.fecha_inicio && payload.fecha_inicio.includes('/')) {
@@ -764,8 +774,11 @@ export default function MiembrosPage() {
   // Generar enlace de WhatsApp
   const generarWhatsAppLink = () => {
     if (!createdMember) return '';
-    // Limpiar el número de teléfono: remover espacios, guiones, paréntesis y el signo +
-    const telefono = createdMember.telefono.replace(/[\s\-()+]/g, '');
+    // Solo dígitos y con indicativo de país, como telefonoWhatsapp del backend:
+    // sin el 57, wa.me toma el celular por un número de otro país y dice que no existe.
+    const digitos = String(createdMember.telefono || '').replace(/\D/g, '');
+    const pais = String(createdMember.codigo_pais_telefono || '57').replace(/\D/g, '') || '57';
+    const telefono = digitos.length > 10 ? digitos : `${pais}${digitos}`;
     const mensaje = encodeURIComponent(
       `Hola ${createdMember.nombre}, bienvenido/a a tu gimnasio. Este es tu código de acceso personal. Muéstralo en la entrada cada vez que vengas.`
     );
@@ -787,6 +800,7 @@ export default function MiembrosPage() {
     setEditing(m);
     setEditError('');
     setErrorClaveEdit('');
+    setErrorTelefonoEdit('');
     setEditInfo(''); // el «Contrato enviado al…» era de la ficha anterior
     setEditQr('');
     // Precarga con lo que ya tenemos para que el modal abra sin espera.
@@ -1123,6 +1137,7 @@ export default function MiembrosPage() {
     setEditForm(empty);
     setEditError('');
     setErrorClaveEdit('');
+    setErrorTelefonoEdit('');
     setEditInfo('');
     setEditQr('');
     setQrCopiado(false);
@@ -1144,6 +1159,21 @@ export default function MiembrosPage() {
       campoClaveFicha.current?.scrollIntoView?.({ block: 'center' });
       return;
     }
+    // Igual que en el alta: 10 dígitos, y un 57 delante se quita solo. Con el +57
+    // guardado, la app del miembro no lo encontraba al iniciar sesión. Si nadie
+    // tocó el teléfono y no cumple la regla (un fijo o uno de otro país de antes),
+    // se deja como estaba para no bloquear el resto de la ficha.
+    const telefonoTocado = String(editForm.telefono ?? '') !== String(editing.telefono ?? '');
+    let digitosTel = String(editForm.telefono || '').replace(/\D/g, '');
+    if (digitosTel.length === 12 && digitosTel.startsWith('57')) digitosTel = digitosTel.slice(2);
+    const telefonoValido = digitosTel.length === 10;
+    if (!telefonoValido && telefonoTocado) {
+      setErrorTelefonoEdit(`El teléfono debe tener 10 dígitos, sin +57 ni espacios (tiene ${digitosTel.length}).`);
+      campoTelefonoFicha.current?.focus();
+      campoTelefonoFicha.current?.scrollIntoView?.({ block: 'center' });
+      return;
+    }
+    setErrorTelefonoEdit('');
     setEditSaving(true);
     // Si este guardado llevaba la decision comercial y falla en el cliente,
     // el servidor pudo haberla aplicado (un corte por tiempo, por ejemplo).
@@ -1164,6 +1194,7 @@ export default function MiembrosPage() {
       for (const k of EDITABLES) {
         if (editForm[k] !== undefined) payload[k] = editForm[k];
       }
+      if (telefonoValido) payload.telefono = digitosTel;
       // RQF-15: la contrasena de la app solo viaja si se escribio una; vacia,
       // el backend conserva la que el miembro tenga.
       if (editForm.password) payload.password = editForm.password;
@@ -1995,8 +2026,8 @@ export default function MiembrosPage() {
                         </div>
                       </div>
                     </td>
-                    <td>{m.documento}</td>
-                    <td>{m.telefono}</td>
+                    <td className="celda-corta">{m.documento}</td>
+                    <td className="celda-corta">{m.telefono}</td>
                     <td>
                       <code style={{
                         fontFamily: 'var(--font-label)',
@@ -2078,7 +2109,7 @@ export default function MiembrosPage() {
                     <dd>{m.documento}</dd>
                   </div>
                   <div>
-                    <dt>Telefono</dt>
+                    <dt>Teléfono</dt>
                     <dd>{m.telefono}</dd>
                   </div>
                   <div className="miembro-card__qr">
@@ -2205,7 +2236,7 @@ export default function MiembrosPage() {
                     className="btn btn-ghost btn-sm"
                     onClick={enviarContratoPorWhatsapp}
                     disabled={enviandoContrato || !editing?.id_miembro}
-                    title="Envia el contrato de membresia por WhatsApp al miembro"
+                    title="Envía el contrato de membresía por WhatsApp al miembro"
                   >
                     <span className="material-symbols-outlined icon" aria-hidden="true">
                       {enviandoContrato ? 'hourglass_empty' : 'description'}
@@ -2432,13 +2463,16 @@ export default function MiembrosPage() {
             <label className="field">
               <span className="field-label">Teléfono</span>
               <input
-                className="field-input"
+                ref={campoTelefonoFicha}
+                className={`field-input${errorTelefonoEdit ? ' field-input--error' : ''}`}
                 required
                 value={editForm.telefono}
-                onChange={(e) => setEditForm({ ...editForm, telefono: e.target.value })}
+                onChange={(e) => { setErrorTelefonoEdit(''); setEditForm({ ...editForm, telefono: e.target.value }); }}
                 placeholder="3001234567"
                 inputMode="numeric"
+                aria-invalid={errorTelefonoEdit ? 'true' : undefined}
               />
+              <ErrorCampo msg={errorTelefonoEdit} />
             </label>
             <label className="field">
               <span className="field-label">Email</span>
@@ -2751,7 +2785,7 @@ export default function MiembrosPage() {
           <strong>{confirmDelete?.nombre}</strong>?
         </p>
         <p style={{ marginTop: 10, color: 'var(--error)', fontSize: 13, fontWeight: 500 }}>
-          Esta accion NO se puede deshacer. Se eliminaran todos los datos del miembro
+          Esta acción NO se puede deshacer. Se eliminarán todos los datos del miembro
           incluyendo historial de pagos, check-ins y QR.
         </p>
       </Modal>
