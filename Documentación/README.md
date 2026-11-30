@@ -11,9 +11,10 @@
 | Documento | Qué es |
 |---|---|
 | [Informe de Cierre T6 FitLoyalty.pdf](Informe%20de%20Cierre%20T6%20FitLoyalty.pdf) | El documento oficial de la entrega. Para cada uno de los 15 ítems de la Lista de Chequeo T6 dice qué pide, qué hicimos, dónde se comprueba y el resultado |
+| [Documentos de la Lista de Chequeo T6 FitLoyalty.pdf](Documentos%20de%20la%20Lista%20de%20Chequeo%20T6%20FitLoyalty.pdf) | **Todos los documentos de la lista en uno solo, completos.** Para cada ítem, el texto oficial de lo que pide y el texto completo de cada documento que lo cumple, sin resumir |
 | [Presentación T6 FitLoyalty.pdf](Presentación%20T6%20FitLoyalty.pdf) | La presentación de la sustentación (10 diapositivas) |
 | [Presentación T6 FitLoyalty.pptx](Presentación%20T6%20FitLoyalty.pptx) | La misma presentación en PowerPoint, con notas para quien presenta |
-| [`entrega-t6/`](entrega-t6/) | Cómo se generan el informe y las notas de la presentación |
+| [`entrega-t6/`](entrega-t6/) | Cómo se generan el informe, los documentos completos y las notas de la presentación |
 
 ### Lista de chequeo T6: dónde está cada ítem
 
