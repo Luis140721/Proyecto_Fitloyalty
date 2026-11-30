@@ -17,7 +17,7 @@
 | RQNF-02 | Parcial | **Implementado** | Esta rama | Del lunes 2026-11-23 al domingo 2026-11-29, UptimeRobot no registró ninguna caída entre las 5:00 y las 22:00: 0 minutos caídos de 7.140 (100 %; el máximo permitido era 71 minutos y 24 segundos). La única caída del monitor fue su primera comprobación, el domingo 22 a las 23:31, fuera de la semana y del horario. `docs/evidencias/rqnf-02-disponibilidad.md`, sección «Reporte de la semana del 23 al 29 de noviembre»; datos en `docs/evidencias/rqnf-02-uptimerobot-2026-11-29.json`. |
 
 - **Release 4 en producción.** El #136 se fusionó en `main` el 2026-11-29 a las 22:01 (`eb39adb`) y Santiago lo desplegó en Render esa noche, con `QR_DINAMICO_SECRET` y una `JWT_SECRET` nuevas; las migraciones 017, 018 y 021 quedaron aplicadas. Comprobado desde afuera a las 23:30: `/api/health` responde con la base conectada, `/api/baja/x` responde `ENLACE_INVALIDO` y `POST /api/admin/campanas/1/reintentar` responde 401 (dos rutas que solo existen desde la release 4). Con esto, RQNF-16 también está en producción.
-- **Defectos:** 10 registrados, 9 verificados y cerrados; el #99 sigue en corrección (#142 y #143, en revisión). El #98 lo corrigió Daniel en el #141 (en `develop`) y lo verificó Santiago (#144).
+- **Defectos:** 10 registrados, 9 verificados y cerrados; el #99 sigue en corrección (#142 y #143, abiertos y pendientes de revisión). El #98 lo corrigió Daniel en el #141 (en `develop`) y lo verificó Santiago (#144).
 - **Después de la prueba de humo del 2026-11-30, producción queda congelada** hasta la sustentación del 2026-12-01: solo entra un arreglo si esa prueba lo pide.
 
 ## Actualización del 2026-11-23
