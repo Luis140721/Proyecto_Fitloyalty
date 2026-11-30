@@ -84,7 +84,8 @@ export function AuthProvider({ children }) {
   const [ready, setReady]     = useState(false);
   // Hay token guardado pero /auth/me no respondio (red, 503, tiempo agotado):
   // no se sabe si la sesion sirve. ProtectedRoute muestra «Reintentar» en vez
-  // de mandar al login (#98).
+  // de mandar al login (#98). Guarda el motivo para el aviso: 'red' (no hubo
+  // respuesta) o 'servidor' (respondio con un error, p. ej. 503); false si no.
   const [sinVerificar, setSinVerificar] = useState(false);
   const [reintentando, setReintentando] = useState(false);
   const { pushApiError, dismiss } = useApiError();
@@ -139,7 +140,7 @@ export function AuthProvider({ children }) {
           setGym(null);
           setSinVerificar(false);
         } else {
-          setSinVerificar(true);
+          setSinVerificar(err?.isNetwork || !err?.status ? 'red' : 'servidor');
         }
       });
   }, []);

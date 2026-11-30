@@ -137,6 +137,23 @@ describe('ProtectedRoute', () => {
     expect(screen.getByText('Pantalla de login (desde /admin/staff)')).toBeInTheDocument();
   });
 
+  test('should not ask to check the connection when the server is what failed', () => {
+    sesion = { user: null, loading: false, ready: true, sinVerificar: 'servidor', reintentando: false, reintentarSesion: vi.fn() };
+
+    abrir(['admin']);
+
+    expect(screen.getByRole('alert')).toHaveTextContent('el servidor no respondió bien');
+    expect(screen.getByRole('alert')).not.toHaveTextContent('Revisa tu conexión');
+  });
+
+  test('should ask to check the connection when there was no answer', () => {
+    sesion = { user: null, loading: false, ready: true, sinVerificar: 'red', reintentando: false, reintentarSesion: vi.fn() };
+
+    abrir(['admin']);
+
+    expect(screen.getByRole('alert')).toHaveTextContent('Revisa tu conexión');
+  });
+
   test('should disable the retry button while the session is being checked again', () => {
     sesion = { user: null, loading: false, ready: true, sinVerificar: true, reintentando: true, reintentarSesion: vi.fn() };
 

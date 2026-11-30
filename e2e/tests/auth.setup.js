@@ -29,10 +29,11 @@ setup('should save the owner session when the gym is created through the API', a
   // Act: el front lee el token de localStorage al cargar
   await page.goto('/login');
   await page.evaluate(([clave, valor]) => localStorage.setItem(clave, valor), [CLAVE_TOKEN, token]);
-  // El panel solo abre si GET /auth/me responde 200. Con otra respuesta (un 503,
-  // un corte de red), AuthContext deja la sesion sin usuario y ProtectedRoute
-  // manda al login: sin esta comprobacion, el setup fallaria esperando
-  // "Hola, Recepcion" sin decir por que.
+  // El panel solo abre si GET /auth/me responde 200. Sin respuesta o con un 503,
+  // ProtectedRoute muestra el aviso «No pudimos comprobar tu sesion» con
+  // «Reintentar» (#98); con 401, 403 o 404 manda al login. En los dos casos,
+  // sin esta comprobacion el setup fallaria esperando "Hola, Recepcion" sin
+  // decir por que.
   const pedidoMe = page.waitForRequest((r) => r.method() === 'GET' && r.url() === `${API_URL}/auth/me`);
   await page.goto('/admin/dashboard');
   const pedido = await pedidoMe;

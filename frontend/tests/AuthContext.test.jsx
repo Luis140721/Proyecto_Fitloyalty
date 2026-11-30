@@ -23,6 +23,9 @@ import { AuthProvider, useAuth } from '../src/context/AuthContext';
 import { ErrorProvider } from '../src/components/ErrorBanner';
 import { SESION_EXPIRADA, TOKEN_KEY } from '../src/api';
 import { renderWithProviders } from './renderWithProviders';
+import { render } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import ProtectedRoute from '../src/components/ProtectedRoute';
 
 let mockGet, mockPost;
 vi.mock('../src/api', async (importOriginal) => {
@@ -170,10 +173,69 @@ function SesionSinComprobar() {
   return (
     <>
       <p>{sinVerificar ? 'Sesión sin comprobar' : 'Sin sesión'}</p>
+      {sinVerificar && <p>{`Motivo: ${sinVerificar}`}</p>}
       <button type="button" onClick={reintentarSesion}>Reintentar</button>
     </>
   );
 }
+
+describe('AuthContext: el motivo de la sesion sin comprobar (#98)', () => {
+  test.each([
+    ['there is no connection', { status: 0, code: 'NETWORK', message: 'Sin conexion', isNetwork: true }, 'red'],
+    ['the server answers 503', { status: 503, code: 'DB_UNREACHABLE', message: 'Intenta de nuevo', isNetwork: false }, 'servidor'],
+  ])('should say the reason is %s', async (_caso, error, motivo) => {
+    // Arrange
+    mockGet = vi.fn(async () => { throw error; });
+
+    // Act
+    renderWithProviders(
+      <ErrorProvider><AuthProvider><SesionSinComprobar /></AuthProvider></ErrorProvider>,
+      { route: '/admin/dashboard' },
+    );
+
+    // Assert
+    expect(await screen.findByText(`Motivo: ${motivo}`)).toBeInTheDocument();
+  });
+});
+
+describe('AuthContext con ProtectedRoute: reintentar la sesion (#98)', () => {
+  /** El panel real: ProtectedRoute, el login y el banner de avisos. */
+  const abrirPanel = () => render(
+    <MemoryRouter initialEntries={['/admin/dashboard']}>
+      <ErrorProvider>
+        <AuthProvider>
+          <Routes>
+            <Route path="/admin/dashboard" element={<ProtectedRoute><p>Panel</p></ProtectedRoute>} />
+            <Route path="/login" element={<p>Pantalla de login</p>} />
+          </Routes>
+        </AuthProvider>
+      </ErrorProvider>
+    </MemoryRouter>,
+  );
+
+  test('should drop the token and go to login saying the session expired when the retry answers 401', async () => {
+    // Arrange: sin red al abrir; en el reintento el servidor dice que el token
+    // ya no sirve. Lo que hace el interceptor de api.js con un 401 (borrar el
+    // token y avisar con SESION_EXPIRADA) se repite aqui porque api esta simulado.
+    mockGet = vi.fn()
+      .mockImplementationOnce(async () => { throw { status: 0, code: 'NETWORK', message: 'Sin conexion', isNetwork: true }; })
+      .mockImplementationOnce(async () => {
+        localStorage.removeItem(TOKEN_KEY);
+        window.dispatchEvent(new CustomEvent(SESION_EXPIRADA, { detail: { code: 'TOKEN_INVALID' } }));
+        throw { status: 401, code: 'TOKEN_INVALID', message: 'Token no valido', isNetwork: false };
+      });
+    abrirPanel();
+    expect(await screen.findByRole('button', { name: 'Reintentar' })).toBeInTheDocument();
+
+    // Act
+    await act(async () => { screen.getByRole('button', { name: 'Reintentar' }).click(); });
+
+    // Assert
+    expect(await screen.findByText('Pantalla de login')).toBeInTheDocument();
+    expect(localStorage.getItem(TOKEN_KEY)).toBeNull();
+    expect(screen.getByText('Tu sesión expiró. Inicia sesión de nuevo.')).toBeInTheDocument();
+  });
+});
 
 describe('AuthContext: el rol', () => {
   test.each([

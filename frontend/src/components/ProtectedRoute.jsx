@@ -20,10 +20,12 @@ export default function ProtectedRoute({ roles, children }) {
     return (
       <div className="boot-shell">
         <div className="alert alert-warning" role="alert" style={{ maxWidth: 420 }}>
-          <span className="material-symbols-outlined icon" aria-hidden="true">wifi_off</span>
+          <span className="material-symbols-outlined icon" aria-hidden="true">{sinVerificar === 'servidor' ? 'cloud_off' : 'wifi_off'}</span>
           <div>
             <p style={{ margin: '0 0 12px' }}>
-              No pudimos comprobar tu sesión. Revisa tu conexión e intenta de nuevo.
+              {sinVerificar === 'servidor'
+                ? 'No pudimos comprobar tu sesión: el servidor no respondió bien. Intenta de nuevo en un momento.'
+                : 'No pudimos comprobar tu sesión. Revisa tu conexión e intenta de nuevo.'}
             </p>
             <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
               <button type="button" className="btn btn-primary" onClick={reintentarSesion} disabled={reintentando}>
