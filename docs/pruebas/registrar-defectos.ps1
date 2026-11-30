@@ -48,13 +48,13 @@ function Set-Defecto($numero, $severidad, $estado) {
 # 2. Severidad y estado de los defectos registrados (D-01 a D-09)
 Set-Defecto 24  'alta'  'verificado'
 Set-Defecto 80  'alta'  'verificado'
-Set-Defecto 87  'alta'  'abierto'
+Set-Defecto 87  'alta'  'verificado'
 Set-Defecto 95  'alta'  'verificado'
-Set-Defecto 89  'media' 'abierto'
+Set-Defecto 89  'media' 'verificado'
 Set-Defecto 98  'media' 'abierto'
 Set-Defecto 99  'media' 'abierto'
-Set-Defecto 111 'media' 'abierto'
-Set-Defecto 88  'baja'  'abierto'
+Set-Defecto 111 'media' 'verificado'
+Set-Defecto 88  'baja'  'verificado'
 
 # 3. D-10: el issue del caso CP-12
 $titulo = 'El alta de miembro con un nombre de 101 caracteres responde 503 en vez de 400'

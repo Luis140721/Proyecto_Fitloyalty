@@ -52,7 +52,9 @@ tanto en Bash como en PowerShell, con los mismos números.
 - La colección pasa 29 de 29.
 - No hay defectos de severidad crítica abiertos.
 
-**Siguen abiertos 6 defectos**, todos registrados y sin bloquear la entrega:
+**Siguen abiertos 6 defectos**, todos registrados y sin bloquear la entrega.
+El 2026-11-29 se verificaron y cerraron D-03, D-05, D-08 y D-09; quedan abiertos
+D-06 y D-07 (estado actual en [defectos.md](defectos.md)).
 
 | Severidad | Defecto |
 |---|---|
