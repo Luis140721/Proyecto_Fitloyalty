@@ -64,7 +64,7 @@ const pedir = (metodo, ruta, token = ADMIN()) => request(app)[metodo](`/api${rut
 // Responde cada consulta que coincida con el patron; el orden importa (gana la primera).
 const responder = (...reglas) => { mockReglas = reglas; };
 const filas = (rows) => () => ({ rows });
-const falla = () => () => { throw new Error('conexion perdida'); };
+const falla = () => () => { throw Object.assign(new Error('conexion perdida'), { code: 'ECONNRESET' }); };
 const llamadas = (patron) => mockLlamadas.filter(({ sql }) => patron.test(sql));
 
 beforeAll(() => {

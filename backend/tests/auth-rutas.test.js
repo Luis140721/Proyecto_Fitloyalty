@@ -208,7 +208,7 @@ describe('POST /api/auth/login', () => {
   });
 
   test('si la base no responde devuelve 503 y no 500', async () => {
-    mockQuery.mockRejectedValue(new Error('connect ECONNREFUSED'));
+    mockQuery.mockRejectedValue(Object.assign(new Error('connect ECONNREFUSED'), { code: 'ECONNREFUSED' }));
 
     const r = await entrar({ email: 'ana@gym.co', password: 'clave123' });
 

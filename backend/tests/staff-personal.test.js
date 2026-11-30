@@ -236,7 +236,7 @@ describe('PATCH /api/admin/staff/:id: allowed changes', () => {
     expect(r.status).toBe(503);
     expect(r.body.code).toBe('DB_UNREACHABLE');
     expect(usuario(ANA)).toEqual(antes);
-    expect(console.error).toHaveBeenCalledWith(registro, undefined, 'conexion perdida');
+    expect(console.error).toHaveBeenCalledWith(registro, 'ECONNRESET', 'conexion perdida');
   });
 });
 
@@ -292,6 +292,6 @@ describe('GET /api/admin/staff: the staff list', () => {
     // Assert
     expect(r.status).toBe(503);
     expect(r.body.code).toBe('DB_UNREACHABLE');
-    expect(console.error).toHaveBeenCalledWith('[GET /admin/staff] code:', undefined, 'msg:', 'conexion perdida', 'sql:', '(invisible)');
+    expect(console.error).toHaveBeenCalledWith('[GET /admin/staff] code:', 'ECONNRESET', 'msg:', 'conexion perdida', 'sql:', '(invisible)');
   });
 });

@@ -650,7 +650,7 @@ describe('GET /api/auth/me and POST /api/auth/logout', () => {
     // Dobles: fake de la BD que falla y spy en console.error. Verifica estado (la
     // respuesta) y comportamiento (el registro del error).
     // Arrange
-    mockBd = crearBd([[reglaPerfil, falla(undefined, 'conexion perdida')]]);
+    mockBd = crearBd([[reglaPerfil, falla('57P01', 'conexion perdida')]]);
 
     // Act
     const r = await perfil();
@@ -659,6 +659,20 @@ describe('GET /api/auth/me and POST /api/auth/logout', () => {
     expect(r.status).toBe(503);
     expect(r.body).toEqual({ error: 'No pudimos cargar tu perfil. Intenta de nuevo.', code: 'DB_UNREACHABLE' });
     expect(console.error).toHaveBeenCalledWith('[GET /auth/me] Error:', 'conexion perdida');
+  });
+
+  // #99: una columna que no existe es un defecto del codigo o del esquema, no
+  // una caida: 500, para que no se esconda detras de «intenta de nuevo».
+  test('should answer 500 INTERNAL_ERROR, not 503, when the profile query fails for a reason other than the connection', async () => {
+    // Arrange
+    mockBd = crearBd([[reglaPerfil, falla('42703', 'column "x" does not exist')]]);
+
+    // Act
+    const r = await perfil();
+
+    // Assert
+    expect(r.status).toBe(500);
+    expect(r.body.code).toBe('INTERNAL_ERROR');
   });
 
   test('should confirm the logout without touching the database when the token is valid', async () => {

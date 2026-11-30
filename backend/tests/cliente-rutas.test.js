@@ -52,7 +52,7 @@ const pedir = (metodo, ruta) => request(app)[metodo](`/api/cliente${ruta}`).set(
 
 const responder = (...reglas) => { mockReglas = reglas; };
 const filas = (rows) => () => ({ rows });
-const falla = () => () => { throw new Error('conexion perdida'); };
+const falla = () => () => { throw Object.assign(new Error('conexion perdida'), { code: 'ECONNRESET' }); };
 const llamadas = (patron) => mockLlamadas.filter(({ sql }) => patron.test(sql));
 
 /** La fila que lee el login: el miembro con su gimnasio. */
@@ -374,6 +374,19 @@ describe('PUT /api/cliente/me: what the member can edit', () => {
     // Assert
     expect(r.status).toBe(404);
     expect(r.body.code).toBe('MEMBER_NOT_FOUND');
+  });
+
+  // #99: un valor que la BD rechaza (22003, fuera de rango) no es «intenta de nuevo».
+  test('should answer 500 INTERNAL_ERROR, not 503, when the database rejects the value', async () => {
+    // Arrange
+    responder([/UPDATE miembro SET/, () => { throw Object.assign(new Error('value out of range'), { code: '22003' }); }]);
+
+    // Act
+    const r = await pedir('put', '/me').send({ objetivo: 'Bajar de peso' });
+
+    // Assert
+    expect(r.status).toBe(500);
+    expect(r.body.code).toBe('INTERNAL_ERROR');
   });
 
   test('should answer 503 DB_UNREACHABLE when the update fails', async () => {

@@ -23,6 +23,7 @@ const pool    = require('../db/db');
 const { authenticate, authorize } = require('../middleware/auth');
 const asyncHandler = require('../lib/asyncHandler');
 const { AppError } = require('../lib/errors');
+const { errorDeBd, esErrorDeConexion } = require('../lib/errores-bd');
 const { exigirSinDuplicados, exigirSinDuplicadosAlEditar, puedeDuplicar, errorDeDuplicado } = require('../lib/miembro-duplicado');
 const { requireActiveTrial } = require('../lib/trial');
 const { z } = require('zod');
@@ -64,18 +65,7 @@ function idDeMiembro(texto) {
   return Number(texto);
 }
 
-// La BD no responde: un error de red de Node, una de las clases de conexion de
-// PostgreSQL (08, 57P01 a 57P03 y 53300) o lo que pg lanza sin codigo cuando se
-// corta la conexion o el pool no la consigue a tiempo. Solo eso es 503 "intenta
-// de nuevo"; cualquier otro error (un dato, una columna, un fallo del codigo) es
-// real y sigue al errorHandler (500).
-const CODIGOS_DE_RED = new Set(['ECONNREFUSED', 'ECONNRESET', 'ETIMEDOUT', 'EPIPE', 'ENOTFOUND', 'EHOSTUNREACH', 'ENETUNREACH', 'EAI_AGAIN']);
-const PG_SIN_CONEXION = /Connection terminated|timeout exceeded when trying to connect|Client has encountered a connection error/i;
-function esErrorDeConexion(err) {
-  const codigo = err && err.code;
-  if (codigo) return CODIGOS_DE_RED.has(codigo) || /^08/.test(codigo) || /^57P0[1-3]$/.test(codigo) || codigo === '53300';
-  return PG_SIN_CONEXION.test((err && err.message) || '');
-}
+// esErrorDeConexion vive en lib/errores-bd.js (#99): solo la BD sin responder es 503.
 
 // Clave secreta para cifrar QR (en producción debería estar en variables de entorno)
 const QR_ENCRYPTION_KEY = process.env.QR_ENCRYPTION_KEY || 'FitLoyalty2024SecretKey';
@@ -720,7 +710,7 @@ router.get(
       return res.json({ miembros, total: totalQ.rows[0].total, page, pageSize });
     } catch (err) {
       console.error('[GET /admin/miembros] Error:', err.message);
-      throw new AppError(503, 'No pudimos listar los miembros. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos listar los miembros. Intenta de nuevo.');
     }
   })
 );
@@ -861,7 +851,7 @@ router.post(
         if (repetido) throw repetido;
         console.error('[POST /admin/miembros] Error al guardar el miembro:', dbErr);
         // 503 como el resto del API cuando la BD falla (#92); develop decia 500.
-        throw new AppError(503, 'No pudimos crear el miembro. Intenta de nuevo.', 'DB_UNREACHABLE');
+        throw errorDeBd(dbErr, 'No pudimos crear el miembro. Intenta de nuevo.');
       } finally {
         client.release();
       }
@@ -929,7 +919,7 @@ router.post(
     } catch (err) {
       if (err instanceof AppError) throw err;
       console.error('[POST /admin/miembros] Error:', err.message);
-      throw new AppError(503, 'No pudimos crear el miembro. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos crear el miembro. Intenta de nuevo.');
     }
   })
 );
@@ -973,7 +963,7 @@ router.get(
     } catch (err) {
       if (err instanceof AppError) throw err;
       console.error('[GET /admin/miembros/lookup] Error:', err.message);
-      throw new AppError(503, 'No pudimos buscar el miembro. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos buscar el miembro. Intenta de nuevo.');
     }
   })
 );
@@ -1033,7 +1023,7 @@ router.get(
     } catch (err) {
       if (err instanceof AppError) throw err;
       console.error('[GET /admin/miembros/:id] Error:', err.message);
-      throw new AppError(503, 'No pudimos cargar el miembro. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos cargar el miembro. Intenta de nuevo.');
     }
   })
 );
@@ -1084,7 +1074,7 @@ router.put(
         const repetido = errorDeDuplicado(err);
         if (repetido) throw repetido;
         console.error('[PUT /admin/miembros/:id] Error:', err.message);
-        throw new AppError(503, 'No pudimos actualizar el miembro. Intenta de nuevo.', 'DB_UNREACHABLE');
+        throw errorDeBd(err, 'No pudimos actualizar el miembro. Intenta de nuevo.');
       } finally {
         if (client) client.release();
       }
@@ -1140,7 +1130,7 @@ router.put(
       const repetido = errorDeDuplicado(err);
       if (repetido) throw repetido;
       console.error('[PUT /admin/miembros/:id] Error:', err.message);
-      throw new AppError(503, 'No pudimos actualizar el miembro. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos actualizar el miembro. Intenta de nuevo.');
     } finally {
       if (client) client.release();
     }
@@ -1170,7 +1160,7 @@ router.delete(
     } catch (err) {
       if (err instanceof AppError) throw err;
       console.error('[DELETE /admin/miembros/:id] Error:', err.message);
-      throw new AppError(503, 'No pudimos desactivar el miembro. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos desactivar el miembro. Intenta de nuevo.');
     }
   })
 );
@@ -1210,7 +1200,7 @@ router.delete(
       if (client) await client.query('ROLLBACK').catch(() => {});
       if (err instanceof AppError) throw err;
       console.error('[DELETE /admin/miembros/:id/permanent] Error:', err.message);
-      throw new AppError(503, 'No pudimos eliminar el miembro. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos eliminar el miembro. Intenta de nuevo.');
     } finally {
       if (client) client.release();
     }
@@ -1271,7 +1261,7 @@ router.get(
     } catch (err) {
       if (!esErrorDeConexion(err)) throw err;
       console.error('[GET /admin/miembros/:id/plan] Error:', err.message);
-      throw new AppError(503, 'No pudimos cargar el plan. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos cargar el plan. Intenta de nuevo.');
     }
   })
 );
@@ -1356,7 +1346,7 @@ router.post(
       await client.query('ROLLBACK').catch(() => {});
       if (err instanceof AppError) throw err;
       console.error('[POST /admin/miembros/:id/congelar] Error:', err.message);
-      throw new AppError(503, 'No pudimos congelar la membresía. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos congelar la membresía. Intenta de nuevo.');
     } finally {
       client.release();
     }
@@ -1413,7 +1403,7 @@ router.post(
       await client.query('ROLLBACK').catch(() => {});
       if (err instanceof AppError) throw err;
       console.error('[POST /admin/miembros/:id/descongelar] Error:', err.message);
-      throw new AppError(503, 'No pudimos descongelar la membresía. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos descongelar la membresía. Intenta de nuevo.');
     } finally {
       client.release();
     }
@@ -1489,7 +1479,7 @@ router.put(
     } catch (err) {
       if (err instanceof AppError || !esErrorDeConexion(err)) throw err;
       console.error('[PUT /admin/miembros/:id/plan] Error:', err.message);
-      throw new AppError(503, 'No pudimos guardar el plan. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos guardar el plan. Intenta de nuevo.');
     }
 
     return res.json({ message: 'Plan actualizado.', plan });

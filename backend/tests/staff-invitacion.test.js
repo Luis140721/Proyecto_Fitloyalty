@@ -430,6 +430,23 @@ describe('accept and revoke: when the link cannot be used', () => {
     expect(console.error).toHaveBeenCalledWith('[POST /auth/accept-invite] Error:', 'conexion perdida', expect.any(String));
   });
 
+  // #99: el correo ya tiene cuenta en OTRO gimnasio. Pasa el chequeo de la ruta
+  // (que mira solo este gimnasio) y choca con el UNIQUE de usuario.email. Antes
+  // respondia 503 «intenta de nuevo», y reintentar nunca servia.
+  test('should answer 409 USER_EMAIL_TAKEN and keep the invitation pending when the email has an account in another gym', async () => {
+    // Arrange
+    await invitar(ANA);
+    mockBd.usuarios.push({ id_usuario: 50, id_gimnasio: 99, nombre: 'Ana en otro gym', email: ANA.email.toLowerCase(), id_rol: 1, activo: true, fecha_creacion: new Date() });
+
+    // Act
+    const r = await aceptar(tokenDelCorreo());
+
+    // Assert
+    expect(r.status).toBe(409);
+    expect(r.body).toEqual({ error: 'Ese correo ya tiene una cuenta en FitLoyalty. Pídele al dueño que invite otro correo.', code: 'USER_EMAIL_TAKEN' });
+    expect(mockBd.invitaciones[0].fecha_aceptacion).toBeNull();
+  });
+
   test('should answer 400 when the invitation id to revoke is not a number', async () => {
     // Doble: fake de la BD. Verifica estado: la invitacion sigue pendiente.
     // Arrange

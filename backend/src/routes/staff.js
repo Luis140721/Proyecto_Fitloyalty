@@ -20,6 +20,7 @@ const pool    = require('../db/db');
 const { authenticate, authorize } = require('../middleware/auth');
 const asyncHandler = require('../lib/asyncHandler');
 const { AppError } = require('../lib/errors');
+const { errorDeBd } = require('../lib/errores-bd');
 const { requireActiveTrial } = require('../lib/trial');
 const { sendStaffInvite } = require('../lib/email');
 const { generateToken, hashToken } = require('../lib/invitations');
@@ -200,7 +201,7 @@ router.post(
       inv = rows[0];
     } catch (err) {
       console.error('[POST /admin/staff/invite] Error insertando invitacion:', err.message);
-      throw new AppError(503, 'No pudimos crear la invitacion. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos crear la invitacion. Intenta de nuevo.');
     }
 
     const acceptUrl = buildAcceptUrl(token);
@@ -263,7 +264,7 @@ router.get(
       return res.json({ invitations: rows });
     } catch (err) {
       console.error('[GET /admin/staff/invitations] Error:', err.message);
-      throw new AppError(503, 'No pudimos listar las invitaciones. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos listar las invitaciones. Intenta de nuevo.');
     }
   })
 );
@@ -292,7 +293,7 @@ router.post(
       ));
     } catch (err) {
       console.error('[POST /admin/staff/invitations/:id/revoke] Error:', err.message);
-      throw new AppError(503, 'No pudimos revocar la invitacion. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos revocar la invitacion. Intenta de nuevo.');
     }
     if (rows.length === 0) throw new AppError(404, 'Invitacion no encontrada o ya finalizo.', 'INVITE_NOT_FOUND');
     return res.json({ message: 'Invitacion revocada.', invitation: rows[0] });
@@ -389,7 +390,7 @@ router.get(
       return res.json({ staff: rows });
     } catch (err) {
       console.error('[GET /admin/staff] code:', err.code, 'msg:', err.message, 'sql:', err.sql || '(invisible)');
-      throw new AppError(503, 'No pudimos listar el equipo. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos listar el equipo. Intenta de nuevo.');
     }
   })
 );
@@ -436,7 +437,7 @@ router.patch(
       actual = rows[0];
     } catch (err) {
       console.error('[PATCH /admin/staff/:id] Error consultando usuario:', err.code, err.message);
-      throw new AppError(503, 'No pudimos actualizar al usuario. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos actualizar al usuario. Intenta de nuevo.');
     }
     if (!actual) throw new AppError(404, 'Usuario no encontrado en este gimnasio.', 'STAFF_NOT_FOUND');
 
@@ -480,7 +481,7 @@ router.patch(
       actualizado = rows[0];
     } catch (err) {
       console.error('[PATCH /admin/staff/:id] Error actualizando usuario:', err.code, err.message);
-      throw new AppError(503, 'No pudimos actualizar al usuario. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos actualizar al usuario. Intenta de nuevo.');
     }
     if (!actualizado) throw new AppError(404, 'Usuario no encontrado en este gimnasio.', 'STAFF_NOT_FOUND');
 
@@ -512,7 +513,7 @@ router.get('/auth/accept-invite/:token', asyncHandler(async (req, res) => {
     inv = rows[0];
   } catch (err) {
     console.error('[GET /auth/accept-invite/:token] Error:', err.message);
-    throw new AppError(503, 'No pudimos validar la invitacion. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos validar la invitacion. Intenta de nuevo.');
   }
   if (!inv) throw new AppError(404, 'Invitacion no encontrada', 'INVITE_NOT_FOUND');
   if (inv.fecha_aceptacion) throw new AppError(410, 'Esta invitacion ya fue aceptada.', 'INVITE_ALREADY_ACCEPTED');
@@ -627,8 +628,14 @@ router.post('/auth/accept-invite', asyncHandler(async (req, res) => {
   } catch (err) {
     try { await client.query('ROLLBACK'); } catch (_) {}
     if (err instanceof AppError) throw err;
+    // usuario.email es UNIQUE en todo el sistema, no por gimnasio: un correo
+    // con cuenta en otro gimnasio pasa el chequeo de arriba y choca aqui.
+    // Antes salia 503 «intenta de nuevo» y reintentar no servia de nada (#99).
+    if (err.code === '23505' && err.constraint === 'usuario_email_key') {
+      throw new AppError(409, 'Ese correo ya tiene una cuenta en FitLoyalty. Pídele al dueño que invite otro correo.', 'USER_EMAIL_TAKEN');
+    }
     console.error('[POST /auth/accept-invite] Error:', err.message, err.stack);
-    throw new AppError(503, 'Error al aceptar la invitacion. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'Error al aceptar la invitacion. Intenta de nuevo.');
   } finally {
     client.release();
   }

@@ -42,7 +42,7 @@ function crearBdFalsa() {
   const filaPersonal = (u) => ({ id_usuario: u.id_usuario, nombre: u.nombre, email: u.email, id_rol: u.id_rol, activo: u.activo, rol: rolNombre(u.id_rol), es_dueno: esDueno(u) });
 
   async function query(sql, params = []) {
-    if (bd.fallaCon && bd.fallaCon.test(sql)) throw new Error('conexion perdida');
+    if (bd.fallaCon && bd.fallaCon.test(sql)) throw Object.assign(new Error('conexion perdida'), { code: 'ECONNRESET' });
     if (/^\s*(BEGIN|COMMIT|ROLLBACK)\s*$/.test(sql)) return { rows: [] };
     if (/information_schema/.test(sql)) return { rows: [{ ...bd.esquema }] };
     if (/SELECT id_gimnasio, activo, trial_ends_at FROM gimnasio/.test(sql)) return { rows: delGimnasio(params[0]) };
@@ -116,6 +116,11 @@ function crearBdFalsa() {
       // activo y fecha_creacion los pone la BD por defecto.
       const usuario = { id_usuario: Math.max(0, ...bd.usuarios.map((u) => u.id_usuario)) + 1, activo: true, fecha_creacion: new Date() };
       columnas.forEach((c, n) => { usuario[c] = params[n]; });
+      // usuario.email es UNIQUE en todo el sistema (002_esquema_inicial.sql),
+      // no por gimnasio: el mismo error que daria PostgreSQL.
+      if (bd.usuarios.some((u) => u.email === usuario.email)) {
+        throw Object.assign(new Error('duplicate key value violates unique constraint "usuario_email_key"'), { code: '23505', constraint: 'usuario_email_key' });
+      }
       bd.usuarios.push(usuario);
       const { id_usuario, nombre, email, id_gimnasio, id_rol } = usuario;
       return { rows: [{ id_usuario, nombre, email, id_gimnasio, id_rol }] };
