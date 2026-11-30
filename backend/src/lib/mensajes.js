@@ -137,7 +137,7 @@ function avisoVenceHoy({ nombre, gymNombre, tipoPlan, fechaFin }) {
 // aviso, presumir la aceptacion por usar el QR o por "recibir" el mensaje, el
 // uso de imagen por defecto y la autorizacion de datos de salud y publicidad
 // metida dentro del contrato. Esta version (v2) las reemplaza; el detalle
-// esta en docs/evidencias/rqnf-18-contrato-consumidor.md.
+// esta en Documentación/evidencias/rqnf-18-contrato-consumidor.md.
 //
 // Es una implementacion tecnica: conviene que la revise un abogado antes de
 // usarla con miembros reales.

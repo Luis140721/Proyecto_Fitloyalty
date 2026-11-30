@@ -5,6 +5,8 @@ membresías, check-ins por QR y campañas de retención desde un panel único.
 
 Proyecto formativo — **SENA, TG. Análisis y Desarrollo de Software, Ficha 3228973 A, V Trimestre.**
 
+> **Toda la documentación está en la carpeta [`Documentación/`](Documentación/README.md).** Su índice dice dónde está cada ítem de la Lista de Chequeo T6, incluido el [informe de cierre en PDF](Documentación/Informe%20de%20Cierre%20T6%20FitLoyalty.pdf).
+
 ---
 
 ## Tabla de contenido
@@ -20,7 +22,7 @@ Proyecto formativo — **SENA, TG. Análisis y Desarrollo de Software, Ficha 322
 - [Pruebas](#pruebas)
 - [Correo transaccional (Brevo)](#correo-transaccional-brevo)
 - [Ramas](#ramas)
-- [Documentación](docs/README.md)
+- [Documentación](Documentación/README.md)
 - [Problemas frecuentes](#problemas-frecuentes)
 
 ---
@@ -79,7 +81,7 @@ docker compose down -v             # detener y BORRAR la base de datos
 docker compose exec db psql -U fitloyalty -d fitloyalty
 ```
 
-> Guía ampliada de Docker en [`docs/guias/DOCKER.md`](docs/guias/DOCKER.md).
+> Guía ampliada de Docker en [`Documentación/guias/como-correr-con-docker.md`](Documentación/guias/como-correr-con-docker.md).
 
 ---
 
@@ -202,8 +204,7 @@ Proyecto_FitLoyalty/
 │       └── styles/
 ├── fitloyalty_cliente/      → app móvil del miembro (Flutter)
 ├── ConsultasDB/             → scripts SQL de creación y poblado
-├── Documentación/           → backlog, casos de uso, estimaciones
-├── docs/                    → guías, arquitectura, sustentación, evidencias y seguimiento (ver docs/README.md)
+├── Documentación/           → TODA la documentación: documentos oficiales, entrega T6, pruebas, evidencias… (índice en Documentación/README.md)
 └── docker-compose.yml
 ```
 
@@ -211,9 +212,9 @@ Proyecto_FitLoyalty/
 
 ## API
 
-> **Documentación completa:** [`docs/api/API.md`](docs/api/API.md) tiene las 94 rutas, con quién puede usarlas,
+> **Documentación completa:** [`Documentación/arquitectura-y-api/rutas-de-la-api.md`](Documentación/arquitectura-y-api/rutas-de-la-api.md) tiene las 94 rutas, con quién puede usarlas,
 > qué reciben, qué responden y sus errores. Aquí queda solo un resumen. La arquitectura y el guion de la
-> demo están en [`docs/arquitectura/ARQUITECTURA.md`](docs/arquitectura/ARQUITECTURA.md).
+> demo están en [`Documentación/arquitectura-y-api/arquitectura.md`](Documentación/arquitectura-y-api/arquitectura.md).
 
 Base: `http://localhost:3001/api` (o `/api` a través de nginx en el puerto 5173).
 
@@ -349,7 +350,7 @@ En PowerShell, el segundo comando es
 
 ## Pruebas
 
-El proceso completo está en [`docs/pruebas/`](docs/pruebas/README.md): plan de pruebas,
+El proceso completo está en [`Documentación/pruebas/`](Documentación/pruebas/README.md): plan de pruebas,
 matriz de casos, colección Postman, reporte de ejecución y registro de defectos.
 
 | Nivel | Herramienta | Comando (desde la raíz) | Resultado del 2026-11-23 |
@@ -358,11 +359,11 @@ matriz de casos, colección Postman, reporte de ejecución y registro de defecto
 | Integración con BD real | Jest + PostgreSQL 16 | ver [Pruebas de integración](#pruebas-de-integración-bd-real) | 272 pasan (71 de ellas también corren en la fila anterior) |
 | Componentes frontend | Vitest + Testing Library + MSW | `pnpm --dir frontend test` | 895 pasan · cobertura 87,3 % |
 | End-to-end | Playwright (Chromium) | `pnpm --dir e2e run db:up` y `pnpm --dir e2e test` | 44 pasan |
-| API (matriz de casos) | Postman + Newman | ver [docs/pruebas/postman](docs/pruebas/postman/README.md) | 29 de 29 casos (el 2026-11-22 falló CP-12 → defecto D-10, #117, ya corregido) |
+| API (matriz de casos) | Postman + Newman | ver [Documentación/pruebas/postman](Documentación/pruebas/postman/README.md) | 29 de 29 casos (el 2026-11-22 falló CP-12 → defecto D-10, #117, ya corregido) |
 
 En total, 2.512 pruebas distintas, y pasan todas. El conteo está en el
-[reporte](docs/pruebas/reporte-ejecucion-2026-11-22.md#resumen); el bloque para
-repetirlo todo, en el [plan, sección 8](docs/pruebas/plan-de-pruebas.md#8-cómo-repetir-las-pruebas).
+[reporte](Documentación/pruebas/reporte-ejecucion-2026-11-22.md#resumen); el bloque para
+repetirlo todo, en el [plan, sección 8](Documentación/pruebas/plan-de-pruebas.md#8-cómo-repetir-las-pruebas).
 
 - **Módulo crítico:** el check-in. Cobertura de `backend/src/routes/checkin.js` 97,6 % y de
   `frontend/src/pages/CheckinPage.jsx` 97,7 %.
@@ -371,7 +372,7 @@ repetirlo todo, en el [plan, sección 8](docs/pruebas/plan-de-pruebas.md#8-cómo
 - **En el CI** (`.github/workflows/tests.yml`) corren los jobs `backend`, `frontend`,
   `integracion` y `e2e` en cada push y PR; la cobertura no puede bajar del umbral.
 - **Defectos:** se registran como issues con la etiqueta `bug`, una de severidad y una de estado
-  ([criterios y registro](docs/pruebas/defectos.md)). El commit que corrige un defecto lo
+  ([criterios y registro](Documentación/pruebas/defectos.md)). El commit que corrige un defecto lo
   referencia: `fix(modulo): ... (cierra #N)`.
 
 ---
@@ -432,7 +433,7 @@ docker compose logs backend | grep EMAIL
 
 Nadie hace push directo a `main` ni a `develop`. Flujo completo, releases, dueños de archivos y
 convención de nombres en [`CONTRIBUTING.md`](CONTRIBUTING.md). Plan de la semana en
-[`docs/plan-trabajo.md`](docs/plan-trabajo.md).
+[`Documentación/gestion-del-proyecto/plan-de-trabajo.md`](Documentación/gestion-del-proyecto/plan-de-trabajo.md).
 
 ---
 

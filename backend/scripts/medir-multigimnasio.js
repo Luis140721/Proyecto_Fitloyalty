@@ -25,7 +25,7 @@
  *   DATABASE_URL=postgres://usuario:clave@127.0.0.1:5432/fitloyalty_medicion \
  *   node scripts/medir-multigimnasio.js [gimnasios=1,10,50] [repeticiones=60]
  *
- * Resultado y lectura: docs/evidencias/rqnf-05-escalabilidad.md.
+ * Resultado y lectura: Documentación/evidencias/rqnf-05-escalabilidad.md.
  */
 process.env.ENABLE_WHATSAPP = 'false';
 process.env.DB_SSL = 'false';

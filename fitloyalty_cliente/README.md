@@ -81,7 +81,7 @@ PC: si ya tenías instalada la app construida en otro PC, desinstálala primero.
   app» del panel (#122). Hasta la próxima versión, para probarlas usa un backend local.
 - Los íconos (`android/app/src/main/res/mipmap-*/ic_launcher.png`) están en el repositorio y salen del logo de
   `frontend/src/assets/logo-icon-purple.svg`. El `.gitignore` ignora los demás `.png` (menos los de
-  `docs/evidencias/capturas/rqnf-06/`).
+  `Documentación/evidencias/capturas/rqnf-06/`).
 
 ---
 
