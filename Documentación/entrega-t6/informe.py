@@ -362,7 +362,7 @@ seccion('d3', '7', 'D3 · Pruebas de software', d7 + d8 + d9 + d10 + d11)
 # ---------------------------------------------------------------- D4
 d12 = item(12, 'README con pruebas y API documentada', '', f"""
 {ul('El <b>README</b> tiene la sección «Pruebas», que explica cómo correr cada tipo de prueba, y las secciones de arranque, variables de entorno y API.',
-    '<b>La API está documentada</b> en dos formas: una guía en texto (<code>API.md</code>) y la especificación OpenAPI (<code>openapi.json</code>), con <b>94 operaciones</b>. Una prueba automática (<code>openapi-rutas.test.js</code>) falla si el código y la documentación dejan de coincidir.',
+    '<b>La API está documentada</b> en dos formas: una guía en texto (<code>rutas-de-la-api.md</code>) y la especificación OpenAPI (<code>openapi.json</code>), con <b>94 operaciones</b>. Una prueba automática (<code>openapi-rutas.test.js</code>) falla si el código y la documentación dejan de coincidir.',
     'Como FitLoyalty tiene un solo backend (ver ítem 3), esta es la documentación de esa API.')}
 """, [arch('README.md', 'README.md, sección «Pruebas»'), arch('Documentación/arquitectura-y-api/rutas-de-la-api.md'), arch('Documentación/arquitectura-y-api/openapi.json'),
       arch('backend/tests/openapi-rutas.test.js')],
@@ -493,7 +493,7 @@ seccion('fuentes', '13', 'Fuentes de las cifras', tabla(['Cifra', 'Fuente en el 
     ['0 errores de ESLint', arch('Documentación/evidencias/t6-linter.md')],
     ['43 elementos de deuda técnica', arch('Documentación/cierre-t6/deuda-tecnica.md')],
     ['44 pruebas de punta a punta', arch('Documentación/pruebas/reporte-ejecucion-2026-11-22.md')],
-    ['Guion de demo de 15 pasos', arch('Documentación/arquitectura-y-api/arquitectura.md', 'ARQUITECTURA.md') + ', sección 4'],
+    ['Guion de demo de 15 pasos', arch('Documentación/arquitectura-y-api/arquitectura.md', 'arquitectura.md') + ', sección 4'],
     ['Releases en producción', arch('Documentación/cierre-t6/vision-cierre-t6-t7.md', 'vision-cierre-t6-t7.md') + ', sección 2.3'],
     ['6 revisiones obligatorias en cada PR', arch('.github/workflows/tests.yml') + ', ' + arch('.github/workflows/ci.yml') + ' y la protección de la rama develop en GitHub'],
     ['Token de 8 horas (24 en producción) y de 30 días', arch('backend/src/lib/auth-helpers.js') + ' y ' + arch('render.yaml')],

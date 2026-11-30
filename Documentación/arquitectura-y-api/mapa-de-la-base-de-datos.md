@@ -1,4 +1,4 @@
-# SCHEMA_MAP — FitLoyalty PostgreSQL
+# Mapa de la base de datos — FitLoyalty PostgreSQL
 
 > Generado por inspección directa de `information_schema` (sin asumir nada desde el código).
 > Esta pasada es **solo lectura**: no se modificó ningún archivo del proyecto.

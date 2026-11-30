@@ -89,8 +89,8 @@ Tablas completas:
 
 Salidas completas de Newman:
 
-- 2026-11-22: [evidencias/newman-develop-2026-11-22.txt](resultados-de-ejecucion/newman-develop-2026-11-22.txt)
-- 2026-11-23: [evidencias/newman-develop-2026-11-23.txt](resultados-de-ejecucion/newman-develop-2026-11-23.txt)
+- 2026-11-22: [resultados-de-ejecucion/newman-develop-2026-11-22.txt](resultados-de-ejecucion/newman-develop-2026-11-22.txt)
+- 2026-11-23: [resultados-de-ejecucion/newman-develop-2026-11-23.txt](resultados-de-ejecucion/newman-develop-2026-11-23.txt)
 
 | Carpeta | Casos | 2026-11-22 | 2026-11-23 |
 |---|---:|---|---|

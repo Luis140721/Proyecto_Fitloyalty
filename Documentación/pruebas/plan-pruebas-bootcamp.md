@@ -51,4 +51,4 @@ Cada paso se fusiona antes de empezar el siguiente, porque el CI de la semana 2 
 
 ## Estado actual del backend (medido el 2026-10-20)
 
-Cobertura: 18,08 % de líneas, 17,16 % de sentencias, 16,88 % de ramas y 21,69 % de funciones. Está en [cobertura-baseline-backend.txt](resultados-de-ejecucion/cobertura-linea-base-backend.txt). El umbral de `backend/jest.config.js` ya impide que baje.
+Cobertura: 18,08 % de líneas, 17,16 % de sentencias, 16,88 % de ramas y 21,69 % de funciones. Está en [cobertura-linea-base-backend.txt](resultados-de-ejecucion/cobertura-linea-base-backend.txt). El umbral de `backend/jest.config.js` ya impide que baje.

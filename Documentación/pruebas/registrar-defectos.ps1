@@ -90,7 +90,8 @@ Detalle del ciclo: `Documentación/pruebas/defectos.md` (D-10).
 }
 
 # 4. Comentario de verificación en #95 (una sola vez)
-$marca = 'Verificación del 2026-11-22 (Documentación/pruebas/defectos.md, D-04)'
+# La marca conserva la ruta que tenía el comentario ya publicado en #95, para no repetirlo.
+$marca = 'Verificación del 2026-11-22 (docs/pruebas/defectos.md, D-04)'
 $comentarios = gh issue view 95 --repo $Repo --json comments --jq '.comments[].body'
 if (-not ($comentarios -match [regex]::Escape($marca))) {
   $texto = @"
