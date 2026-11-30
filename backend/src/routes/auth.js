@@ -27,6 +27,7 @@ const pool    = require('../db/db');
 const { authenticate } = require('../middleware/auth');
 const asyncHandler     = require('../lib/asyncHandler');
 const { AppError }     = require('../lib/errors');
+const { errorDeBd }    = require('../lib/errores-bd');
 const { esEntornoDeDesarrollo } = require('../lib/entorno');
 const {
   validarEmail, validarContrasena, normEmail,
@@ -246,7 +247,7 @@ router.post('/login', asyncHandler(async (req, res) => {
     usuario = rows[0];
   } catch (err) {
     console.error('[POST /auth/login] Error consultando usuario:', err.message);
-    throw new AppError(503, 'No pudimos validar tus credenciales. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos validar tus credenciales. Intenta de nuevo.');
   }
 
   if (!usuario) throw new AppError(401, 'Credenciales incorrectas', 'BAD_CREDENTIALS');
@@ -316,7 +317,7 @@ router.get('/me', authenticate, asyncHandler(async (req, res) => {
   } catch (err) {
     if (err instanceof AppError) throw err;
     console.error('[GET /auth/me] Error:', err.message);
-    throw new AppError(503, 'No pudimos cargar tu perfil. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos cargar tu perfil. Intenta de nuevo.');
   }
 }));
 
@@ -348,7 +349,7 @@ router.post('/forgot-password', asyncHandler(async (req, res) => {
     usuario = rows[0];
   } catch (err) {
     console.error('[POST /auth/forgot-password] Error consultando usuario:', err.message);
-    throw new AppError(503, 'No pudimos procesar la solicitud. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos procesar la solicitud. Intenta de nuevo.');
   }
   if (!usuario) return res.json({ ...generic, resendAfterSeconds: 60 });
 
@@ -407,7 +408,7 @@ router.post('/verify-reset-code', asyncHandler(async (req, res) => {
     usuario = rows[0];
   } catch (err) {
     console.error('[POST /auth/verify-reset-code] Error consultando usuario:', err.message);
-    throw new AppError(503, 'No pudimos validar el codigo. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos validar el codigo. Intenta de nuevo.');
   }
   if (!usuario) throw new AppError(400, 'Codigo invalido', 'BAD_CODE');
 
@@ -416,7 +417,7 @@ router.post('/verify-reset-code', asyncHandler(async (req, res) => {
     ver = await verifyAndConsumeCode(usuario.id_usuario, code);
   } catch (err) {
     console.error('[POST /auth/verify-reset-code] Error verificando codigo:', err.message);
-    throw new AppError(503, 'No pudimos validar el codigo. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos validar el codigo. Intenta de nuevo.');
   }
   if (!ver.ok) {
     const reason = ver.reason === 'expirado' ? 'Codigo expirado'
@@ -458,7 +459,7 @@ router.post('/reset-password', asyncHandler(async (req, res) => {
       u = rows[0];
     } catch (err) {
       console.error('[POST /auth/reset-password] Error consultando usuario:', err.message);
-      throw new AppError(503, 'No pudimos procesar la solicitud. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos procesar la solicitud. Intenta de nuevo.');
     }
     if (!u) throw new AppError(404, 'Usuario no encontrado', 'USER_NOT_FOUND');
 
@@ -467,7 +468,7 @@ router.post('/reset-password', asyncHandler(async (req, res) => {
       ver = await verifyAndConsumeCode(u.id_usuario, code);
     } catch (err) {
       console.error('[POST /auth/reset-password] Error verificando codigo:', err.message);
-      throw new AppError(503, 'No pudimos procesar la solicitud. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos procesar la solicitud. Intenta de nuevo.');
     }
     if (!ver.ok) {
       const reason = ver.reason === 'expirado' ? 'Codigo expirado'
@@ -485,7 +486,7 @@ router.post('/reset-password', asyncHandler(async (req, res) => {
     rowCount = r.rowCount;
   } catch (err) {
     console.error('[POST /auth/reset-password] Error actualizando password:', err.message);
-    throw new AppError(503, 'No pudimos actualizar la contrasena. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos actualizar la contrasena. Intenta de nuevo.');
   }
   if (rowCount === 0) throw new AppError(404, 'Usuario no encontrado', 'USER_NOT_FOUND');
 
@@ -617,7 +618,7 @@ router.delete('/account', authenticate, asyncHandler(async (req, res) => {
     cuenta = rows[0];
   } catch (err) {
     console.error('[DELETE /auth/account] Error consultando usuario:', err.code, err.message);
-    throw new AppError(503, 'No pudimos validar tu cuenta. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos validar tu cuenta. Intenta de nuevo.');
   }
   if (!cuenta) throw new AppError(404, 'Usuario no encontrado', 'USER_NOT_FOUND');
   if (!cuenta.es_dueno) {

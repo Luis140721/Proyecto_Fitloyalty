@@ -44,7 +44,7 @@ const pedir = (metodo, ruta) => request(app)[metodo](`/api${ruta}`).set('Authori
 
 const responder = (...reglas) => { mockReglas = reglas; };
 const filas = (rows) => () => ({ rows });
-const falla = (code) => () => { const e = new Error('fallo de la BD'); if (code) e.code = code; throw e; };
+const falla = (code) => () => { const e = new Error('fallo de la BD'); e.code = code || 'ECONNRESET'; throw e; };
 const llamadas = (patron) => mockLlamadas.filter(({ sql }) => patron.test(sql));
 
 // Lo que conDiasAviso agrega a toda respuesta: dias de aviso del gimnasio, si
@@ -93,6 +93,20 @@ describe('GET /api/admin/config', () => {
     expect(r.status).toBe(200);
     expect(r.body.config).toEqual({ id_config: 9, id_gimnasio: 7, dias_aviso_vencimiento: 4, ...QR_DINAMICO, umbral_alerta_amarilla: 7, umbral_alerta_roja: 15 });
     expect(llamadas(/INSERT INTO config_gimnasio/)[0].params).toEqual([7]);
+  });
+
+  // #99: solo la BD sin responder es 503; un error de la consulta es real y
+  // sigue al errorHandler (500) en vez de pedir que se intente de nuevo.
+  test('should answer 500 INTERNAL_ERROR, not 503, when the query fails for a reason other than the connection', async () => {
+    // Arrange
+    responder([/FROM config_gimnasio/, falla('42703')]);
+
+    // Act
+    const r = await pedir('get', '/admin/config');
+
+    // Assert
+    expect(r.status).toBe(500);
+    expect(r.body.code).toBe('INTERNAL_ERROR');
   });
 
   test('should answer 503 DB_UNREACHABLE when the configuration cannot be read', async () => {

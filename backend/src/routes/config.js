@@ -11,6 +11,7 @@ const pool    = require('../db/db');
 const { authenticate, authorize } = require('../middleware/auth');
 const asyncHandler = require('../lib/asyncHandler');
 const { AppError } = require('../lib/errors');
+const { errorDeBd } = require('../lib/errores-bd');
 const { requireActiveTrial } = require('../lib/trial');
 const { z } = require('zod');
 const { formatZodError } = require('../lib/validators');
@@ -139,7 +140,7 @@ router.get(
       return res.json({ config: await conDiasAviso(gymId, rows[0]) });
     } catch (err) {
       console.error('[GET /admin/config] Error:', err.message);
-      throw new AppError(503, 'No pudimos cargar la configuración. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos cargar la configuración. Intenta de nuevo.');
     }
   })
 );
@@ -260,7 +261,7 @@ router.put(
     } catch (err) {
       if (err instanceof AppError) throw err;
       console.error('[PUT /admin/config] Error:', err.message);
-      throw new AppError(503, 'No pudimos actualizar la configuración. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos actualizar la configuración. Intenta de nuevo.');
     }
   })
 );
@@ -321,7 +322,7 @@ router.get(
       return res.json({ hitos: rows });
     } catch (err) {
       console.error('[GET /admin/hitos] Error:', err.message);
-      throw new AppError(503, 'No pudimos cargar los hitos. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos cargar los hitos. Intenta de nuevo.');
     }
   })
 );
@@ -347,7 +348,7 @@ router.post(
         throw new AppError(409, 'Ya existe un hito de ese tipo con ese valor.', 'HITO_DUPLICADO');
       }
       console.error('[POST /admin/hitos] Error:', err.message);
-      throw new AppError(503, 'No pudimos crear el hito. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos crear el hito. Intenta de nuevo.');
     }
   })
 );
@@ -385,7 +386,7 @@ router.put(
         throw new AppError(409, 'Ya existe un hito de ese tipo con ese valor.', 'HITO_DUPLICADO');
       }
       console.error('[PUT /admin/hitos] Error:', err.message);
-      throw new AppError(503, 'No pudimos actualizar el hito. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos actualizar el hito. Intenta de nuevo.');
     }
   })
 );
@@ -408,7 +409,7 @@ router.delete(
     } catch (err) {
       if (err instanceof AppError) throw err;
       console.error('[DELETE /admin/hitos] Error:', err.message);
-      throw new AppError(503, 'No pudimos desactivar el hito. Intenta de nuevo.', 'DB_UNREACHABLE');
+      throw errorDeBd(err, 'No pudimos desactivar el hito. Intenta de nuevo.');
     }
   })
 );

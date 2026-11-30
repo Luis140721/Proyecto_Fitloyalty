@@ -38,6 +38,7 @@ const pool = require('../db/db');
 const { authenticate, requireClient } = require('../middleware/auth');
 const asyncHandler = require('../lib/asyncHandler');
 const { AppError } = require('../lib/errors');
+const { errorDeBd } = require('../lib/errores-bd');
 const { generarTokenCliente, miembroSeguro } = require('../lib/auth-helpers');
 const { datosParaApp } = require('../lib/qr-dinamico');
 const { esElegible, ETIQUETAS, HOY } = require('../lib/segmentos');
@@ -112,7 +113,7 @@ router.post('/login', asyncHandler(async (req, res) => {
   } catch (err) {
     if (err instanceof AppError) throw err;
     console.error('[POST /cliente/login] Error:', err.message);
-    throw new AppError(503, 'No pudimos iniciar sesion. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos iniciar sesion. Intenta de nuevo.');
   }
 }));
 
@@ -155,7 +156,7 @@ router.get('/me', asyncHandler(async (req, res) => {
   } catch (err) {
     if (err instanceof AppError) throw err;
     console.error('[GET /cliente/me] Error:', err.message);
-    throw new AppError(503, 'No pudimos cargar tu perfil. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos cargar tu perfil. Intenta de nuevo.');
   }
 }));
 
@@ -261,7 +262,7 @@ router.put('/me', asyncHandler(async (req, res) => {
   } catch (err) {
     if (err instanceof AppError) throw err;
     console.error('[PUT /cliente/me] Error:', err.message);
-    throw new AppError(503, 'No pudimos actualizar tu perfil. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos actualizar tu perfil. Intenta de nuevo.');
   }
 }));
 
@@ -298,7 +299,7 @@ router.get('/qr', asyncHandler(async (req, res) => {
   } catch (err) {
     if (err instanceof AppError) throw err;
     console.error('[GET /cliente/qr] Error:', err.message);
-    throw new AppError(503, 'No pudimos cargar tu QR. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos cargar tu QR. Intenta de nuevo.');
   }
 }));
 
@@ -332,7 +333,7 @@ router.get('/membresia', asyncHandler(async (req, res) => {
   } catch (err) {
     if (err instanceof AppError) throw err;
     console.error('[GET /cliente/membresia] Error:', err.message);
-    throw new AppError(503, 'No pudimos cargar tu plan. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos cargar tu plan. Intenta de nuevo.');
   }
 }));
 
@@ -369,7 +370,7 @@ router.get('/asistencia', asyncHandler(async (req, res) => {
   } catch (err) {
     if (err instanceof AppError) throw err;
     console.error('[GET /cliente/asistencia] Error:', err.message);
-    throw new AppError(503, 'No pudimos cargar tu asistencia. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos cargar tu asistencia. Intenta de nuevo.');
   }
 }));
 
@@ -426,7 +427,7 @@ router.get('/gamificacion', asyncHandler(async (req, res) => {
   } catch (err) {
     if (err instanceof AppError) throw err;
     console.error('[GET /cliente/gamificacion] Error:', err.message);
-    throw new AppError(503, 'No pudimos cargar tus logros. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos cargar tus logros. Intenta de nuevo.');
   }
 }));
 
@@ -480,7 +481,7 @@ router.get('/retos', asyncHandler(async (req, res) => {
   } catch (err) {
     if (err instanceof AppError) throw err;
     console.error('[GET /cliente/retos] Error:', err.message);
-    throw new AppError(503, 'No pudimos cargar los retos. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos cargar los retos. Intenta de nuevo.');
   }
 }));
 
@@ -538,7 +539,7 @@ router.post('/retos/:id/unirse', asyncHandler(async (req, res) => {
   } catch (err) {
     if (err instanceof AppError) throw err;
     console.error('[POST /cliente/retos/unirse] Error:', err.message);
-    throw new AppError(503, 'No pudimos inscribirte en el reto. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos inscribirte en el reto. Intenta de nuevo.');
   }
 }));
 
@@ -584,7 +585,7 @@ router.get('/mensajes', asyncHandler(async (req, res) => {
     return res.json({ mensajes, no_leidos: noLeidos });
   } catch (err) {
     console.error('[GET /cliente/mensajes] Error:', err.message);
-    throw new AppError(503, 'No pudimos cargar tus mensajes. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos cargar tus mensajes. Intenta de nuevo.');
   }
 }));
 
@@ -599,7 +600,7 @@ router.patch('/mensajes/leidos', asyncHandler(async (req, res) => {
     return res.json({ message: 'Mensajes marcados como leidos.', marcados: rowCount, no_leidos: 0 });
   } catch (err) {
     console.error('[PATCH /cliente/mensajes/leidos] Error:', err.message);
-    throw new AppError(503, 'No pudimos marcar tus mensajes. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos marcar tus mensajes. Intenta de nuevo.');
   }
 }));
 
@@ -621,7 +622,7 @@ router.patch('/mensajes/:id/leido', asyncHandler(async (req, res) => {
   } catch (err) {
     if (err instanceof AppError) throw err;
     console.error('[PATCH /cliente/mensajes/:id/leido] Error:', err.message);
-    throw new AppError(503, 'No pudimos marcar el mensaje. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos marcar el mensaje. Intenta de nuevo.');
   }
 }));
 
@@ -705,7 +706,7 @@ router.get('/autorizaciones', asyncHandler(async (req, res) => {
   } catch (err) {
     if (err instanceof AppError) throw err;
     console.error('[GET /cliente/autorizaciones] Error:', err.message);
-    throw new AppError(503, 'No pudimos cargar tus autorizaciones. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos cargar tus autorizaciones. Intenta de nuevo.');
   }
 }));
 
@@ -760,7 +761,7 @@ router.patch('/autorizaciones/datos-sensibles', asyncHandler(async (req, res) =>
     if (client) await client.query('ROLLBACK').catch(() => {});
     if (err instanceof AppError) throw err;
     console.error('[PATCH /cliente/autorizaciones/datos-sensibles] Error:', err.message);
-    throw new AppError(503, 'No pudimos guardar tu autorización. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos guardar tu autorización. Intenta de nuevo.');
   } finally {
     if (client) client.release();
   }
@@ -772,7 +773,7 @@ router.get('/contrato', asyncHandler(async (req, res) => {
     c = await armarContrato(pool, req.user.idMiembro, req.user.gymId);
   } catch (err) {
     console.error('[GET /cliente/contrato] Error:', err.message);
-    throw new AppError(503, 'No pudimos cargar tu contrato. Intenta de nuevo.', 'DB_UNREACHABLE');
+    throw errorDeBd(err, 'No pudimos cargar tu contrato. Intenta de nuevo.');
   }
   if (!c || c.fila.activo === false) throw new AppError(404, 'Miembro no encontrado', 'MEMBER_NOT_FOUND');
   if (c.faltantes.length > 0) {

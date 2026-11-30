@@ -295,7 +295,7 @@ describe('staff.js: database errors and edge cases', () => {
     // console.error. Verifica la salida y el registro. La vista publica de la
     // invitacion no lleva token.
     // Arrange
-    mockBd = crearStub([reglaPrueba(), [consulta, new Error('conexion perdida')]]);
+    mockBd = crearStub([reglaPrueba(), [consulta, Object.assign(new Error('conexion perdida'), { code: 'ECONNRESET' })]]);
     const peticion = request(app)[metodo.toLowerCase()](ruta);
 
     // Act

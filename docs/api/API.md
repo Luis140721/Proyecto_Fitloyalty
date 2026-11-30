@@ -93,7 +93,7 @@ Casi todas las respuestas de error tienen la misma forma:
 | POST | `/api/auth/reset-password` | 🌐 | `password` y `resetToken` (o `email` y `code`) | Cambia la contraseña |
 | DELETE | `/api/auth/account` | 🔑 | `password`, `reason?` (hasta 1000) | Elimina el gimnasio completo y sus datos. Solo el dueño, confirmando su contraseña: otro admin recibe `403 NOT_OWNER`, quien no es admin `403 NOT_ADMIN` y una contraseña equivocada, `403 WRONG_PASSWORD`. Sin gimnasio en el token, `400 NO_GYM`; si el usuario o el gimnasio ya no existen, `404 USER_NOT_FOUND` o `404 GYM_NOT_FOUND`; si el borrado falla, `500 DELETE_FAILED` |
 | GET | `/api/auth/accept-invite/:token` | 🌐 | — | Muestra los datos de una invitación al equipo antes de aceptarla. Solo sirve mientras quien la creó siga siendo administrador activo del gimnasio |
-| POST | `/api/auth/accept-invite` | 🌐 | `token`, `password` (mín. 6), `nombre?` | Crea la cuenta del invitado |
+| POST | `/api/auth/accept-invite` | 🌐 | `token`, `password` (mín. 6), `nombre?` | Crea la cuenta del invitado. `409 USER_EMAIL_TAKEN` si el correo ya tiene cuenta, en ese gimnasio o en otro (el correo es único en todo el sistema) |
 
 Reglas de la contraseña en el registro y en la recuperación: al menos 6 caracteres, al menos un número y sin espacios (`backend/src/lib/validators.js`). `accept-invite` solo exige los 6 caracteres.
 

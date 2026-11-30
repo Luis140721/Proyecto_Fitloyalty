@@ -405,7 +405,7 @@ describe('DELETE /api/admin/miembros/:id/permanent: borra antes los envios del m
       if (/^(BEGIN|COMMIT|ROLLBACK)$/.test(s)) return {};
       if (/^DELETE FROM envio_mensaje/.test(s)) return { rowCount: 2 };
       if (/^DELETE FROM miembro/.test(s)) {
-        if (falla) throw new Error('caida');
+        if (falla) throw Object.assign(new Error('caida'), { code: 'ECONNRESET' });
         return { rows: existe ? [{ id_miembro: 12 }] : [] };
       }
       throw new Error('consulta inesperada: ' + s.slice(0, 60));
