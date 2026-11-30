@@ -4,6 +4,7 @@
 - el [README principal](../README.md), con el resumen del proyecto, cómo arrancarlo y la sección de pruebas;
 - [CONTRIBUTING](../CONTRIBUTING.md), con la forma de trabajar en equipo;
 - los README de cada parte del código: [e2e](../e2e/README.md) y [app del miembro](../fitloyalty_cliente/README.md).
+- la [matriz de rotación del bootcamp de pruebas](../docs/matriz-rotacion.md), en `docs/matriz-rotacion.md`, porque el bootcamp exige esa ruta exacta y los correos al profesor la enlazan.
 
 ## Entrega de T6
 
@@ -56,7 +57,7 @@ La prueba de humo en producción del 30 de noviembre está en [`evidencias/prueb
 |---|---|
 | [`cierre-t6/`](cierre-t6/) | Cierre de T6: [visión T6 → T7](cierre-t6/vision-cierre-t6-t7.md), [retrospectivas](cierre-t6/retrospectivas.md), [deuda técnica y comparación de los 4 backends](cierre-t6/deuda-tecnica.md) y [estado de las 53 historias de Azure](cierre-t6/estado-historias.md) |
 | [`requisitos/`](requisitos/) | [Matriz de requisitos](requisitos/matriz-de-requisitos.md), [estado de cada requisito con su evidencia](requisitos/estado-de-requisitos.md), el Excel de avance y el documento del proyecto con los requisitos al día |
-| [`pruebas/`](pruebas/README.md) | Todo el proceso de pruebas: plan, matriz de casos, colección Postman, reporte de ejecución, defectos, resultados de cada corrida y el plan del bootcamp de pruebas |
+| [`pruebas/`](pruebas/README.md) | Todo el proceso de pruebas: plan, matriz de casos, colección Postman, reporte de ejecución, defectos, resultados de cada corrida y el plan del bootcamp de pruebas. La matriz de rotación del bootcamp está en [`docs/matriz-rotacion.md`](../docs/matriz-rotacion.md) |
 | [`evidencias/`](evidencias/) | Una evidencia por requisito (RQF y RQNF), con capturas; la prueba de humo y el linter de T6 |
 | [`arquitectura-y-api/`](arquitectura-y-api/) | [Arquitectura y guion de la demo](arquitectura-y-api/arquitectura.md), [las 94 rutas de la API](arquitectura-y-api/rutas-de-la-api.md), la especificación [OpenAPI](arquitectura-y-api/openapi.json), el [mapa de la base de datos](arquitectura-y-api/mapa-de-la-base-de-datos.md), la [guía del código](arquitectura-y-api/guia-del-codigo.md) y la [decisión del QR dinámico](arquitectura-y-api/decision-0001-qr-dinamico-del-miembro.md) |
 | [`guias/`](guias/) | Cómo correr el proyecto: [sin Docker](guias/como-correr-sin-docker.md) y [con Docker](guias/como-correr-con-docker.md) |

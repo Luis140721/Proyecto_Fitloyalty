@@ -4,7 +4,7 @@ Documento de cierre de T6 — 2026-11-23, actualizado el 2026-11-29
 
 > **Criterio que cubre (lista T6, ítem 2, D1):** «≥2 sprints con retrospectiva que incluya reflexión explícita sobre el proceso de pruebas.»
 >
-> **Fuentes:** capturas del tablero de Azure (`Documentación/gestion-del-proyecto/historias-de-usuario/Capturas_Azure/sprint8.png` y `sprint9.png`), historia de `develop` y de la rama de pruebas `chore/test-semana-01`, PR e issues de GitHub, `Documentación/pruebas/matriz-de-rotacion-de-capas.md`, `Documentación/requisitos/estado-de-requisitos.md`, las evidencias de `Documentación/evidencias/` y el PR #118 de Daniel. Las opiniones del equipo las dio cada uno (Luis el 2026-11-24, Santiago el 2026-11-26 y Daniel el 2026-11-29) y se transcriben como las dieron, solo ordenadas en las preguntas.
+> **Fuentes:** capturas del tablero de Azure (`Documentación/gestion-del-proyecto/historias-de-usuario/Capturas_Azure/sprint8.png` y `sprint9.png`), historia de `develop` y de la rama de pruebas `chore/test-semana-01`, PR e issues de GitHub, `docs/matriz-rotacion.md`, `Documentación/requisitos/estado-de-requisitos.md`, las evidencias de `Documentación/evidencias/` y el PR #118 de Daniel. Las opiniones del equipo las dio cada uno (Luis el 2026-11-24, Santiago el 2026-11-26 y Daniel el 2026-11-29) y se transcriben como las dieron, solo ordenadas en las preguntas.
 
 ## Qué sprints se eligieron y por qué
 
@@ -57,13 +57,13 @@ Abiertos en el sprint y **no fusionados en él**: los PR de la semana 2 a la 6 d
 - **Las pruebas de contrato del #51 encontraron tres defectos reales** y los corrigieron en el mismo PR: con la base caída, `requireActiveTrial` respondía 500 sin código; el 403 de `authorize` mostraba los nombres internos de los roles («Rol requerido: admin o receptionist»); y fuera de `/api` Express devolvía su página HTML de error. Sin las correcciones fallaban 24 de las 34 pruebas. El PR documenta dos mutantes que sus pruebas detectan (quitar el chequeo de rol y no reconocer el JSON mal formado).
 - **El #55 llegó con su prueba de regresión** (`backend/tests/miembros-update.test.js`), que siguió en uso: se ajustó cuando RQNF-17 cambió el camino de la fecha vacía (`Documentación/evidencias/rqnf-17-datos-sensibles-menores.md`).
 - **RQNF-02 no se marcó con datos que no lo respaldaban.** El 2026-11-06 se contaron las corridas día por día y se dejó sin efecto el calendario que lo habría puesto en Parcial el 26 de octubre (#70, `Documentación/requisitos/estado-de-requisitos.md:99`).
-- **La línea base de cobertura se tomó del CI y no de Windows.** Con el mismo código, Windows (archivos con CRLF) daba 1,09 % de líneas en el frontend y el CI 0,89 % (`Documentación/pruebas/matriz-de-rotacion-de-capas.md`, «Cobertura semanal»; #61).
+- **La línea base de cobertura se tomó del CI y no de Windows.** Con el mismo código, Windows (archivos con CRLF) daba 1,09 % de líneas en el frontend y el CI 0,89 % (`docs/matriz-rotacion.md`, «Cobertura semanal»; #61).
 
 ### Qué salió mal
 
 - **El monitor de disponibilidad corría pero no medía.** GitHub hizo 43 de las 2.244 mediciones programadas del 2026-10-26 al 2026-11-05 (1,9 %), y las 34 fallidas eran tiempos de espera de 30 s porque Render se dormía entre corrida y corrida, no caídas (`Documentación/evidencias/rqnf-02-disponibilidad.md`, «Reporte del período»).
 - **Los PR se quedaron sin revisar.** Los once PR del bootcamp que Luis abrió el 2026-10-28 se fusionaron el 2026-11-19, 22 días después; el release 1 estuvo abierto del 2026-10-25 al 2026-11-20 y, mientras tanto, producción siguió con la rama `santiago` de septiembre (`Documentación/requisitos/estado-de-requisitos.md:92`, `:105`). Según Luis (2026-11-24), se consideró que había tiempo.
-- **Daniel no entregó sus partes.** D4 se cerró sin fusionar (#52), D5 y D6 siguen abiertos (#53 y #54), y en el bootcamp solo tiene el E2E de la semana 1; de la semana 2 a la 8 figura «No entregó» (`Documentación/pruebas/matriz-de-rotacion-de-capas.md`).
+- **Daniel no entregó sus partes.** D4 se cerró sin fusionar (#52), D5 y D6 siguen abiertos (#53 y #54), y en el bootcamp solo tiene el E2E de la semana 1; de la semana 2 a la 8 figura «No entregó» (`docs/matriz-rotacion.md`).
 - **El E2E del alta de la semana 1 no probaba el alta.** Simulaba todo el API con `page.route('**/api/**')`, que respondía `{}` a todo, incluido el login, así que un alta rota en el backend seguía en verde (descripción del #91).
 
 ### Qué aprendimos sobre las pruebas
@@ -149,7 +149,7 @@ El objetivo se fue dando con el bootcamp (Luis, 2026-11-24); no quedó uno escri
   - #91: cinco defectos en el alta de miembro (por ejemplo, un clic en «Siguiente →» del paso 4 creaba el miembro) y el #87, registrado con un `test.fail()` que falla siempre.
   - #84: en el login no apareció ningún defecto de tiempos; los cuatro tests quedan como red de seguridad.
 - **El CI quedó como red obligatoria.** Desde el 2026-11-22, `main` y `develop` exigen seis checks; el #113 rompió a propósito un test por capa y GitHub bloqueó la fusión. El job `integracion` falla si queda un solo test saltado (#78).
-- **La cobertura subió de forma sostenida:** backend de 18,08 % de líneas (línea base del 2026-10-20) a 91,66 %, y frontend de 1,11 % a 85,73 % (`Documentación/pruebas/matriz-de-rotacion-de-capas.md`, fila S8).
+- **La cobertura subió de forma sostenida:** backend de 18,08 % de líneas (línea base del 2026-10-20) a 91,66 %, y frontend de 1,11 % a 85,73 % (`docs/matriz-rotacion.md`, fila S8).
 - **Las pruebas del bootcamp protegieron la integración de la Ley 2300.** Al fusionar `develop` en la rama de RQNF-16, 41 pruebas del bootcamp fallaron (25 en el backend y 16 en el panel). Se adaptaron sin quitar casos y destaparon 6 errores, entre ellos que el envío a mano de una campaña armaba el texto sin la fecha de vencimiento (`Documentación/evidencias/rqnf-16-ley-2300.md`, «Errores que destaparon esas pruebas»).
 
 ### Qué salió mal

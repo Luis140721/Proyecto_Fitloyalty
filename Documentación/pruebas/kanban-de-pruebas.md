@@ -182,7 +182,7 @@ Cada persona debe tener commits propios en ≥ 3 áreas distintas antes de la su
   - Qué queda fuera y por qué (admin.js si se excluyó)
   - Listado explícito de archivos excluidos de cobertura (config, types, mocks, seeders)
   - Hallazgos conocidos
-- [ ] **Santiago** — **Matriz de rotación final**: confirmar que cada integrante tiene commits propios en ≥ 3 áreas. Capturas en `Documentación/pruebas/matriz-de-rotacion-de-capas.md`.
+- [ ] **Santiago** — **Matriz de rotación final**: confirmar que cada integrante tiene commits propios en ≥ 3 áreas. Capturas en `docs/matriz-rotacion.md`.
 
 **Acceptance criterios:**
 - Coverage ≥ 80% en frontend **y** backend, exigida en CI
