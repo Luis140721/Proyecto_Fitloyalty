@@ -26,6 +26,12 @@ import QRCode from 'qrcode';
 // CampoFecha usa locale="es": sin registrarlo, el calendario sale en ingles.
 registerLocale('es', es);
 
+/** El celular solo con dígitos y sin el 57 delante: así lo busca la app del miembro. */
+function soloDigitosCelular(telefono) {
+  const d = String(telefono || '').replace(/\D/g, '');
+  return d.length === 12 && d.startsWith('57') ? d.slice(2) : d;
+}
+
 /** Mensaje de error bajo un campo. No renderiza nada si no hay error. */
 function ErrorCampo({ msg }) {
   if (!msg) return null;
@@ -424,7 +430,7 @@ export default function MiembrosPage() {
       else if (f.nombre.trim().length < 2) e.nombre = 'El nombre es demasiado corto.';
       if (!f.documento?.trim()) e.documento = 'Escribe el número de documento.';
       else if (f.documento.trim().length < 5) e.documento = 'El documento parece incompleto.';
-      const tel = (f.telefono || '').replace(/\D/g, '');
+      const tel = soloDigitosCelular(f.telefono);
       if (!tel) e.telefono = 'Escribe el teléfono.';
       else if (tel.length !== 10) e.telefono = `Debe tener 10 dígitos (escribiste ${tel.length}).`;
       if (f.email?.trim() && !EMAIL_RE.test(f.email.trim())) e.email = 'Este correo no tiene un formato válido.';
@@ -706,7 +712,7 @@ export default function MiembrosPage() {
       for (const k of [...CAMPOS_REPRESENTANTE, 'autoriza_representante']) delete payload[k];
       Object.assign(payload, payloadLegal(form, menorAlta));
       // La app del miembro busca el celular tal cual: se guarda solo con dígitos.
-      payload.telefono = (payload.telefono || '').replace(/\D/g, '');
+      payload.telefono = soloDigitosCelular(payload.telefono);
 
       // Convertir fechas de DD/MM/YYYY a formato ISO para el backend
       if (payload.fecha_inicio && payload.fecha_inicio.includes('/')) {
@@ -794,6 +800,7 @@ export default function MiembrosPage() {
     setEditing(m);
     setEditError('');
     setErrorClaveEdit('');
+    setErrorTelefonoEdit('');
     setEditInfo(''); // el «Contrato enviado al…» era de la ficha anterior
     setEditQr('');
     // Precarga con lo que ya tenemos para que el modal abra sin espera.
@@ -1130,6 +1137,7 @@ export default function MiembrosPage() {
     setEditForm(empty);
     setEditError('');
     setErrorClaveEdit('');
+    setErrorTelefonoEdit('');
     setEditInfo('');
     setEditQr('');
     setQrCopiado(false);
@@ -1151,11 +1159,15 @@ export default function MiembrosPage() {
       campoClaveFicha.current?.scrollIntoView?.({ block: 'center' });
       return;
     }
-    // Igual que en el alta: 10 dígitos. Con +57 o espacios guardados, la app del
-    // miembro ya no lo encuentra al iniciar sesión. Un 57 delante se quita solo.
+    // Igual que en el alta: 10 dígitos, y un 57 delante se quita solo. Con el +57
+    // guardado, la app del miembro no lo encontraba al iniciar sesión. Si nadie
+    // tocó el teléfono y no cumple la regla (un fijo o uno de otro país de antes),
+    // se deja como estaba para no bloquear el resto de la ficha.
+    const telefonoTocado = String(editForm.telefono ?? '') !== String(editing.telefono ?? '');
     let digitosTel = String(editForm.telefono || '').replace(/\D/g, '');
     if (digitosTel.length === 12 && digitosTel.startsWith('57')) digitosTel = digitosTel.slice(2);
-    if (digitosTel.length !== 10) {
+    const telefonoValido = digitosTel.length === 10;
+    if (!telefonoValido && telefonoTocado) {
       setErrorTelefonoEdit(`El teléfono debe tener 10 dígitos, sin +57 ni espacios (tiene ${digitosTel.length}).`);
       campoTelefonoFicha.current?.focus();
       campoTelefonoFicha.current?.scrollIntoView?.({ block: 'center' });
@@ -1182,7 +1194,7 @@ export default function MiembrosPage() {
       for (const k of EDITABLES) {
         if (editForm[k] !== undefined) payload[k] = editForm[k];
       }
-      payload.telefono = digitosTel;
+      if (telefonoValido) payload.telefono = digitosTel;
       // RQF-15: la contrasena de la app solo viaja si se escribio una; vacia,
       // el backend conserva la que el miembro tenga.
       if (editForm.password) payload.password = editForm.password;

@@ -18,7 +18,7 @@ const SOLUTIONS = [
   },
   {
     icon: 'tune',
-    title: 'Perfiles Detallados',
+    title: 'Perfiles detallados',
     text: 'Información al día: plan, vencimiento, pagos y autorizaciones de cada miembro. Todo a un clic de distancia.',
     span: 'narrow',
   },
@@ -38,7 +38,7 @@ const PAINS = [
 ];
 
 const STEPS = [
-  { num: '01', title: 'Crea tu gimnasio', text: 'En menos de 2 minutos: el nombre de tu gimnasio, tu correo y una contraseña. Sin tarjeta de crédito.', time: '~ 2 min' },
+  { num: '01', title: 'Crea tu gimnasio', text: 'En menos de 2 minutos: los datos de tu gimnasio, tu nombre, tu correo y una contraseña. Sin tarjeta de crédito.', time: '~ 2 min' },
   { num: '02', title: 'Agrega tus miembros', text: 'Regístralos uno a uno con su plan y su pago. Cada quien recibe su QR automático.', time: '~ 5 min' },
   { num: '03', title: 'Registra pagos y entradas', text: 'Anota cada pago en la ficha y escanea el QR desde el celular o el computador. Listo.', time: '~ 3 min' },
 ];
@@ -82,8 +82,8 @@ const FAQ = [
   { q: '¿Necesito conocimientos técnicos?', a: 'No. Si sabes mandar audios de WhatsApp, sabes usar FitLoyalty. Te guiamos paso a paso al activar tu gimnasio.' },
   { q: '¿Cómo recibo el dinero de las mensualidades?', a: 'Tus miembros te pagan como siempre: en efectivo, por transferencia o por Nequi. Tú registras el pago en su ficha y FitLoyalty te dice quién está al día y a quién le vence el plan. FitLoyalty no toca tu dinero.' },
   { q: '¿Y si tengo muchos miembros?', a: 'Empieza con la prueba gratis de 14 días, con todas las funciones. El plan Gimnasio no tiene límite de miembros.' },
-  { q: '¿Funciona en mi celular?', a: 'Sí. Funciona en cualquier celular moderno o computador con navegador. No necesitas instalar nada.' },
-  { q: '¿Cómo cancelo?', a: 'Si dejas de usarlo, no te cobramos nada: no pedimos tarjeta. Y si quieres borrar tu gimnasio y sus datos, lo haces desde tu panel, confirmando tu contraseña.' },
+  { q: '¿Funciona en mi celular?', a: 'Sí. El panel funciona en cualquier celular moderno o computador con navegador: tú no instalas nada. Tus miembros usan la app de FitLoyalty para Android.' },
+  { q: '¿Cómo cancelo?', a: 'Si dejas de usarlo, no te cobramos nada: no pedimos tarjeta. Y si quieres borrar tu gimnasio y sus datos, lo haces en «Eliminar cuenta», al pie de esta página, confirmando tu contraseña.' },
 ];
 
 function HeroMock() {
@@ -190,8 +190,8 @@ export default function LandingPage() {
               para registrar un ingreso, probado con 3 personas
             </li>
             <li>
-              <span className="hero-proof-num">13 ms</span>
-              tarda el servidor en registrar un ingreso (p95)
+              <span className="hero-proof-num">&lt; 2 s</span>
+              para registrar un ingreso: 13 ms en el servidor, medido en local con 200 miembros
             </li>
             <li>
               <span className="hero-proof-num">100&nbsp;%</span>

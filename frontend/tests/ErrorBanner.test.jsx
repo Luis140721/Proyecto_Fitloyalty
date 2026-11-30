@@ -39,9 +39,9 @@ afterEach(() => {
 
 describe('ErrorBanner: lo que dice cada aviso', () => {
   test.each([
-    [0, 'Sin conexion', 'net'],
+    [0, 'Sin conexión', 'net'],
     [401, 'Sesión expirada', 'warn'],
-    [402, 'Tu periodo de prueba expiro', 'warn'],
+    [402, 'Tu periodo de prueba expiró', 'warn'],
     [403, 'Sin permiso', 'warn'],
     [404, 'No encontrado', 'error'],
     [409, 'Conflicto', 'warn'],

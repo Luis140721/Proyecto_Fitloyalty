@@ -40,8 +40,8 @@ describe('ErrorBoundary', () => {
     render(<ErrorBoundary><Pantalla /></ErrorBoundary>);
 
     // Assert
-    expect(screen.getByRole('alert')).toHaveTextContent('Algo se rompio en la app');
-    expect(screen.getByRole('heading', { name: 'Algo se rompio en la app' })).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('Algo se rompió en la app');
+    expect(screen.getByRole('heading', { name: 'Algo se rompió en la app' })).toBeInTheDocument();
     expect(screen.getByText(/No se pudo leer data\.miembros/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Recargar página' })).toBeInTheDocument();
     expect(console.error).toHaveBeenCalledWith('[ErrorBoundary] Capturado:', expect.any(Error), expect.anything());

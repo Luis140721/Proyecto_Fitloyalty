@@ -196,7 +196,7 @@ export default function StaffPage() {
         <div>
           <h1 className="admin-page-head__title">Equipo</h1>
           <p className="admin-page-head__lead">
-            Invita a recepcionistas, entrenadores o más admins. Tú te registraste; ellos entran por tu invitación.
+            Invita a recepcionistas o a más administradores. Tú te registraste; ellos entran por tu invitación.
           </p>
         </div>
       </header>

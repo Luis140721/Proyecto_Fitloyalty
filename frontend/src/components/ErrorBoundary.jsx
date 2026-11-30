@@ -42,7 +42,7 @@ export default class ErrorBoundary extends Component {
           <span className="material-symbols-outlined error-boundary__icon" aria-hidden="true">
             sentiment_dissatisfied
           </span>
-          <h1>Algo se rompio en la app</h1>
+          <h1>Algo se rompió en la app</h1>
           <p>
             No te preocupes, tu información está a salvo. Puedes recargar la página
             o volver al inicio e intentar de nuevo.

@@ -19,7 +19,7 @@ const OTRO = { id_usuario: 2, nombre: 'Otro Admin', email: 'otro@gym.co', rol: '
 const RECEP = { id_usuario: 3, nombre: 'Rosa Recepción', email: 'rosa@gym.co', rol: 'RECEPCIONISTA', activo: true, es_dueno: false };
 const invitacion = (revocada) => ({
   id_invitacion: 9, email: 'nuevo@gym.co', nombre: 'Nuevo', rol_asignado: 'ADMINISTRADOR', pendiente: !revocada,
-  fecha_creacion: '2026-11-25T15:00:00.000Z', fecha_expiracion: '2026-12-02T15:00:00.000Z', fecha_aceptacion: null, fecha_revocado: revocada ? '2026-11-25T16:00:00.000Z' : null,
+  fecha_creacion: '2026-11-25T15:00:00.000Z', fecha_expiracion: '2026-12-02T15:00:00.000Z', fecha_aceptacion: null, fecha_revocado: revocada ? '2026-11-27T16:00:00.000Z' : null,
 });
 
 let revocada;
@@ -63,7 +63,8 @@ describe('StaffPage: lo que encontró la prueba de humo', () => {
     // Assert
     const actividad = screen.getByRole('heading', { name: 'Actividad reciente' }).closest('article');
     expect(actividad).toHaveTextContent(`Invitación a Nuevo revocada`);
-    expect(actividad).toHaveTextContent(fecha('2026-11-25T16:00:00.000Z'));
+    expect(actividad).toHaveTextContent(fecha('2026-11-27T16:00:00.000Z'));
+    expect(actividad).not.toHaveTextContent(fecha('2026-11-25T15:00:00.000Z'));
     expect(actividad).not.toHaveTextContent(fecha('2026-12-02T15:00:00.000Z'));
     const fila = screen.getByRole('row', { name: /nuevo@gym\.co/ });
     expect(within(fila).getByText('—')).toBeInTheDocument();
