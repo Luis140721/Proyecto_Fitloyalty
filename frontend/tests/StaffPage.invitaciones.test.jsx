@@ -42,6 +42,43 @@ const desactivar = async (user, nombre) => {
   return screen.findByRole('dialog');
 };
 
+describe('StaffPage: lo que encontró la prueba de humo', () => {
+  test('should only offer the roles the API accepts when the admin invites someone', async () => {
+    // Act
+    await abrir();
+
+    // Assert: el servidor solo acepta RECEPCIONISTA y ADMINISTRADOR (routes/staff.js).
+    const roles = within(screen.getByRole('combobox', { name: 'Rol que tendrá' })).getAllByRole('option').map((o) => o.value);
+    expect(roles).toEqual(['RECEPCIONISTA', 'ADMINISTRADOR']);
+  });
+
+  test('should date the activity by when the invitation was revoked and not show an expiry for it', async () => {
+    // Arrange
+    revocada = true;
+    const fecha = (iso) => new Date(iso).toLocaleDateString('es-CO');
+
+    // Act
+    await abrir();
+
+    // Assert
+    const actividad = screen.getByRole('heading', { name: 'Actividad reciente' }).closest('article');
+    expect(actividad).toHaveTextContent(`Invitación a Nuevo revocada`);
+    expect(actividad).toHaveTextContent(fecha('2026-11-25T16:00:00.000Z'));
+    expect(actividad).not.toHaveTextContent(fecha('2026-12-02T15:00:00.000Z'));
+    const fila = screen.getByRole('row', { name: /nuevo@gym\.co/ });
+    expect(within(fila).getByText('—')).toBeInTheDocument();
+  });
+
+  test('should show the expiry date only while the invitation is pending', async () => {
+    // Act
+    await abrir();
+
+    // Assert
+    const fila = screen.getByRole('row', { name: /nuevo@gym\.co/ });
+    expect(fila).toHaveTextContent(new Date('2026-12-02T15:00:00.000Z').toLocaleDateString('es-CO'));
+  });
+});
+
 describe('StaffPage: las invitaciones de quien deja de ser administrador', () => {
   test('should warn that the pending invitations are revoked when an admin is going to be deactivated', async () => {
     const user = await abrir();

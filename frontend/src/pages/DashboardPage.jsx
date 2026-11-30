@@ -304,7 +304,7 @@ export default function DashboardPage() {
     // No existe ruta /billing todavia. Mostramos toast informativo 5s.
     setToast({
       tone: 'info',
-      message: 'Pago en construccion. Te avisaremos cuando este listo.',
+      message: 'El pago en línea está en construcción. Te avisaremos cuando esté listo.',
     });
   };
 
@@ -620,8 +620,8 @@ export default function DashboardPage() {
                             <strong>{r.miembro}</strong>
                           </div>
                         </td>
-                        <td>{r.plan}</td>
-                        <td>{formatearFechaDia(r.fecha_fin)}</td>
+                        <td className="celda-corta">{r.plan}</td>
+                        <td className="celda-corta">{formatearFechaDia(r.fecha_fin)}</td>
                         <td>
                           <span className={`chip chip-status ${r.dias_restantes <= 3 ? 'chip-status--warning' : 'chip-status--active'}`}>
                             {r.dias_restantes} días

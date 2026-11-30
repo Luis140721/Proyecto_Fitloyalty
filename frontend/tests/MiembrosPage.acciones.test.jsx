@@ -443,7 +443,7 @@ describe('MiembrosPage: el miembro recien creado', () => {
     expect(within(aviso).getByRole('img', { name: 'Código QR del miembro' })).toHaveAttribute('src', 'data:image/png;base64,UVI=');
     expect(within(aviso).getByText('QR-SOFIA')).toBeInTheDocument();
     const enlace = within(aviso).getByRole('link', { name: 'Enviar QR por WhatsApp' });
-    expect(enlace.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/3201112233\?text=Hola%20Sof%C3%ADa%20G%C3%B3mez%2C%20bienvenido/);
+    expect(enlace.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/573201112233\?text=Hola%20Sof%C3%ADa%20G%C3%B3mez%2C%20bienvenido/);
   });
 
   test('should download the QR and explain it when the browser cannot copy images', async () => {

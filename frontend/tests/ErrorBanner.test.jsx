@@ -40,7 +40,7 @@ afterEach(() => {
 describe('ErrorBanner: lo que dice cada aviso', () => {
   test.each([
     [0, 'Sin conexion', 'net'],
-    [401, 'Sesion expirada', 'warn'],
+    [401, 'Sesión expirada', 'warn'],
     [402, 'Tu periodo de prueba expiro', 'warn'],
     [403, 'Sin permiso', 'warn'],
     [404, 'No encontrado', 'error'],
@@ -96,7 +96,7 @@ describe('ErrorBanner: lo que dice cada aviso', () => {
     await user.click(screen.getByRole('button', { name: 'Simular error' }));
 
     // Act
-    await user.click(screen.getByRole('button', { name: 'Iniciar sesion' }));
+    await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 
     // Assert
     expect(await screen.findByText('Ruta actual: /login')).toBeInTheDocument();
@@ -113,7 +113,7 @@ describe('ErrorBanner: lo que dice cada aviso', () => {
     await user.click(screen.getByRole('button', { name: 'Simular error' }));
 
     // Assert
-    expect(screen.queryByRole('button', { name: 'Iniciar sesion' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Iniciar sesión' })).not.toBeInTheDocument();
   });
 });
 

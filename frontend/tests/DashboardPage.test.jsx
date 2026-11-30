@@ -443,7 +443,7 @@ describe('DashboardPage: el periodo de prueba', () => {
     // Assert
     expect(screen.getByText('Estás en período de prueba').closest('.trial-banner'))
       .toHaveTextContent('Te quedan 9 días. Activa tu plan para no perder datos.');
-    expect(screen.getByText('Pago en construccion. Te avisaremos cuando este listo.').closest('[role="status"]')).toBeInTheDocument();
+    expect(screen.getByText('El pago en línea está en construcción. Te avisaremos cuando esté listo.').closest('[role="status"]')).toBeInTheDocument();
   });
 
   test.each([

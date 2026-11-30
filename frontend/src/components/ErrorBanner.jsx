@@ -90,7 +90,7 @@ function ErrorBanner({ item, dismiss }) {
 
   if (status === 0) { tone = 'net'; title = 'Sin conexion'; }
   else if (status === 401) {
-    tone = 'warn'; title = 'Sesion expirada';
+    tone = 'warn'; title = 'Sesión expirada';
     action = (
       <button
         type="button"
@@ -101,7 +101,7 @@ function ErrorBanner({ item, dismiss }) {
           navigate('/login');
         }}
       >
-        Iniciar sesion
+        Iniciar sesión
       </button>
     );
   }

@@ -44,7 +44,7 @@ export default class ErrorBoundary extends Component {
           </span>
           <h1>Algo se rompio en la app</h1>
           <p>
-            No te preocupes, tu informacion esta a salvo. Puedes recargar la pagina
+            No te preocupes, tu información está a salvo. Puedes recargar la página
             o volver al inicio e intentar de nuevo.
           </p>
           {!import.meta.env.PROD && this.state.error && (
@@ -56,7 +56,7 @@ export default class ErrorBoundary extends Component {
           )}
           <div className="error-boundary__actions">
             <button type="button" className="btn-primary" onClick={this.handleReload}>
-              Recargar pagina
+              Recargar página
             </button>
             <button type="button" className="btn-ghost" onClick={this.handleReset}>
               Intentar de nuevo
