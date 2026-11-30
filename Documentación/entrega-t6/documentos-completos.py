@@ -41,7 +41,12 @@ def git(*args):
                           text=True, encoding='utf-8', check=True).stdout.strip()
 
 
-SHA = git('rev-parse', '--short', 'HEAD')
+# Commit de develop del que se copian los documentos (en una rama, el de origin/develop).
+try:
+    BASE = git('rev-parse', '--short', 'origin/develop')
+except subprocess.CalledProcessError:
+    BASE = git('rev-parse', '--short', 'HEAD')
+SHA = BASE
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre',
          'noviembre', 'diciembre']
 HOY = datetime.date.today()
@@ -57,16 +62,33 @@ def leer(ruta):
 
 
 def preparar(md):
-    """Ajusta el markdown de GitHub a Python-Markdown: línea en blanco antes de listas y tablas,
-    y sangría de 4 espacios en las listas anidadas."""
-    salida, en_codigo, anterior = [], False, ''
+    """Ajusta el markdown de GitHub a Python-Markdown:
+    - línea en blanco antes de listas y tablas, y sangría de 4 espacios en las listas anidadas;
+    - bloques de código con sangría (dentro de una lista): se les quita la sangría, porque si no salen en una línea;
+    - «#83» al inicio de una línea no es un título en GitHub: se escapa el «#»;
+    - tachado (~~texto~~) y casillas de tareas ([ ] y [x])."""
+    salida, en_codigo, anterior, sangria = [], False, '', 0
     for linea in md.split('\n'):
         if linea.lstrip().startswith('```'):
+            if not en_codigo:
+                sangria = len(linea) - len(linea.lstrip())
+                if sangria and anterior.strip():
+                    salida.append('')
+            linea = linea[sangria:] if linea[:sangria].strip() == '' else linea.lstrip()
             en_codigo = not en_codigo
             salida.append(linea)
             anterior = linea
+            if not en_codigo:
+                sangria = 0
             continue
-        if not en_codigo:
+        if en_codigo:
+            if sangria and linea[:sangria].strip() == '':
+                linea = linea[sangria:]
+        else:
+            linea = re.sub(r'^(\s*(?:(?:[-*+]|\d+\.)\s+)?)#(?=\d)', lambda m: m.group(1) + '\\#', linea)
+            linea = re.sub(r'~~(.+?)~~', r'<del>\1</del>', linea)
+            linea = re.sub(r'^(\s*[-*+]\s+)\[ \]\s', lambda m: m.group(1) + '☐ ', linea)
+            linea = re.sub(r'^(\s*[-*+]\s+)\[[xX]\]\s', lambda m: m.group(1) + '☑ ', linea)
             m = re.match(r'^( +)(?=([-*+]|\d+\.) |\S)', linea)
             if m and anterior.strip() and len(m.group(1)) < 8:
                 linea = ' ' * (len(m.group(1)) * 2) + linea[len(m.group(1)):]
@@ -91,16 +113,18 @@ def enlace_absoluto(destino, ruta_doc):
 
 
 def md_a_html(md, ruta_doc, subir=2):
-    h = markdown.markdown(preparar(md), extensions=['tables', 'fenced_code', 'sane_lists'])
+    # lazy_ol=False: una lista numerada que sigue después de un bloque de código conserva su número.
+    h = markdown.markdown(preparar(md), extensions=['tables', 'fenced_code', 'sane_lists'], lazy_ol=False)
     h = re.sub(r'href="([^"]+)"', lambda m: f'href="{enlace_absoluto(m.group(1), ruta_doc)}"', h)
     # Un diagrama de izquierda a derecha (flowchart LR) queda muy ancho y con letra diminuta en la hoja:
-    # en el PDF se dibuja de arriba abajo (mismos nodos y flechas), en una página propia.
+    # en el PDF se dibuja de arriba abajo, con los mismos nodos y flechas.
     def mermaid(m):
         codigo = m.group(1)
         if codigo.lstrip().startswith('flowchart LR'):
             codigo = codigo.replace('flowchart LR', 'flowchart TB', 1)
-            return ('<p class="nota">En el PDF este diagrama se dibuja de arriba abajo para que se pueda leer en la '
-                    'hoja; tiene los mismos elementos y flechas que en el archivo.</p>'
+            return ('<p class="nota">En el PDF este diagrama se dibuja de arriba abajo para que ocupe mejor la hoja; '
+                    'tiene los mismos elementos y flechas que en el archivo. La letra es pequeña: en pantalla se puede '
+                    'ampliar sin perder nitidez, y el original está en el archivo enlazado arriba.</p>'
                     f'<div class="mermaid grande">{codigo}</div>')
         return f'<div class="mermaid">{codigo}</div>'
     h = re.sub(r'<pre><code class="language-mermaid">(.*?)</code></pre>', mermaid, h, flags=re.S)
@@ -127,13 +151,14 @@ DOCS = []          # (id, número de ítem o anexo, título, ruta, html)
 TOC = []           # (id, nivel, texto)
 
 
-def doc_md(ruta, solo=None, titulo=None, nota=''):
-    """Documento markdown completo, o solo las secciones ## cuyos títulos empiezan por algo de `solo`."""
+def doc_md(ruta, solo=None, titulo=None, nota='', preambulo=False):
+    """Documento markdown completo, o solo las secciones ## cuyos títulos empiezan por algo de `solo`
+    (con `preambulo`, también el texto que va antes de la primera sección)."""
     t, pre, secciones = partes(leer(ruta))
     if solo:
         elegidas = [txt for enc, txt in secciones if any(enc.startswith(s) for s in solo)]
         assert len(elegidas) == len(solo), (ruta, solo, [enc for enc, _ in secciones])
-        cuerpo = '\n'.join(elegidas)
+        cuerpo = (pre if preambulo else '') + '\n'.join(elegidas)
     else:
         cuerpo = pre + '\n'.join(txt for _, txt in secciones)
     return (titulo or t or os.path.basename(ruta)), ruta, (f'<p class="nota">{nota}</p>' if nota else '') + md_a_html(cuerpo, ruta)
@@ -145,6 +170,54 @@ def doc_txt(ruta, titulo):
 
 def doc_html(titulo, ruta, html):
     return titulo, ruta, html
+
+
+def coleccion_postman(ruta):
+    """La colección Postman completa en forma legible: cada petición con su método, URL, encabezados,
+    cuerpo y el script de pruebas, sin dejar nada del archivo por fuera."""
+    c = json.loads(leer(ruta))
+    partes_html = [f'<p><b>{e(c["info"].get("name", ""))}</b></p>']
+    if c['info'].get('description'):
+        partes_html.append(md_a_html(c['info']['description'], ruta, subir=3))
+    for v in c.get('variable', []):
+        partes_html.append(f'<p>Variable de la colección: <code>{e(v.get("key", ""))}</code> = '
+                           f'<code>{e(str(v.get("value", "")))}</code></p>')
+    total = [0]
+
+    def peticion(it):
+        total[0] += 1
+        r = it['request']
+        url = r['url']['raw'] if isinstance(r.get('url'), dict) else r.get('url', '')
+        h = [f'<h5>{e(it["name"])}</h5>', f'<p><code>{e(r.get("method", ""))} {e(url)}</code></p>']
+        if r.get('description'):
+            h.append(f'<p>{e(r["description"])}</p>')
+        for cab in r.get('header', []):
+            h.append(f'<p class="pie-izq">Encabezado: <code>{e(cab.get("key", ""))}: {e(cab.get("value", ""))}</code></p>')
+        if r.get('body', {}).get('raw'):
+            h.append(f'<p class="pie-izq">Cuerpo:</p><pre class="salida">{e(r["body"]["raw"])}</pre>')
+        for ev in it.get('event', []):
+            codigo = '\n'.join(ev.get('script', {}).get('exec', []))
+            nombre = 'Pruebas' if ev.get('listen') == 'test' else 'Antes de la petición'
+            h.append(f'<p class="pie-izq">{nombre}:</p><pre class="salida">{e(codigo)}</pre>')
+        return ''.join(h)
+
+    def recorrer(items):
+        for it in items:
+            if 'item' in it:
+                partes_html.append(f'<h4>{e(it["name"])}</h4>')
+                if it.get('description'):
+                    partes_html.append(f'<p>{e(it["description"])}</p>')
+                recorrer(it['item'])
+            else:
+                partes_html.append(peticion(it))
+    recorrer(c['item'])
+    intro = (f'<p>El archivo es JSON; aquí va completo en forma legible: las {total[0]} peticiones, cada una con su '
+             f'método, URL, encabezados, cuerpo y el script de pruebas.</p>')
+    return 'Colección Postman: las peticiones y sus pruebas', ruta, intro + ''.join(partes_html)
+
+
+def doc_codigo(ruta, titulo):
+    return titulo, ruta, f'<pre class="salida">{e(leer(ruta))}</pre>'
 
 
 def defectos_github():
@@ -181,11 +254,15 @@ def operaciones_openapi():
 
 
 def historial_commits():
-    lineas = git('log', '--no-merges', '--date=short', '--format=%h %ad %s').split('\n')
+    lineas = git('log', '--no-merges', '--date=short', '--format=%h %ad %s', BASE).split('\n')
     return (f'<p>Todos los commits de <code>develop</code> sin contar los de fusión ({len(lineas)}), del más nuevo '
-            f'al más antiguo, al {FECHA} (commit <code>{SHA}</code>). Muestran el tipo de cada cambio: '
+            f'al más antiguo, al {FECHA} (commit <code>{BASE}</code>). Muestran el tipo de cada cambio: '
             f'<code>feat</code> construye, <code>fix</code> corrige, <code>test</code> agrega pruebas y '
-            f'<code>docs</code> documenta.</p><pre class="salida commits">{e(chr(10).join(lineas))}</pre>')
+            f'<code>docs</code> documenta.</p>'
+            f'<p class="nota">El informe de cierre dice 697 commits porque los contó antes, con <code>develop</code> en '
+            f'<code>4954de1</code> (PR #146). Los que vinieron después son los PR de documentación #148 a #151, '
+            f'un commit cada uno.</p>'
+            f'<pre class="salida commits">{e(chr(10).join(lineas))}</pre>')
 
 
 TITULOS = {
@@ -206,16 +283,24 @@ ITEM_DOCS = {
                nota='Las secciones 1 a 3 del mismo documento, la deuda técnica priorizada, están en el ítem 15.')],
     4: [doc_md('README.md', ['Arranque rápido con Docker', 'Arranque sin Docker', 'Variables de entorno'],
                titulo='README: arranque e instalación desde cero'),
-        doc_md('Documentación/evidencias/rqnf-08-portabilidad.md')],
+        doc_md('Documentación/evidencias/rqnf-08-portabilidad.md'),
+        doc_codigo('.env.example', 'Variables de ejemplo para Docker (.env.example de la raíz)'),
+        doc_codigo('backend/.env.example', 'Variables de ejemplo del backend (backend/.env.example)')],
     5: [doc_md('Documentación/arquitectura-y-api/arquitectura.md')],
     6: [doc_html('No aplica', 'Documentación/Informe de Cierre T6 FitLoyalty.pdf',
                  '<p>El proyecto no incorpora un componente IoT. El lector de códigos QR de la recepción funciona como '
                  'un teclado: escribe el código y pulsa Enter, así que no envía datos por un protocolo de comunicación '
                  'propio. Por eso el ítem 6, que es una bonificación, no aplica. Así lo dice también el informe de cierre '
                  '(ítem 6 y tabla «Datos del proyecto»).</p>')],
-    7: [doc_md('Documentación/pruebas/plan-de-pruebas.md')],
+    7: [doc_md('Documentación/pruebas/plan-de-pruebas.md'),
+        doc_md('Documentación/pruebas/plan-pruebas-bootcamp.md')],
     8: [doc_md('Documentación/pruebas/matriz-casos-prueba.md')],
     9: [doc_md('Documentación/pruebas/postman/README.md'),
+        coleccion_postman('Documentación/pruebas/postman/FitLoyalty.postman_collection.json'),
+        doc_codigo('Documentación/pruebas/postman/iniciar-api-pruebas.cjs',
+                   'Script que levanta la API de pruebas para Newman (iniciar-api-pruebas.cjs)'),
+        doc_txt(R + 'cobertura-linea-base-backend.txt', 'Cobertura del backend: línea base (semana 1)'),
+        doc_txt(R + 'cobertura-linea-base-frontend.txt', 'Cobertura del panel: línea base (semana 1)'),
         doc_txt(R + 'cobertura-backend-2026-11-22.txt', 'Cobertura del backend, 22 de noviembre de 2026'),
         doc_txt(R + 'cobertura-backend-2026-11-23.txt', 'Cobertura del backend, 23 de noviembre de 2026'),
         doc_txt(R + 'cobertura-frontend-2026-11-22.txt', 'Cobertura del panel, 22 de noviembre de 2026'),
@@ -232,8 +317,8 @@ ITEM_DOCS = {
          doc_html('Historial de commits', 'git log develop',
                   '<p>El historial completo de commits está en el <b>Anexo B</b>, al final de este documento.</p>')],
     14: [doc_md('Documentación/evidencias/t6-linter.md')],
-    15: [doc_md('Documentación/cierre-t6/deuda-tecnica.md', ['1.', '2.', '3.'],
-                titulo='Deuda técnica: secciones 1 a 3 (criterio, deuda priorizada y deuda pagada)',
+    15: [doc_md('Documentación/cierre-t6/deuda-tecnica.md', ['1.', '2.', '3.'], preambulo=True,
+                titulo='Deuda técnica: encabezado y secciones 1 a 3 (criterio, deuda priorizada y deuda pagada)',
                 nota='Las secciones 4 y 5 del mismo documento, la reflexión comparativa de los 4 backends, están en el ítem 3.')],
 }
 ANEXOS = [('A', 'Prueba de humo en producción del 30 de noviembre de 2026',
@@ -265,6 +350,8 @@ h2.toc { break-before: page; }
 .mermaid.grande { break-inside: avoid; }
 .mermaid.grande svg { max-height: 23cm; }
 table.openapi td:nth-child(1) { white-space: nowrap; width: 1.6cm; }
+.pie-izq { font-size: 9pt; color: #555; margin: .1cm 0; }
+del { color: #777; }
 """
 
 INTRO = f"""
@@ -277,6 +364,9 @@ respaldo: los documentos originales tal como están en el repositorio.</p>
 <p>El texto se copió de la rama <code>develop</code> el {FECHA} (commit <code>{SHA}</code>). Los enlaces llevan a
 cada archivo en GitHub. Lo que en los documentos aparece como ruta, por ejemplo
 <code>Documentación/pruebas/defectos.md</code>, es la ubicación del archivo en el repositorio.</p>
+<p>Dos archivos son para máquinas, no para leer, y van en forma legible sin quitarles contenido. La colección
+Postman (JSON) aparece petición por petición, con su script de pruebas. La especificación OpenAPI aparece como la
+lista de sus operaciones; el archivo completo está en el enlace.</p>
 """
 
 
