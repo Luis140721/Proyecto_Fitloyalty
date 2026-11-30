@@ -1,4 +1,4 @@
-import { Navigate, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 export default function ProtectedRoute({ roles, children }) {
@@ -25,9 +25,13 @@ export default function ProtectedRoute({ roles, children }) {
             <p style={{ margin: '0 0 12px' }}>
               No pudimos comprobar tu sesión. Revisa tu conexión e intenta de nuevo.
             </p>
-            <button type="button" className="btn btn-primary" onClick={reintentarSesion} disabled={reintentando}>
-              {reintentando ? 'Comprobando…' : 'Reintentar'}
-            </button>
+            <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+              <button type="button" className="btn btn-primary" onClick={reintentarSesion} disabled={reintentando}>
+                {reintentando ? 'Comprobando…' : 'Reintentar'}
+              </button>
+              {/* Salida para quien prefiere entrar de nuevo o no tiene red por un rato. */}
+              <Link to="/login" state={{ from: location.pathname }}>Ir al inicio de sesión</Link>
+            </div>
           </div>
         </div>
       </div>

@@ -132,6 +132,24 @@ describe('AuthContext: la sesion guardada al abrir la app', () => {
     expect(localStorage.getItem(TOKEN_KEY)).toBe('token-guardado');
   });
 
+  test('should stay not checked and keep the token when the retry fails again', async () => {
+    // Arrange: /auth/me sigue sin responder tambien en el reintento
+    mockGet = vi.fn(async () => { throw { status: 0, code: 'NETWORK', message: 'Sin conexion', isNetwork: true }; });
+    renderWithProviders(
+      <ErrorProvider><AuthProvider><SesionSinComprobar /></AuthProvider></ErrorProvider>,
+      { route: '/admin/dashboard' },
+    );
+    expect(await screen.findByText('Sesión sin comprobar')).toBeInTheDocument();
+
+    // Act
+    await act(async () => { screen.getByRole('button', { name: 'Reintentar' }).click(); });
+
+    // Assert
+    expect(mockGet).toHaveBeenCalledTimes(2);
+    expect(screen.getByText('Sesión sin comprobar')).toBeInTheDocument();
+    expect(localStorage.getItem(TOKEN_KEY)).toBe('token-guardado');
+  });
+
   test('should not mark the session as not checked when /auth/me answers 403', async () => {
     mockGet = vi.fn(async () => { throw { status: 403, code: 'FORBIDDEN', message: 'No', isNetwork: false }; });
 

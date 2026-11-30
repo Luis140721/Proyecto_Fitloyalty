@@ -13,7 +13,7 @@
  * useAuth se reemplaza con vi.mock (stub): cada test fija la sesion que necesita.
  */
 import { beforeEach, describe, expect, test, vi } from 'vitest';
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { render } from '@testing-library/react';
 import ProtectedRoute from '../src/components/ProtectedRoute';
@@ -123,6 +123,18 @@ describe('ProtectedRoute', () => {
     expect(reintentarSesion).toHaveBeenCalledTimes(1);
     expect(screen.queryByText(/Pantalla de login/)).not.toBeInTheDocument();
     expect(screen.queryByText('Contenido protegido')).not.toBeInTheDocument();
+  });
+
+  test('should let the person go to login, remembering the page, from the session notice', async () => {
+    // Arrange
+    sesion = { user: null, loading: false, ready: true, sinVerificar: true, reintentando: false, reintentarSesion: vi.fn() };
+    abrir(['admin']);
+
+    // Act
+    await act(async () => { screen.getByRole('link', { name: 'Ir al inicio de sesión' }).click(); });
+
+    // Assert
+    expect(screen.getByText('Pantalla de login (desde /admin/staff)')).toBeInTheDocument();
   });
 
   test('should disable the retry button while the session is being checked again', () => {
