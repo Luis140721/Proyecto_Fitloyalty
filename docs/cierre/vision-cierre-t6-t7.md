@@ -12,7 +12,7 @@ Documento de cierre de T6 — 2026-11-23, actualizado el 2026-11-25 y el 2026-11
 2. **Pruebas:** seis checks obligatorios en `main` y `develop` (`rama`, `backend`, `frontend`, `integracion`, `e2e`, `evidencia-individual`), con umbral de cobertura y linter. 10 defectos registrados: 9 verificados y cerrados y 1 en corrección, con 7 ciclos detectar → corregir → verificar.
 3. **Producción:** la release 4 (#136) se fusionó en `main` el 2026-11-29 a las 22:01 y Santiago la desplegó en Render esa noche. Después de la prueba de humo del 2026-11-30, producción queda congelada hasta la sustentación del 2026-12-01.
 4. **En `develop`, para la siguiente release:** el arreglo del #98 (#141) y los documentos de defectos y de cierre (#140, #144 y este).
-5. **A T7 pasan:** el #99 (arreglo en #142 y #143, con ajustes pedidos en la revisión), lo pendiente de seguridad y despliegue, las historias a medias y los documentos que pide T7 (manuales, implantación, capacitación, mantenimiento).
+5. **A T7 pasan:** el #99 (arreglo en los PR #142 y #143, abiertos), lo pendiente de seguridad y despliegue, las historias a medias y los documentos que pide T7 (manuales, implantación, capacitación, mantenimiento).
 
 ## 2. Qué queda terminado y entregado en T6
 
@@ -79,7 +79,7 @@ RQNF-16 tuvo seis revisiones independientes en su PR (#108), la última sin bloq
 | 5 | Release 4: `develop` → `main` y despliegue a mano en Render | **Hecho** el 2026-11-29 | Luis fusionó el #136; Santiago lo aprobó y lo desplegó | — |
 | 6 | Verificar y cerrar los defectos corregidos (#95, #117, #87, #88, #89, #111 y #98) | **Hecho** (#118, #140 y #144) | Daniel; el #98 lo verificó Santiago | — |
 | 7 | Definir `QR_DINAMICO_SECRET` en Render | **Hecho** con la release 4 | Santiago | — |
-| 8 | Prueba de humo en producción y congelar producción hasta la sustentación | Lunes 2026-11-30 | Luis | — |
+| 8 | Prueba de humo en producción y congelar producción hasta la sustentación | Programada para el lunes 2026-11-30 a las 7:00 a. m. | Luis | — |
 
 **Ítem 14 (linter):** ESLint corre en el CI sin errores en el backend y el panel (#130, `docs/evidencias/t6-linter.md`).
 
@@ -98,12 +98,11 @@ RQNF-16 tuvo seis revisiones independientes en su PR (#108), la última sin bloq
 | P1 | Despliegue confiable: despliegue automático de Render, servicio que no se duerma y horas gratuitas de Render (750 al mes) | #115 (Render no desplegó el release 2), issue #13 (plan gratuito, se duerme a los 15 minutos), `rqnf-02-disponibilidad.md` («Pendiente para completar D3», punto 3) | 5, 6 |
 | P1 | Pendientes de seguridad: clave del QR con valor por defecto (A5), vigencia del token de 24 h en Render, cuentas de los gimnasios de ejemplo y la revocación de la contraseña de aplicación de Gmail que quedó en el historial (la `JWT_SECRET` ya se cambió) | Detalle y ubicación en `docs/cierre/deuda-tecnica.md` | 3 |
 | P1 | Subir a producción lo que quedó en `develop` después de la release 4 (el arreglo del #98, #141), con su prueba de humo | Producción congelada hasta la sustentación | 5 |
-| P2 | Errores de la BD que se responden como 503 «intenta de nuevo» (#99), invitación con un correo de otro gimnasio (M21) y mensaje de campaña que puede repetirse si la base no vuelve a tiempo (B14) | El #99 tiene su arreglo en los PR #142 y #143, revisados el 2026-11-29 con ajustes pedidos (entre ellos, que el error de Neon al despertar siga siendo 503); el #142 también arregla en parte M21 | 1, 11 |
+| P2 | Errores de la BD que se responden como 503 «intenta de nuevo» (#99), invitación con un correo de otro gimnasio (M21) y mensaje de campaña que puede repetirse si la base no vuelve a tiempo (B14) | El #99 tiene su arreglo en los PR #142 y #143, abiertos y pendientes de revisión; el #142 también arregla en parte M21 | 1, 11 |
 | P2 | Documentos que T7 pide y hoy no existen: plan de implantación (migración, respaldo, contingencia), manual técnico, manual de usuario con capturas del sistema desplegado, plan de capacitación con ≥5 pruebas de aceptación, plan de mantenimiento, estándar de calidad (ISO 25010 u otro) y hoja de ruta a la etapa productiva | Lista T7, ítems 4, 7, 8, 12, 13, 14 y 17 | 4, 7, 8, 12, 13, 14, 17 |
 | P2 | Historias a medias (HU-04, HU-20, HU-25, HU-34, HU-36, HU-37, HU-46, HU-49 y HU-52) y sin hacer (HU-33, HU-35, HU-38, HU-43, HU-44, HU-47, HU-48, HU-51 y HU-53): decidir cuáles se terminan y cuáles salen del alcance | El tablero de Azure y los Excel del backlog se actualizaron el 2026-11-24: 35 de 53 historias se pueden usar (66,0 %); `docs/cierre/estado-historias.md` | 2 |
 | P2 | Revisión de los textos legales por un abogado | `rqnf-16-ley-2300.md`, `rqnf-17-datos-sensibles-menores.md` y `rqnf-18-contrato-consumidor.md` lo recomiendan | 3 |
 | P2 | Mantener al día la documentación de la API (`docs/api/API.md`, `docs/api/openapi.json`) y la colección Postman (#118) | Lista T7 | 15 |
-| P3 | Bandeja de la app del miembro con los demás avisos del gimnasio (vencimiento, acceso bloqueado, abandono, hito) | Hoy solo recibe avisos de retos (`estado.md:44`; issue #46) | 1 |
 | P3 | WhatsApp automático desde el servidor y QR de vinculación en el panel | Render no tiene Chrome (`render.yaml`, `Dockerfile`); el QR solo sale en los logs (issue #12); hosting en el issue #13 | 4 |
 | P3 | Otros horarios de contacto a pedido del miembro (Ley 2300, art. 3) | No implementado (`rqnf-16-ley-2300.md`, «Límites y riesgos») | — |
 | P3 | Etiquetas de comportamiento del miembro (HU-47 y HU-48) | El segmento ETIQUETA existe en la base pero la aplicación no tiene etiquetas (`docs/evidencias/rqf-10-12-qr-dinamico.md:58`) | 2 |
@@ -120,10 +119,9 @@ Dos pendientes más, que se registran aquí:
 
 | Qué | Decisión o causa | Fuente |
 |---|---|---|
-| Envío automático de WhatsApp desde Render (contrato, avisos de vencimiento, campañas) | Render y la imagen Docker no tienen Chrome; por decisión de Luis, RQF-13 y RQF-14 cuentan como Implementados con esa limitación. En producción los mensajes se envían a mano con wa.me y quedan registrados | `docs/estado.md:137`, matriz (filas RQF-13 y RQF-14), `rqf-10-12-qr-dinamico.md:58` |
-| Bandeja de la app con todos los eventos del gimnasio | En T6 solo llegan los avisos de retos | `docs/estado.md:44`, issue #46 |
+| Envío automático de WhatsApp desde Render (contrato, avisos de vencimiento, campañas) | Render y la imagen Docker no tienen Chrome; por decisión de Luis, RQF-13 y RQF-14 cuentan como Implementados con esa limitación. En producción los mensajes se envían a mano con wa.me y quedan registrados | `docs/estado.md:150`, matriz (filas RQF-13 y RQF-14), `rqf-10-12-qr-dinamico.md:58` |
 | Disponibilidad medida 30 días | En T6 alcanzó para una semana (100 % en el horario); el documento dice que lo ideal son 30 días | `rqnf-02-disponibilidad.md`, «Criterio de estado» |
-| Edge 156 probado directamente | Se cubre con Chromium 156, por decisión de Luis | `docs/estado.md:72` |
+| Edge 156 probado directamente | Se cubre con Chromium 156, por decisión de Luis | `docs/estado.md:85` |
 | Varias tareas del primer kanban de pruebas (`docs/estrategia-pruebas.md`, `docs/dependencias-externas.md`, Dependabot, `pnpm audit` en el CI) | No se hicieron; el bootcamp siguió el plan de `docs/plan-pruebas-bootcamp.md` y la matriz de rotación | `docs/kanban-testing.md` (todas las casillas sin marcar) |
 
 ## 5. Riesgos para la entrega

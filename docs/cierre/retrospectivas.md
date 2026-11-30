@@ -11,9 +11,9 @@ Documento de cierre de T6 — 2026-11-23, actualizado el 2026-11-29
 | Sprint de Azure | Fechas (Azure) | Por qué se eligió |
 |---|---|---|
 | **Sprint 8** | 2026-10-26 a 2026-11-06 (10 días laborables) | Arranca el bootcamp de pruebas (semanas 1 a 4 de Santiago y semana 1 de Luis) y se descubre que el monitor de disponibilidad no medía |
-| **Sprint 9** | 2026-11-09 a 2026-11-20 (10 días laborables), más el cierre del fin de semana 2026-11-21 y 22 | Se cierran las semanas 2 a 8 del bootcamp, el CI queda con integración y E2E obligatorios, se completan tres ciclos detectar → corregir → verificar y se prueban los requisitos legales |
+| **Sprint 9** | 2026-11-09 a 2026-11-20 (10 días laborables), más el cierre del fin de semana 2026-11-21 y 22 | Se cierran las semanas 2 a 8 del bootcamp, el CI queda con integración y E2E obligatorios, se completan dos ciclos detectar → corregir → verificar (#80 y #24) y se prueban los requisitos legales |
 
-Son los dos sprints con más trabajo de pruebas del proyecto. El Sprint 10 (2026-11-23 a 2026-12-04) empezó hoy y todavía no se puede evaluar.
+Son los dos sprints con más trabajo de pruebas del proyecto. El Sprint 10 (2026-11-23 a 2026-12-04) sigue en curso; lo que se cumplió hasta el 2026-11-29 se anota en sus acciones (B1 a B7).
 
 **El tablero de Azure no reflejaba este trabajo hasta el 2026-11-24.** Las capturas muestran las historias planeadas al inicio del proyecto y casi todas en «Hacer»:
 
@@ -42,7 +42,7 @@ El objetivo se fue dando con el bootcamp (Luis, 2026-11-24); no quedó uno escri
 
 | PR | Qué | Hacia | Fecha |
 |---|---|---|---|
-| #38 | Semana 1 (Luis): E2E del registro de gimnasio contra el backend real | `chore/test-semana-01` | 2026-10-28 |
+| #38 | Semana 1 (Luis): E2E del registro de gimnasio contra el backend real | `chore/test-semana-01` | 2026-10-27 |
 | #49 | Semana 2 (Santiago, API): reglas de login y recuperación de clave | `chore/test-semana-01` | 2026-10-28 |
 | #50 | Semana 3 (Santiago, Front): `LoginPage` con user-event | `chore/test-semana-01` | 2026-10-28 |
 | #51 | Semana 4 (Santiago, E2E del API): seguridad y contrato de errores, con 3 hallazgos corregidos | `chore/test-semana-01` | 2026-10-28 |
@@ -50,19 +50,19 @@ El objetivo se fue dando con el bootcamp (Luis, 2026-11-24); no quedó uno escri
 | #56 | El ingreso por documento se guarda como MANUAL y Enter lo registra (RQNF-04, HU-32) | `develop` | 2026-10-27 |
 | #70 | Datos reales de RQNF-02: el monitor de GitHub no sirve como evidencia | `develop` | 2026-11-06 |
 
-Abiertos en el sprint y **no fusionados en él**: los PR de la semana 2 a la 6 de Luis (#57, #59 a #62 y #64 a #69, abiertos el 2026-10-28 y fusionados el 2026-11-20), los arreglos #58 y #63, el #48 (configuración de la semana 1, abierto el 2026-10-27 y fusionado en `develop` el 2026-11-21), el release 1 (#45) y los de Daniel: #52 (D4, cerrado sin fusionar), #53 (D5, borrador) y #54 (D6), que siguen abiertos.
+Abiertos en el sprint y **no fusionados en él**: los PR de la semana 2 a la 6 de Luis (#57, #59 a #62 y #64 a #69, abiertos el 2026-10-28 y fusionados el 2026-11-19), los arreglos #58 y #63, el #48 (configuración de la semana 1, abierto el 2026-10-26 y fusionado en `develop` el 2026-11-21), el release 1 (#45) y los de Daniel: #52 (D4, cerrado sin fusionar), #53 (D5, borrador) y #54 (D6), que siguen abiertos.
 
 ### Qué salió bien
 
 - **Las pruebas de contrato del #51 encontraron tres defectos reales** y los corrigieron en el mismo PR: con la base caída, `requireActiveTrial` respondía 500 sin código; el 403 de `authorize` mostraba los nombres internos de los roles («Rol requerido: admin o receptionist»); y fuera de `/api` Express devolvía su página HTML de error. Sin las correcciones fallaban 24 de las 34 pruebas. El PR documenta dos mutantes que sus pruebas detectan (quitar el chequeo de rol y no reconocer el JSON mal formado).
 - **El #55 llegó con su prueba de regresión** (`backend/tests/miembros-update.test.js`), que siguió en uso: se ajustó cuando RQNF-17 cambió el camino de la fecha vacía (`docs/evidencias/rqnf-17-datos-sensibles-menores.md`).
-- **RQNF-02 no se marcó con datos que no lo respaldaban.** El 2026-11-06 se contaron las corridas día por día y se dejó sin efecto el calendario que lo habría puesto en Parcial el 26 de octubre (#70, `docs/estado.md:86`).
+- **RQNF-02 no se marcó con datos que no lo respaldaban.** El 2026-11-06 se contaron las corridas día por día y se dejó sin efecto el calendario que lo habría puesto en Parcial el 26 de octubre (#70, `docs/estado.md:99`).
 - **La línea base de cobertura se tomó del CI y no de Windows.** Con el mismo código, Windows (archivos con CRLF) daba 1,09 % de líneas en el frontend y el CI 0,89 % (`docs/matriz-rotacion.md`, «Cobertura semanal»; #61).
 
 ### Qué salió mal
 
 - **El monitor de disponibilidad corría pero no medía.** GitHub hizo 43 de las 2.244 mediciones programadas del 2026-10-26 al 2026-11-05 (1,9 %), y las 34 fallidas eran tiempos de espera de 30 s porque Render se dormía entre corrida y corrida, no caídas (`docs/evidencias/rqnf-02-disponibilidad.md`, «Reporte del período»).
-- **Los PR se quedaron sin revisar.** Los once PR del bootcamp que Luis abrió el 2026-10-28 se fusionaron el 2026-11-20, 23 días después; el release 1 estuvo abierto del 2026-10-25 al 2026-11-20 y, mientras tanto, producción siguió con la rama `santiago` de septiembre (`docs/estado.md:79`, `:69`). Según Luis (2026-11-24), se consideró que había tiempo.
+- **Los PR se quedaron sin revisar.** Los once PR del bootcamp que Luis abrió el 2026-10-28 se fusionaron el 2026-11-19, 22 días después; el release 1 estuvo abierto del 2026-10-25 al 2026-11-20 y, mientras tanto, producción siguió con la rama `santiago` de septiembre (`docs/estado.md:92`, `:105`). Según Luis (2026-11-24), se consideró que había tiempo.
 - **Daniel no entregó sus partes.** D4 se cerró sin fusionar (#52), D5 y D6 siguen abiertos (#53 y #54), y en el bootcamp solo tiene el E2E de la semana 1; de la semana 2 a la 8 figura «No entregó» (`docs/matriz-rotacion.md`).
 - **El E2E del alta de la semana 1 no probaba el alta.** Simulaba todo el API con `page.route('**/api/**')`, que respondía `{}` a todo, incluido el login, así que un alta rota en el backend seguía en verde (descripción del #91).
 
@@ -93,7 +93,7 @@ Abiertos en el sprint y **no fusionados en él**: los PR de la semana 2 a la 6 d
 | # | Acción | ¿Se cumplió? | Evidencia |
 |---|---|---|---|
 | A1 | Monitor externo cada 5 minutos para RQNF-02 | Sí, pero tarde: el 2026-11-22 a las 23:30, después de cerrar el Sprint 9 | #119, `rqnf-02-disponibilidad.md`, «Monitor externo (UptimeRobot)» |
-| A2 | Revisar y fusionar los PR pendientes y el release 1 antes de abrir trabajo nuevo | Sí, el 2026-11-20 | #45 y los PR del bootcamp |
+| A2 | Revisar y fusionar los PR pendientes y el release 1 antes de abrir trabajo nuevo | Sí: los PR del bootcamp el 2026-11-19 y el release 1 el 2026-11-20 | #45 y los PR del bootcamp |
 | A3 | E2E contra el backend real con una base de pruebas aparte de la de desarrollo | Sí | #68 (BD de pruebas en `127.0.0.1:5433`), #79, #84, #91 |
 | A4 | Que el CI corra integración y E2E, y que un test saltado lo haga fallar | Sí | #78 |
 | A5 | Cubrir las partes de Daniel para que el grupo cumpla la rotación | Sí, las cubrió Luis; Daniel no recibe crédito por ellas | #91, #93, #96 |
@@ -124,15 +124,15 @@ El objetivo se fue dando con el bootcamp (Luis, 2026-11-24); no quedó uno escri
 | #74 | Avance al 90,5 % |
 | #45 | Release 1 a `main` |
 | #47, #58, #63 | Arreglos: nombre del gimnasio en el registro, escape de HTML en los correos, fecha «Vence» en hora de Colombia |
-| #57, #59 a #62, #64 a #69, #76 a #79, #81, #86 | Semanas 2 a 8 del bootcamp en `chore/test-semana-01`, incluido el CI con umbral y pnpm (#61) y el CI completo (#78) |
+| #57, #59 a #62, #64 a #69, #76 a #79, #81, #86, #90 a #94, #97 | Semanas 2 a 8 del bootcamp en `chore/test-semana-01`, incluido el CI con umbral y pnpm (#61) y el CI completo (#78) |
 | #102 | RQNF-17 y RQNF-18 (datos sensibles, menores y contrato) |
-| Issues #80, #87, #88, #89, #95, #98, #99 | Defectos registrados el 2026-11-20, con severidad |
+| Issues #80, #87, #88, #89, #95, #98, #99 | Defectos registrados el 2026-11-19 y el 2026-11-20, con severidad |
 
 **En el cierre del fin de semana (2026-11-21 y 22):**
 
 | PR | Qué |
 |---|---|
-| #82, #84, #85, #90 a #97, #105, #106, #110 | Últimos PR del bootcamp y umbral de cierre de las semanas 5 a 8 |
+| #82, #84, #85, #105, #106, #110 | Últimos PR del bootcamp y umbral de cierre de las semanas 5 a 8 |
 | #48 | El bootcamp completo entra a `develop` (2026-11-21) |
 | #100, #104 | RQF-10 (campañas) y RQF-12 (retos) |
 | #109 | El documento escrito en el campo del QR registra el ingreso |
@@ -143,7 +143,7 @@ El objetivo se fue dando con el bootcamp (Luis, 2026-11-24); no quedó uno escri
 ### Qué salió bien
 
 - **Un ciclo completo detectar → corregir → verificar en RQF-09.** Santiago detectó el defecto contra una copia del esquema real (#24, 2026-10-19), el #73 lo corrigió (18 de 18 en el esquema de ConsultasDB y en el de las migraciones) y Daniel lo volvió a verificar el 2026-11-22: 5 de 7 pruebas fallan antes del arreglo y 7 de 7 pasan después (`docs/pruebas/defectos.md`, PR #118).
-- **La prueba de navegadores encontró un defecto que estaba en `main` desde agosto:** en «Editar miembro» solo se podía escribir un carácter seguido porque el foco saltaba al botón de cerrar (#71; `docs/estado.md:76`).
+- **La prueba de navegadores encontró un defecto que estaba en `main` desde agosto:** en «Editar miembro» solo se podía escribir un carácter seguido porque el foco saltaba al botón de cerrar (#71; `docs/estado.md:89`).
 - **La semana 7 (E2E, defectos de tiempos) encontró y corrigió defectos reales:**
   - #79: tres defectos de tiempos en `CheckinPage.jsx`, entre ellos el doble Enter que guardaba dos ingresos y «Registrar» que esperaba el historial (commit `383ee85`), y la carrera del backend del #80, corregida con una transacción y un bloqueo por miembro, con una prueba de integración determinista (un trigger retrasa el INSERT 1 s).
   - #91: cinco defectos en el alta de miembro (por ejemplo, un clic en «Siguiente →» del paso 4 creaba el miembro) y el #87, registrado con un `test.fail()` que falla siempre.
@@ -154,8 +154,8 @@ El objetivo se fue dando con el bootcamp (Luis, 2026-11-24); no quedó uno escri
 
 ### Qué salió mal
 
-- **El cierre fue en bloque.** Las semanas 2 a 4 del bootcamp se cerraron juntas con el #77 (2026-11-19 y 20) y las 5 a 8 con el #106 (2026-11-21). Solo el 2026-11-20 se fusionaron más de veinte PR y el release 1. Luis (2026-11-24): a veces se sintió que el equipo iba sobre el tiempo.
-- **Se registraron defectos que no se corrigieron:** #87 (severidad alta), #89, #98, #99, #111 y #88 siguen abiertos (`docs/cierre/deuda-tecnica.md`).
+- **El cierre fue en bloque.** Las semanas 2 a 4 del bootcamp se cerraron juntas con el #77 (2026-11-19) y las 5 a 8 con el #106 (2026-11-21). Solo el 2026-11-20 se fusionaron 15 PR y el release 1. Luis (2026-11-24): a veces se sintió que el equipo iba sobre el tiempo.
+- **Se registraron defectos que no se corrigieron en el sprint:** #87 (severidad alta), #89, #98, #99, #111 y #88 quedaron abiertos al cierre. En el Sprint 10 se corrigieron y verificaron todos menos el #99, que sigue en corrección (`docs/pruebas/defectos.md`, `docs/cierre/deuda-tecnica.md`).
 - **Hubo pruebas que no detectaban fallos:**
   - el test de componentes de la guarda de la cámara «no probaba nada» y se reescribió en el #79;
   - en el #84, quitar la normalización del correo en `LoginPage.jsx` no hizo fallar ningún test (el mutante M2 sobrevivió), porque el backend también normaliza;

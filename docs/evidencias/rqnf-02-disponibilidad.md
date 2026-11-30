@@ -341,8 +341,8 @@ receta de arriba:
 |---|---|
 | Lunes 2026-11-23 a las 22:00 | **Hecho.** El primer día operativo completo dio 100 % y RQNF-02 pasa a **Parcial** (ver «Reporte con UptimeRobot») |
 | Viernes 2026-11-27 (entrega) | «En medición desde el 22 de noviembre», con los días completos que lleve (lunes a jueves) |
-| Domingo 2026-11-29 a las 22:00 | Cierra la primera semana completa (lunes 23 a domingo 29). Con 99 % o más (como máximo 71 minutos y 24 segundos caídos en el horario), **Implementado** |
-| Lunes 2026-11-30 | Llenar el reporte con los siete días |
+| Domingo 2026-11-29 a las 22:00 | **Hecho.** Cerró la primera semana completa (lunes 23 a domingo 29) con 0 minutos caídos en el horario (100 %): **Implementado** (ver «Reporte de la semana del 23 al 29 de noviembre») |
+| Lunes 2026-11-30 | **Hecho** el 2026-11-29 en la noche: el reporte con los siete días está en «Reporte de la semana del 23 al 29 de noviembre» |
 
 ## Reporte con UptimeRobot
 
@@ -365,13 +365,7 @@ Después no hay ningún otro evento: la API siguió arriba.
 | Día (Colombia) | Minutos caídos en el horario | Disponibilidad en el horario | Estado |
 |---|---:|---:|---|
 | Lunes 2026-11-23 | 0 | **100 %** (0 minutos caídos registrados de 1.020) | Medido |
-| Martes 2026-11-24 | 0 | **100 %** | Medido |
-| Miércoles 2026-11-25 | 0 | **100 %** | Medido |
-| Jueves 2026-11-26 | 0 | **100 %** | Medido |
-| Viernes 2026-11-27 | 0 | **100 %** | Medido |
-| Sábado 2026-11-28 | 0 | **100 %** | Medido |
-| Domingo 2026-11-29 | 0 | **100 %** | Medido |
-| **Semana** (7.140 minutos) | **0** | **100 %** | **Implementado** (ver «Reporte de la semana del 23 al 29 de noviembre») |
+| Martes 2026-11-24 a domingo 2026-11-29 | — | — | Ver «Reporte de la semana del 23 al 29 de noviembre» |
 
 Con este día, RQNF-02 pasa a **Parcial** (ver el criterio de abajo).
 
@@ -467,6 +461,18 @@ de la primera comprobación (de 23:31:30 a 23:36:34, HTTP 503 mientras Render
 despertaba) y la vuelta. Del lunes 23 a las 5:00 al domingo 29 a las 22:00 no
 hay ningún evento: ni caídas ni pausas. El monitor sigue configurado para
 comprobar cada 5 minutos («Checked every 5 minutes»).
+
+**Reporte por día** (horario operativo de 5:00 a 22:00 = 1.020 minutos por día):
+
+| Día (Colombia) | Minutos caídos en el horario | Disponibilidad en el horario |
+|---|---:|---:|
+| Lunes 2026-11-23 | 0 | 100 % |
+| Martes 2026-11-24 | 0 | 100 % |
+| Miércoles 2026-11-25 | 0 | 100 % |
+| Jueves 2026-11-26 | 0 | 100 % |
+| Viernes 2026-11-27 | 0 | 100 % |
+| Sábado 2026-11-28 | 0 | 100 % |
+| Domingo 2026-11-29 | 0 | 100 % |
 
 **Cuenta de la semana** (criterio de «Criterio para la semana con UptimeRobot»):
 

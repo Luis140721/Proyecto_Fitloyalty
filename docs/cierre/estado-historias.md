@@ -28,7 +28,7 @@ Verificación del 2026-11-24 contra `develop` @ `483654e`. El tablero de Azure D
 **Límites:**
 
 - Azure guarda como fecha de cierre el día del cambio (2026-11-24), no el día en que se hizo el trabajo. Las fechas reales están en los PR.
-- El estado es el de `develop`. Producción está en `main` (release 3) y todavía no tiene todo lo de `develop`.
+- El estado es el de `develop` el 2026-11-24. Producción estaba en `main` (release 3); desde el 2026-11-29 tiene la release 4 (#136). Después de esta foto, el #137 (2026-11-25) hizo que al editar un miembro también se rechacen documentos y correos repetidos (HU-07 y HU-09); el tablero de Azure no se volvió a actualizar.
 - Antes de esta verificación, el tablero tenía 4 historias en Done (HU-01, HU-05, HU-06 y HU-53) y 49 en To Do. La HU-53 bajó a To Do: la tarjeta pide que el administrador genere una contraseña temporal, y eso no existe.
 - Los casos más discutibles son HU-19 y HU-30: la función se puede usar, pero cumplen 0 y 1 de los 5 criterios.
 - Las HU-54 a HU-66 de la plantilla no están en Azure y no entran en el porcentaje.

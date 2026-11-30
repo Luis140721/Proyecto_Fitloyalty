@@ -204,8 +204,8 @@ Fórmula: (implementados + 0,5 × parciales) / total; los puntos son esa suma. E
 **Decisión de Luis aplicada (2026-10-16):** se retiraron RQF-23 (repetía RQF-08), RQF-24 (repetía RQF-05) y RQF-25 (repetía RQF-03 y es un defecto de seguridad), y RQF-26 (editar el perfil) se fusionó en RQF-15. La numeración queda consecutiva, sin renumerar. Con los cuatro, el avance habría sido 63,4 % (26 puntos de 41).
 
 **Ruta al 100 %** (hoja «Trabajo pendiente», en el mismo orden):
-- RQNF-04: las 3 sesiones con participantes → 98,8 %.
-- RQNF-02: 7 días seguidos (de lunes a domingo) al 99 % o más pasa a Implementado → 100 %. Se mide por minutos caídos según el registro de UptimeRobot: como máximo 71 minutos y 24 segundos caídos en el horario de la semana. (El paso a Parcial con el primer día medido se cumplió el 2026-11-23.)
+- RQNF-04: las 3 sesiones con participantes → 98,8 %. **Hecho el 2026-11-29.**
+- RQNF-02: 7 días seguidos (de lunes a domingo) al 99 % o más pasa a Implementado → 100 %. **Hecho el 2026-11-29.** Se mide por minutos caídos según el registro de UptimeRobot: como máximo 71 minutos y 24 segundos caídos en el horario de la semana. (El paso a Parcial con el primer día medido se cumplió el 2026-11-23.)
 
 ## Qué se hizo
 
@@ -335,13 +335,13 @@ Ajustes de redacción:
 - **Rendimiento:** si el QR no coincide directo, `checkin.js:83-101` descifra en memoria los QR de todos los miembros del gimnasio. **Mejorado en el PR #11:** la clave se deriva una sola vez y queda un descifrado AES por miembro.
 - **Código muerto:** `frontend/src/pages/DashboardUsuario.jsx` no tiene ruta en `App.jsx`.
 - **Comentarios desactualizados:** dicen «trial de 7 días» cuando el valor es 14 (`auth.js:6, :98`, `trial.js:7`).
-- **Pendiente de evidencia:** no se construyó la imagen Docker (RQNF-08), porque Docker Desktop estaba apagado.
+- **Pendiente de evidencia:** no se construyó la imagen Docker (RQNF-08), porque Docker Desktop estaba apagado. Resuelto el 2026-11-26: `docs/evidencias/rqnf-08-portabilidad.md`.
 - **Otros Excel de `Documentación/`** (Product Backlog, Matriz de priorización, Cálculo de horas) llegan hasta HU-53; no incluyen HU-54..66.
 
 ## Cómo verificar
 
 - **Porcentajes:** `docs/avance-requisitos.xlsx` → Resumen. Todo son fórmulas sobre las hojas RF y RNF.
-- **Evidencias:** hoja Evidencias, con la ruta del archivo y la línea. Todas las filas que citan archivo y línea están fechadas el 2026-11-23 y citan `develop` @ `9fb3f7b`. Las 7 filas con fecha anterior no citan línea, y su fecha indica el commit: las del 2026-10-18 citan `develop` @ `1ddcb24` o, las de RQF-01, RQF-02, RQF-04, RQF-07 y RQF-22, `develop` @ `f3d323c` o `bdf987b`; las del 2026-10-19, `develop` @ `dcda269` (RQF-09, con el issue #24) o `66186d7` (RQNF-10 y RQF-06). Las filas fechadas el 2026-11-06 citan `develop` @ `a9f7ce1`; las del 2026-11-14, `develop` @ `b780cc9`, las del 2026-11-20, `develop` @ `907af1a`, y las del 2026-11-21, `develop` @ `f41fa7e`. La verificación inicial fue en `main` @ `54b19fa`.
+- **Evidencias:** hoja Evidencias, con la ruta del archivo y la línea. Todas las filas que citan archivo y línea están fechadas el 2026-11-23 y citan `develop` @ `9fb3f7b`, salvo EV-35 y EV-37, que se actualizaron el 2026-11-29 con la semana de disponibilidad y las sesiones de usabilidad. Las 7 filas con fecha anterior no citan línea, y su fecha indica el commit: las del 2026-10-18 citan `develop` @ `1ddcb24` o, las de RQF-01, RQF-02, RQF-04, RQF-07 y RQF-22, `develop` @ `f3d323c` o `bdf987b`; las del 2026-10-19, `develop` @ `dcda269` (RQF-09, con el issue #24) o `66186d7` (RQNF-10 y RQF-06). Las filas fechadas el 2026-11-06 citan `develop` @ `a9f7ce1`; las del 2026-11-14, `develop` @ `b780cc9`, las del 2026-11-20, `develop` @ `907af1a`, y las del 2026-11-21, `develop` @ `f41fa7e`. La verificación inicial fue en `main` @ `54b19fa`.
 - **Documento:** `docs/Proyecto FitLoyalty - requisitos actualizados.docx`, tablas 5 y 6.
 - **Cobertura:** `docs/evidencias/cobertura-backend-2026-10-16.txt`.
 - **CI:** pestaña Actions del repositorio (ejecución exitosa en `main` 8acab31). Desde el bootcamp, las pruebas corren en el workflow `tests` (`.github/workflows/tests.yml`); la corrida sobre `develop` @ `9fb3f7b` es la 45297554190.

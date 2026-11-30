@@ -23,7 +23,7 @@ a **Implementado** el 2026-11-29.
 - Se inspeccionó el flujo de la pantalla en
   `frontend/src/pages/CheckinPage.jsx`. La interfaz tiene una entrada de QR
   con botón «Registrar» y, debajo, una entrada separada «O por documento»
-  (`:341-363`). El formulario envía el documento si no hay un código QR.
+  (en `develop` @ `5119059`, `:394-401`; en octubre estaba en `:341-363`). El formulario envía el documento si no hay un código QR.
 - Se preparó el guion neutral, el uso de datos sintéticos, la hoja anónima
   para P1–P3, el conteo de interacciones y tiempo, y la limpieza entre
   sesiones.
@@ -139,7 +139,7 @@ interacciones, sin ayuda y con el método MANUAL. RQNF-04 pasa a
    administrador, la persona vio unos segundos del Dashboard antes de que se
    abriera Check-in. El número se le dictó y lo anotó en un papel.
 3. **Otro documento:** el protocolo decía 79123456, pero el campo «O por
-   documento» muestra ese mismo número como ejemplo (`CheckinPage.jsx:404`,
+   documento» muestra ese mismo número como ejemplo (`CheckinPage.jsx:400` en `develop` @ `5119059`,
    observación de Daniel). Se usaron 1000000001 a 1000000003.
 4. **Los ingresos de prueba no se borraron** entre sesiones. Cada persona usó
    un miembro distinto, así que un ingreso no se podía confundir con otro.
