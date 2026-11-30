@@ -12,6 +12,7 @@
 | [`evidencias/`](evidencias/) | Evidencias de los requisitos no funcionales (cobertura, disponibilidad, navegadores, usabilidad) |
 | [`pruebas/`](pruebas/README.md) | Proceso de pruebas de T6: plan, matriz de casos, colección Postman, reporte de ejecución y defectos |
 | [`decisiones/`](decisiones/) | Decisiones de arquitectura (ADR): [`0001-qr-dinamico-del-miembro.md`](decisiones/0001-qr-dinamico-del-miembro.md) |
+| [`cierre/`](cierre/) | Cierre de T6: [visión T6 → T7](cierre/vision-cierre-t6-t7.md), [retrospectivas](cierre/retrospectivas.md), [estado de las historias](cierre/estado-historias.md) y [deuda técnica con la reflexión de los 4 backends](cierre/deuda-tecnica.md) |
 | [`archivo/`](archivo/) | Versiones anteriores que se conservan por historia |
 
 ## Seguimiento de la semana de entrega
