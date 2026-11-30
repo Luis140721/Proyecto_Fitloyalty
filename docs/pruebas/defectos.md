@@ -1,6 +1,6 @@
 # Defectos — registro, severidad y ciclo de corrección
 
-**Responsable:** Daniel · **Corte:** 2026-11-23 · **Sistema de seguimiento:**
+**Responsable:** Daniel · **Corte:** 2026-11-29 · **Sistema de seguimiento:**
 [GitHub Issues](https://github.com/Luis140721/Proyecto_Fitloyalty/issues?q=label%3Abug)
 
 Cada defecto es un issue con la etiqueta `bug`, una etiqueta de **severidad** y
@@ -15,20 +15,24 @@ con un día más.
 |---|---|---|---|---|---|---|
 | D-01 | [#24](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/24) | El registro de envíos (`POST /notificaciones/enviado`) no guarda nada con el esquema de producción | Prueba contra una copia del esquema real | Alta | ✅ Verificado (cerrado) | PR #73, commit `30cb421` |
 | D-02 | [#80](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/80) | Dos check-in casi simultáneos del mismo miembro guardan dos ingresos | E2E semana 7 (1 de 25 dobles Enter) | Alta | ✅ Verificado (cerrado) | Commit `67478b9` |
-| D-03 | [#87](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/87) | Dos altas simultáneas pueden crear dos miembros con el mismo documento (en el esquema de migraciones el índice `(id_gimnasio, documento)` no es único; en ConsultasDB sí) | Revisión de código | Alta | 🔴 Abierto | — |
+| D-03 | [#87](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/87) | Dos altas simultáneas pueden crear dos miembros con el mismo documento (en el esquema de migraciones el índice `(id_gimnasio, documento)` no es único; en ConsultasDB sí) | Revisión de código | Alta | ✅ Verificado (cerrado el 2026-11-25 por el PR; verificado el 2026-11-29) | PR #137 (`e4da07a`); prueba `integracion/miembro-duplicado.test.js` |
 | D-04 | [#95](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/95) | Si falla el INSERT del plan, el miembro queda guardado sin plan | Prueba de valores límite (`referencia_pago`, `valor_total`) | Alta | ✅ Verificado (cerrado el 2026-11-23) | Transacción del PR #102; prueba nueva `alta-miembro-atomica.test.js` |
-| D-05 | [#89](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/89) | La app del miembro deja guardar textos más largos que sus columnas y responde 503 | Prueba de valores límite | Media | 🔴 Abierto | — |
-| D-06 | [#98](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/98) | Un corte de red al comprobar la sesión manda al login aunque el token siga vigente | Revisión de código | Media | 🔴 Abierto | — |
-| D-07 | [#99](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/99) | Cualquier error de la BD se responde 503 `DB_UNREACHABLE` y esconde la causa real | Revisión de código | Media | 🔴 Abierto | — |
-| D-08 | [#111](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/111) | Un WhatsApp de campaña enviado queda como FALLIDO si falla guardar su constancia | Revisión de código | Media | 🔴 Abierto | — |
-| D-09 | [#88](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/88) | Los hitos muestran el error de validación en inglés; un id no numérico da 503 | Prueba de valores límite | Baja | 🔴 Abierto | — |
+| D-05 | [#89](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/89) | La app del miembro deja guardar textos más largos que sus columnas y responde 503 | Prueba de valores límite | Media | ✅ Verificado (cerrado el 2026-11-29) | PR #129 (`f60c64d`) |
+| D-06 | [#98](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/98) | Un corte de red al comprobar la sesión manda al login aunque el token siga vigente | Revisión de código | Media | 🟡 En corrección | PR #141 (en revisión) |
+| D-07 | [#99](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/99) | Cualquier error de la BD se responde 503 `DB_UNREACHABLE` y esconde la causa real | Revisión de código | Media | 🟡 En corrección | PR #142 y #143 (en revisión) |
+| D-08 | [#111](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/111) | Un WhatsApp de campaña enviado queda como FALLIDO si falla guardar su constancia | Revisión de código | Media | ✅ Verificado (cerrado el 2026-11-29) | PR #128 (`23af072`) y ajustes del #134 (`b817d2b`) |
+| D-09 | [#88](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/88) | Los hitos muestran el error de validación en inglés; un id no numérico da 503 | Prueba de valores límite | Baja | ✅ Verificado (cerrado el 2026-11-29) | PR #127 (`0db3592`) |
 | D-10 | [#117](https://github.com/Luis140721/Proyecto_Fitloyalty/issues/117) | Alta de miembro con nombre de 101 caracteres responde 503 en vez de 400 en `develop` | **Postman CP-12** (2026-11-22) | Media | ✅ Verificado (cerrado el 2026-11-23) | PR #83 (Santiago), corregido el 2026-11-19 y fusionado el 2026-11-23 |
 
-**Totales:** 10 defectos · 4 verificados y cerrados · 6 abiertos · ninguno de
+**Totales:** 10 defectos · 8 verificados y cerrados · 2 en corrección · ninguno de
 severidad crítica.
 
-**Abiertos:** de severidad alta, D-03 (#87); de media, D-05 (#89), D-06 (#98),
-D-07 (#99) y D-08 (#111); de baja, D-09 (#88).
+**En corrección:** D-06 (#98, PR #141) y D-07 (#99, PR #142 y #143), los dos de
+severidad media. Sus issues siguen abiertos hasta que pruebas verifique los arreglos
+en `develop`.
+
+Los arreglos de D-03, D-05, D-08 y D-09 están en `develop` desde el 2026-11-25.
+Llegan a producción con la release 4 (`develop` → `main`, PR #136).
 
 Defectos anteriores corregidos con PR pero sin issue (historial, no cuentan en
 los totales): #55 (fecha de nacimiento vacía al editar), #56 (el ingreso por
@@ -46,7 +50,9 @@ un `git worktree` en el commit padre de la corrección, con la prueba de
 regresión copiada del commit que corrige.
 
 Después vienen dos verificaciones de arreglos que ya existían cuando se
-probaron: la del #83 (D-10) y la del #102 (D-04).
+probaron: la del #83 (D-10) y la del #102 (D-04). Al final, los
+[ciclos 3 a 6](#ciclos-3-a-6--arreglos-del-2026-11-25-d-03-d-05-d-08-y-d-09)
+verifican con el mismo método los arreglos del 2026-11-25.
 
 ### Ciclo 1 — D-02 (#80): check-in duplicado por concurrencia
 
@@ -94,3 +100,28 @@ Resultado: 2 de 2 en `develop` (`f3a1a71`, 2026-11-22) y de nuevo con `9fb3f7b`
 (2026-11-23). El #95 se cerró el 2026-11-23 citando esta prueba. No se presenta
 como ciclo completo porque la versión anterior al #102 no puede correr la
 prueba: el arnés de integración todavía no existía.
+
+### Ciclos 3 a 6 — arreglos del 2026-11-25 (D-03, D-05, D-08 y D-09)
+
+Santiago y Luis corrigieron estos cuatro defectos el 2026-11-25, cada uno con
+pruebas de regresión. La verificación se hizo el **2026-11-29** con el método
+de los ciclos 1 y 2:
+
+- **Antes:** un `git worktree` en el padre del merge que corrige, con las
+  pruebas copiadas del commit que corrige. Deben fallar.
+- **Después:** las mismas pruebas sobre `develop` (`30613eb`, 2026-11-28).
+  Deben pasar.
+
+D-05, D-08 y D-09 son pruebas unitarias con la BD simulada. D-03 es de
+integración, contra PostgreSQL 16 en el contenedor `db-test`
+(`127.0.0.1:5433`), porque la carrera solo se ve en una base real.
+
+| Ciclo | Defecto | Corrección | Prueba | Antes | Después (`develop`, `30613eb`) |
+|---|---|---|---|---|---|
+| 3 | D-03 (#87): dos altas a la vez con el mismo documento | PR #137, merge `e4da07a` (2026-11-25, 20:56) | `integracion/miembro-duplicado.test.js` (7 pruebas): un trigger retrasa el `INSERT` y se mandan dos altas a la vez | `799eb60`: ❌ **5 de 7 fallan**; las dos altas responden **201 y 201** y quedan dos miembros con el mismo documento | ✅ 7 de 7: una 201 y la otra 409, un solo miembro. `restricciones-miembro.test.js` también pasa (63 de 63 entre las dos) |
+| 4 | D-05 (#89): textos largos en la app del miembro | PR #129, merge `f60c64d` (2026-11-25, 13:01) | `cliente-rutas.test.js`, pruebas «Defecto #89» en el valor límite de cada campo | `0db3592`: ❌ **6 de 50 fallan**; `objetivo` de 51 caracteres responde **503** en vez de 400 | ✅ 50 de 50: 400 `VALIDATION_ERROR` sin tocar la BD; con el largo exacto de la columna, 200 |
+| 5 | D-08 (#111): WhatsApp enviado que queda FALLIDO | PR #128, merge `23af072`, y ajustes del PR #134 (`b817d2b`), fusionados juntos el 2026-11-25 a las 15:12 | `campanas-ley2300.test.js` («constancia de un mensaje que ya salió (#111)») y `campanas-rutas.test.js` | `aad1cd8`: ❌ **5 de 153 fallan**; al fallar la constancia `ENVIADO`, el código intenta guardar `FALLIDO` | ✅ 161 de 161 (en `develop` están también las pruebas del #134): el mensaje que salió queda `ENVIADO`; si la constancia no se guarda, la campaña se detiene con 503 `CONSTANCIA_NO_GUARDADA` y el destinatario queda `PENDIENTE` |
+| 6 | D-09 (#88): hitos con errores en inglés e id no numérico | PR #127, merge `0db3592` (2026-11-25, 13:00) | `config-rutas.test.js`, pruebas «Defecto #88» | `c3bc4b3`: ❌ **17 de 42 fallan**; meta en 0 → «Number must be greater than or equal to 1»; id `abc` → **503** | ✅ 42 de 42: «La meta debe ser de al menos 1.»; id no válido → 400 `VALIDATION_ERROR` sin tocar la BD |
+
+Con esta evidencia se cerraron el #88, el #89 y el #111 el 2026-11-29. El #87
+ya lo había cerrado el PR #137 al fusionarse; aquí queda su verificación.
