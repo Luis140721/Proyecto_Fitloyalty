@@ -24,9 +24,9 @@ flowchart TB
 
     subgraph API["API REST · Node 24 + Express 4 · Render: fitloyalty-api.onrender.com"]
         direction TB
-        MW["1. Middlewares<br/>CORS · límite de peticiones · JSON<br/>JWT · roles · periodo de prueba · zod"]
-        RUT["2. Rutas<br/>auth · miembros · checkin · staff · dashboard · config<br/>retos · campañas · notificaciones · cliente · preferencias · jobs"]
-        LIB["3. Lógica (src/lib)<br/>qr-dinamico · segmentos · retos · campanas<br/>contacto-legal (Ley 2300) · gamificacion · contrato · trial"]
+        MW["Paso 1 · Middlewares<br/>CORS · límite de peticiones (express-rate-limit) · JSON<br/>JWT · roles · periodo de prueba · zod"]
+        RUT["Paso 2 · Rutas (17 archivos)<br/>auth · miembros · checkin · asistencia · staff · dashboard<br/>config · retos · campanas · notificaciones · cliente · preferencias<br/>jobs · admin · admin-contrato · billing · vista"]
+        LIB["Paso 3 · Lógica (src/lib)<br/>qr-dinamico · segmentos · retos · campanas<br/>contacto-legal (Ley 2300) · gamificacion · contrato · trial"]
         JOB["Tareas programadas (node-cron, hora de Colombia)<br/>vencimientos 09:00 y 14:00 · abandono 08:00 · campañas cada 10 min"]
         MW --> RUT --> LIB
         JOB --> LIB
@@ -35,16 +35,16 @@ flowchart TB
     subgraph Salidas["Dónde guarda y a quién avisa"]
         direction LR
         PG[("PostgreSQL<br/>Neon en producción<br/>PostgreSQL 16 en Docker")]
-        BRE["Brevo · correo (HTTPS)<br/>invitaciones y recuperación → personal<br/>QR nuevo y campañas → miembro"]
-        WA["WhatsApp · whatsapp-web.js + Chromium<br/>avisos, contrato y campañas → miembro"]
+        BRE["Brevo · correo transaccional (HTTPS)<br/>invitaciones y recuperación → administrador y recepción<br/>QR nuevo y campañas → miembro"]
+        WA["WhatsApp · whatsapp-web.js + Chromium<br/>QR nuevo, avisos, contrato y campañas → miembro"]
     end
 
     UP["UptimeRobot y availability-monitor<br/>revisan GET /api/healthz cada 5 min"]
 
     ADM --> WEB
     MIE --> APP
-    WEB -- "HTTPS /api · JWT" --> MW
-    APP -- "HTTPS /api/cliente · JWT" --> MW
+    WEB -- "HTTPS /api · Bearer JWT" --> MW
+    APP -- "HTTPS /api/cliente · Bearer JWT" --> MW
     LIB -- "pg (pool)" --> PG
     LIB --> BRE
     LIB --> WA
@@ -62,7 +62,7 @@ flowchart TB
     class UP monitor
 ```
 
-Se lee de arriba abajo: **quién lo usa → dónde lo usa → la API**, que atiende cada petición en tres pasos (middlewares, rutas y lógica), → **dónde guarda y a quién avisa**. Las tareas programadas entran directo a la lógica. La línea punteada es el monitoreo externo.
+Se lee de arriba abajo: **quién lo usa → dónde lo usa → la API → dónde guarda y a quién avisa**. La API atiende cada petición en tres pasos: middlewares, rutas y lógica. Las tareas programadas entran directo a la lógica. A la derecha, con línea punteada, está el monitoreo externo.
 
 ### Ambientes
 
