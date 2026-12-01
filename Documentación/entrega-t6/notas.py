@@ -34,7 +34,7 @@ NOTAS = [
     'integrantes y lo que aprendimos sobre las pruebas (Documentación/cierre-t6/retrospectivas.md).',
     # 5. D2, cada módulo con su responsabilidad
     'Ítem 3: pide que cada funcionalidad del backend tenga su responsabilidad aparte y funcione de forma '
-    'independiente. El backend tiene 17 módulos, uno por funcionalidad, cada uno en su archivo de rutas. 13 tienen '
+    'independiente. El backend tiene 17 módulos, uno por funcionalidad, cada uno en su archivo de rutas. Los 17 tienen '
     'pruebas que los levantan solos, sin los demás; por ejemplo, auth-rutas.test.js monta solo el de autenticación. '
     'Las tareas programadas corren aparte: si fallan al arrancar, la API sigue funcionando. Arranca sin errores en el '
     'CI de cada PR, en Docker desde cero y en producción. La tabla lo compara con los otros tres backends del '

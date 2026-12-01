@@ -157,7 +157,7 @@ El ítem 3 pide: «**(FINAL)** 4.° backend arranca sin errores; responsabilidad
 
 **Qué pide:** el 2026-11-30 el equipo averiguó que el ítem se refiere a que **cada funcionalidad tenga su responsabilidad aparte y funcione de forma independiente dentro del backend**. Antes, esta sección lo leía como un cuarto servicio separado, y FitLoyalty no tiene uno: es un solo backend (`backend/`, Node.js + Express + PostgreSQL). Con lo que averiguó el equipo, el ítem se cumple así:
 
-> Las rutas y las líneas de esta sección se comprobaron en `develop` @ `e06a962` (2026-11-30).
+> Las rutas y las líneas de esta sección se comprobaron en `develop` @ `e06a962` (2026-11-30). Las pruebas de asistencia, vista, preferencias y billing llegan con el PR #154.
 
 ### 5.1 Cada funcionalidad es un módulo con su responsabilidad
 
@@ -168,31 +168,31 @@ El backend está dividido en 17 módulos. Cada uno es un archivo de rutas en `ba
 | `auth.js` | Registrar el gimnasio, iniciar sesión, recuperar la clave y borrar la cuenta | `auth-rutas.test.js` |
 | `staff.js` | Invitar y administrar al personal (administradores y recepción) | `staff-personal.test.js` |
 | `miembros.js` | Alta, edición, planes y pagos, congelación y QR del miembro | `miembros-rutas.test.js` |
-| `checkin.js` | Registrar el ingreso con el QR que cambia cada 30 segundos | `qr-dinamico.test.js` y `integracion/checkin-concurrente.test.js` (con la base real) |
-| `asistencia.js` | Consultar el historial de ingresos | Junto con `vista.js`, en `aislamiento.test.js` |
+| `checkin.js` | Registrar el ingreso del miembro, con su QR o a mano en la recepción | `qr-dinamico.test.js` y `integracion/checkin-concurrente.test.js` (con la base real) |
+| `asistencia.js` | Consultar el historial de ingresos | `asistencia-rutas.test.js` |
 | `dashboard.js` | Las cifras del tablero | `dashboard-rutas.test.js` |
 | `config.js` | Precios, recordatorios y umbrales de alerta | `config-rutas.test.js` |
 | `notificaciones.js` | Avisos de vencimiento y alertas de abandono | `ley2300-envios.test.js` |
 | `jobs.js` | Lanzar a mano las tareas de vencimiento y abandono | `jobs-por-gimnasio.test.js` |
 | `campanas.js` | Mensajes a grupos de miembros, con las reglas de la Ley 2300 | `campanas-rutas.test.js` |
 | `retos.js` | Metas de asistencia para los miembros | `retos-rutas.test.js` |
-| `preferencias.js` | Aceptar o cancelar los mensajes comerciales y el enlace de baja | Junto con `miembros.js` y `admin-contrato.js`, en `ley2300-preferencias.test.js` |
+| `preferencias.js` | Aceptar o cancelar los mensajes comerciales y el enlace de baja | `preferencias-rutas.test.js` |
 | `cliente.js` | Todo lo que usa la app del miembro | `cliente-rutas.test.js` |
 | `admin-contrato.js` | Enviar el contrato al miembro | `contrato.test.js` |
-| `billing.js` | El estado de la prueba gratis del gimnasio | Sin prueba propia; `openapi-rutas.test.js` comprueba que su ruta exista y esté documentada |
-| `vista.js` | La lista de miembros activos, leída de una vista de la base | Junto con `asistencia.js`, en `aislamiento.test.js` |
+| `billing.js` | El estado de la prueba gratis del gimnasio | `billing-rutas.test.js` |
+| `vista.js` | La lista de miembros activos, leída de una vista de la base | `vista-rutas.test.js` |
 | `admin.js` | Tareas de mantenimiento protegidas con una clave aparte | `admin-seed-supremo.test.js` |
 
 ### 5.2 Cada módulo funciona de forma independiente
 
 - **Se conecta por separado.** `backend/src/index.js` conecta cada módulo con su propia línea `app.use` (líneas 113 a 138).
-- **Las pruebas lo levantan solo.** 13 de los 17 módulos tienen al menos una prueba que arma un servidor de Express con ese módulo y nada más (a lo sumo, con el manejador de errores), y lo prueba sin los demás. Por ejemplo, `auth-rutas.test.js` monta únicamente `routes/auth.js`. De los otros cuatro, tres se prueban acompañados (asistencia, vista y preferencias), y `billing.js`, que tiene una sola ruta, no tiene prueba propia.
+- **Las pruebas lo levantan solo.** Los 17 módulos tienen al menos una prueba que arma un servidor de Express con ese módulo y nada más (a lo sumo, con el manejador de errores), y lo prueba sin los demás. Por ejemplo, `auth-rutas.test.js` monta únicamente `routes/auth.js`. Las de asistencia, vista, preferencias y billing se agregaron el 2026-11-30 (PR #154): antes, esos cuatro módulos solo se probaban junto con otros (`aislamiento.test.js`, `ley2300-preferencias.test.js`) o, billing, con la API completa (`contrato-front.test.js`).
 - **Las tareas programadas van aparte.** Las de `backend/src/jobs/` (vencimientos, abandono y campañas) no dependen de las peticiones: arrancan después de que la API está escuchando, y si fallan al arrancar, la API sigue funcionando (`backend/src/index.js`, líneas 185 a 191).
-- **Lo que comparten es lo común.** Todos los módulos usan la misma conexión a la base (`src/db/db.js`), la misma revisión del token y de los roles (`src/middleware/auth.js`) y el mismo manejo de errores (`src/middleware/errorHandler.js`). Las reglas que usan varios módulos, como las de la Ley 2300 o las de los planes, están en `src/lib/`. Entre los módulos hay una sola dependencia directa: `campanas.js` toma de `notificaciones.js` la función `canalDelGimnasio`, que dice por qué canal avisa cada gimnasio.
+- **Lo que comparten es lo común.** Todos los módulos usan la misma conexión a la base (`src/db/db.js`). Todos menos `admin.js`, que tiene su propia clave, usan la misma revisión del token y de los roles (`src/middleware/auth.js`), y los errores que no atienden ellos mismos llegan al mismo manejador (`src/middleware/errorHandler.js`). Las reglas que usan varios módulos, como las de la Ley 2300 o las de los planes, están en `src/lib/`. Entre los módulos de rutas hay una sola dependencia directa: `campanas.js` toma de `notificaciones.js` la función `canalDelGimnasio`, que dice por qué canal avisa cada gimnasio. Además, la tarea programada de campañas (`src/jobs/campanas.js`) usa las funciones de envío del módulo de campañas.
 
 ### 5.3 Arranca sin errores
 
-- **En la integración continua:** en cada PR, el workflow `tests` levanta la API contra PostgreSQL y le corre las pruebas de integración y las de punta a punta.
+- **En la integración continua:** en cada PR, el job `e2e` del workflow `tests` arranca la API con `node src/index.js` contra PostgreSQL, espera a que `/api/health` responda y le corre las pruebas de punta a punta.
 - **En Docker, desde cero:** la imagen se construyó y arrancó desde cero el 2026-11-26 (`Documentación/evidencias/rqnf-08-portabilidad.md`).
 - **En producción:** la release 4 corre en Render desde el 2026-11-29.
 

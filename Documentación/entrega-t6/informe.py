@@ -230,19 +230,19 @@ MODULOS = tabla(['Módulo', 'De qué se encarga', '¿Una prueba lo levanta solo?
     ['<b>auth</b>', 'Registrar el gimnasio, iniciar sesión, recuperar la clave y borrar la cuenta', SOLO + '<code>auth-rutas.test.js</code>'],
     ['<b>staff</b>', 'Invitar y administrar al personal (administradores y recepción)', SOLO + '<code>staff-personal.test.js</code>'],
     ['<b>miembros</b>', 'Alta, edición, planes y pagos, congelación y QR', SOLO + '<code>miembros-rutas.test.js</code>'],
-    ['<b>checkin</b>', 'Registrar el ingreso con el QR que cambia cada 30 segundos', SOLO + '<code>qr-dinamico.test.js</code>'],
-    ['<b>asistencia</b>', 'Consultar el historial de ingresos', 'Junto con vista'],
+    ['<b>checkin</b>', 'Registrar el ingreso del miembro, con su QR o a mano en la recepción', SOLO + '<code>qr-dinamico.test.js</code>'],
+    ['<b>asistencia</b>', 'Consultar el historial de ingresos', SOLO + '<code>asistencia-rutas.test.js</code>'],
     ['<b>dashboard</b>', 'Las cifras del tablero', SOLO + '<code>dashboard-rutas.test.js</code>'],
     ['<b>config</b>', 'Precios, recordatorios y umbrales de alerta', SOLO + '<code>config-rutas.test.js</code>'],
     ['<b>notificaciones</b>', 'Avisos de vencimiento y alertas de abandono', SOLO + '<code>ley2300-envios.test.js</code>'],
     ['<b>jobs</b>', 'Lanzar a mano las tareas de vencimiento y abandono', SOLO + '<code>jobs-por-gimnasio.test.js</code>'],
     ['<b>campanas</b>', 'Mensajes a grupos de miembros, con las reglas de la Ley 2300', SOLO + '<code>campanas-rutas.test.js</code>'],
     ['<b>retos</b>', 'Metas de asistencia para los miembros', SOLO + '<code>retos-rutas.test.js</code>'],
-    ['<b>preferencias</b>', 'Aceptar o cancelar los mensajes comerciales y el enlace de baja', 'Junto con miembros y admin-contrato'],
+    ['<b>preferencias</b>', 'Aceptar o cancelar los mensajes comerciales y el enlace de baja', SOLO + '<code>preferencias-rutas.test.js</code>'],
     ['<b>cliente</b>', 'Todo lo que usa la app del miembro', SOLO + '<code>cliente-rutas.test.js</code>'],
     ['<b>admin-contrato</b>', 'Enviar el contrato al miembro', SOLO + '<code>contrato.test.js</code>'],
-    ['<b>billing</b>', 'El estado de la prueba gratis del gimnasio', 'No tiene prueba propia'],
-    ['<b>vista</b>', 'La lista de miembros activos, leída de una vista de la base', 'Junto con asistencia'],
+    ['<b>billing</b>', 'El estado de la prueba gratis del gimnasio', SOLO + '<code>billing-rutas.test.js</code>'],
+    ['<b>vista</b>', 'La lista de miembros activos, leída de una vista de la base', SOLO + '<code>vista-rutas.test.js</code>'],
     ['<b>admin</b>', 'Tareas de mantenimiento protegidas con una clave aparte', SOLO + '<code>admin-seed-supremo.test.js</code>'],
 ], 'modulos')
 
@@ -262,11 +262,11 @@ en <b>17 módulos</b>, uno por funcionalidad. Cada módulo es un archivo de ruta
 {MODULOS}
 <p><b>Cada módulo funciona de forma independiente:</b></p>
 {ul('<b>Se conecta por separado:</b> <code>backend/src/index.js</code> conecta cada módulo con su propia línea.',
-    '<b>Las pruebas lo levantan solo:</b> 13 de los 17 módulos tienen al menos una prueba que arma un servidor con ese módulo y nada más, y lo prueba sin los demás. Por ejemplo, <code>auth-rutas.test.js</code> monta únicamente el módulo de autenticación.',
+    '<b>Las pruebas lo levantan solo:</b> los 17 módulos tienen al menos una prueba que arma un servidor con ese módulo y nada más, y lo prueba sin los demás. Por ejemplo, <code>auth-rutas.test.js</code> monta únicamente el módulo de autenticación. Las de asistencia, vista, preferencias y billing se agregaron el 30 de noviembre (PR #154).',
     '<b>Las tareas programadas van aparte:</b> los avisos de vencimiento, las alertas de abandono y las campañas arrancan después de que la API está escuchando, y si fallan al arrancar, la API sigue funcionando.',
-    '<b>Lo que comparten es lo común:</b> la conexión a la base, la revisión del token y de los roles, y el manejo de errores. Entre módulos hay una sola dependencia directa: campañas usa de notificaciones la función que dice por qué canal avisa cada gimnasio.')}
+    '<b>Lo que comparten es lo común:</b> todos usan la misma conexión a la base; todos menos admin, que tiene su propia clave, usan la misma revisión del token y de los roles, y los errores que no atienden ellos mismos llegan al mismo manejador. Entre los módulos de rutas hay una sola dependencia directa: campañas usa de notificaciones la función que dice por qué canal avisa cada gimnasio.')}
 <p><b>Arranca sin errores</b> en tres lugares distintos:</p>
-{ul('En la <b>integración continua</b>: en cada PR, GitHub Actions levanta la API contra PostgreSQL 16 y le corre las pruebas de integración y de punta a punta.',
+{ul('En la <b>integración continua</b>: en cada PR, GitHub Actions arranca la API contra PostgreSQL 16, espera a que responda y le corre las pruebas de punta a punta.',
     'En <b>Docker, desde cero</b>: el 26 de noviembre de 2026 se construyeron las imágenes y se arrancaron como en <code>docker-compose.yml</code>, sobre una base vacía: se aplicaron las 22 migraciones y se registró un gimnasio.',
     'En <b>producción</b> (Render): del 23 al 29 de noviembre de 2026 respondió el 100 % del tiempo entre las 5:00 y las 22:00, según UptimeRobot.')}
 <p><b>Frente a los backends anteriores:</b> el equipo construyó cuatro backends en el programa. Cada uno
@@ -277,7 +277,7 @@ resuelve un problema distinto y muestra un avance técnico distinto:</p>
       arch('README.md', 'README.md, sección «Arranque rápido con Docker»'),
       arch('Documentación/evidencias/rqnf-08-portabilidad.md'), arch('Documentación/evidencias/rqnf-02-disponibilidad.md'),
       arch('Documentación/cierre-t6/deuda-tecnica.md', 'Documentación/cierre-t6/deuda-tecnica.md, secciones 4 (comparación) y 5 (este ítem)')],
-    '17 módulos, cada uno con su responsabilidad; 13 se prueban solos, y la API arranca sin errores en el CI, en Docker y en producción.')
+    '17 módulos, cada uno con su responsabilidad y una prueba que lo levanta solo; la API arranca sin errores en el CI, en Docker y en producción.')
 
 d4 = item(4, 'Validación de datos, JWT e instalación desde cero', '', f"""
 {ul('<b>Validación de entrada:</b> la API revisa cada dato que recibe con la librería zod. Si algo está mal, responde 400 y dice qué campo falló, en vez de guardar datos dañados.',
@@ -376,7 +376,7 @@ seccion('d3', '7', 'D3 · Pruebas de software', d7 + d8 + d9 + d10 + d11)
 d12 = item(12, 'README con pruebas y API documentada', '', f"""
 {ul('El <b>README</b> tiene la sección «Pruebas», que explica cómo correr cada tipo de prueba, y las secciones de arranque, variables de entorno y API.',
     '<b>La API está documentada</b> en dos formas: una guía en texto (<code>rutas-de-la-api.md</code>) y la especificación OpenAPI (<code>openapi.json</code>), con <b>94 operaciones</b>. Una prueba automática (<code>openapi-rutas.test.js</code>) falla si el código y la documentación dejan de coincidir.',
-    'Como FitLoyalty tiene un solo backend (ver ítem 3), esta es la documentación de esa API.')}
+    'Es la API del backend de FitLoyalty, el de los 17 módulos del ítem 3.')}
 """, [arch('README.md', 'README.md, sección «Pruebas»'), arch('Documentación/arquitectura-y-api/rutas-de-la-api.md'), arch('Documentación/arquitectura-y-api/openapi.json'),
       arch('backend/tests/openapi-rutas.test.js')],
     'README con sección de pruebas y 94 operaciones de la API documentadas y comprobadas por una prueba.')
