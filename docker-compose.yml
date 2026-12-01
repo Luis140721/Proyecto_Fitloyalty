@@ -60,7 +60,13 @@ services:
       JWT_SECRET:   ${JWT_SECRET:?JWT_SECRET es obligatorio, define uno en .env}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
       SUPPORT_EMAIL: ${SUPPORT_EMAIL:-fitloyaltysaas@gmail.com}
-      SUPPORT_TRIAL_DAYS: ${SUPPORT_TRIAL_DAYS:-14}
+      # Dias de la prueba gratis (lib/trial.js lee TRIAL_DAYS).
+      TRIAL_DAYS: ${TRIAL_DAYS:-14}
+      # Claves del QR y del enlace de baja. Vacias, el backend usa la clave del
+      # repositorio (QR) y JWT_SECRET (baja): sirve en local. Ver backend/.env.example.
+      QR_ENCRYPTION_KEY: ${QR_ENCRYPTION_KEY:-}
+      QR_DINAMICO_SECRET: ${QR_DINAMICO_SECRET:-}
+      BAJA_SECRET: ${BAJA_SECRET:-}
       # Correo: lib/email.js usa la API HTTPS de Brevo (Render free bloquea SMTP).
       # Sin BREVO_API_KEY los correos caen a modo consola y NO se envian.
       BREVO_API_KEY: ${BREVO_API_KEY:-}

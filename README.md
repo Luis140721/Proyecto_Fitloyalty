@@ -132,7 +132,21 @@ Ninguno de los dos archivos `.env` se versiona — están cubiertos por `.gitign
 | `PORT`               | no          | `3001`      | Puerto del backend |
 | `NODE_ENV`           | no          | `production`| Entorno de ejecución |
 | `SUPPORT_EMAIL`      | no          | `fitloyaltysaas@gmail.com` | Correo de soporte mostrado en los emails |
-| `SUPPORT_TRIAL_DAYS` | no          | `7`         | Días de prueba al registrar un gimnasio |
+| `TRIAL_DAYS`         | no          | `14`        | Días de prueba al registrar un gimnasio |
+| `RESET_TOKEN_EXPIRES` | no         | `15m`       | Tiempo para poner la clave nueva después de validar el código de recuperación |
+| `QR_ENCRYPTION_KEY`  | en producción | clave del repositorio | Cifra el QR fijo del miembro. Defínela antes de crear miembros: si cambia, los QR ya generados dejan de leerse |
+| `QR_DINAMICO_SECRET` | en producción | sale de `QR_ENCRYPTION_KEY` | Clave del QR dinámico. En producción, sin un valor propio no se puede activar «Exigir QR dinámico» |
+| `BAJA_SECRET`        | no          | `JWT_SECRET` | Firma los enlaces para dejar de recibir mensajes (Ley 2300). Si cambia, los enlaces ya enviados dejan de servir |
+| `FRONTEND_URL`       | en producción | `http://localhost:5173` | Orígenes permitidos por CORS, separados por coma. El primero es la base de los enlaces de baja |
+| `PUBLIC_FRONTEND_URL` | no         | primer origen de `FRONTEND_URL` | Base de los enlaces de las invitaciones al equipo |
+| `CHECKIN_VENTANA_SEG` | no         | `90`        | Segundos en que un segundo ingreso del mismo miembro no se guarda otra vez |
+| `ENABLE_WHATSAPP`    | no          | `true`      | `false` donde no hay Chrome (Render, imagen Docker) |
+| `DISABLE_SCHEDULER`  | no          | `false`     | `true` apaga los jobs de vencimientos, abandono y campañas (lo usan las pruebas) |
+| `DEV_EMAILS`         | no          | —           | Cuentas que se registran sin prueba gratis. Solo en desarrollo |
+| `ADMIN_TOKEN`        | no          | —           | Cabecera `X-Admin-Token` de `POST /api/admin/seed-supremo`. Sin ella esa ruta responde 503 |
+
+La lista completa, con un comentario por variable, está en [`backend/.env.example`](backend/.env.example).
+Una prueba (`backend/tests/env-example.test.js`) falla si el código lee una variable que la plantilla no nombra.
 
 ### Correo
 
