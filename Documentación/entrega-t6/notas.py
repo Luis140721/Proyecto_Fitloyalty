@@ -24,7 +24,7 @@ NOTAS = [
     'guarda todo y aplica las reglas. Cada cambio pasa 6 revisiones automáticas antes de entrar, y UptimeRobot '
     'revisa cada 5 minutos que la API responda. El diagrama completo está en Documentación/arquitectura-y-api/arquitectura.md.',
     # 3. Cifras
-    '14 de 15 ítems entregados, el ítem 3 con una aclaración que se explica más adelante; el ítem 6 no aplica '
+    '14 de 15 ítems entregados; el ítem 6 no aplica '
     'porque el proyecto no tiene componente IoT. 40 de 40 requisitos. 2.512 pruebas en verde en la re-ejecución '
     'del 23 de noviembre. El check-in, el módulo crítico, tiene 97,45 % de cobertura; la lista pide 50 %. 100 % de '
     'disponibilidad de 5:00 a 22:00 la semana del 23 al 29 de noviembre. 10 defectos registrados y 9 verificados.',
@@ -32,11 +32,13 @@ NOTAS = [
     'Ítem 1: la visión de cierre dice qué quedó terminado y qué pasa a T7, con prioridad P1, P2 y P3 '
     '(Documentación/cierre-t6/vision-cierre-t6-t7.md). Ítem 2: retrospectivas de los Sprints 8 y 9 con la opinión de los tres '
     'integrantes y lo que aprendimos sobre las pruebas (Documentación/cierre-t6/retrospectivas.md).',
-    # 5. D2, un solo backend
-    'La aclaración del ítem 3: FitLoyalty tiene un solo backend; no hay un cuarto servicio aparte, y el mismo '
-    'backend atiende al panel y a la app. Por dentro está dividido en módulos, cada uno con su trabajo y sus '
-    'pruebas. La tabla muestra en qué se diferencia de los otros tres backends del programa; el detalle está en las '
-    'secciones 4 y 5 de Documentación/cierre-t6/deuda-tecnica.md.',
+    # 5. D2, cada módulo con su responsabilidad
+    'Ítem 3: pide que cada funcionalidad del backend tenga su responsabilidad aparte y funcione de forma '
+    'independiente. El backend tiene 17 módulos, uno por funcionalidad, cada uno en su archivo de rutas. 13 tienen '
+    'pruebas que los levantan solos, sin los demás; por ejemplo, auth-rutas.test.js monta solo el de autenticación. '
+    'Las tareas programadas corren aparte: si fallan al arrancar, la API sigue funcionando. Arranca sin errores en el '
+    'CI de cada PR, en Docker desde cero y en producción. La tabla lo compara con los otros tres backends del '
+    'programa. El detalle está en las secciones 4 y 5 de Documentación/cierre-t6/deuda-tecnica.md.',
     # 6. D2, seguro e instalable
     'Ítem 4: zod revisa cada dato y responde 400 diciendo qué campo falló; JWT con roles para el personal y el '
     'miembro; se instaló desde cero con Docker y los .env.example el 26 de noviembre. Ítem 5: diagrama de '

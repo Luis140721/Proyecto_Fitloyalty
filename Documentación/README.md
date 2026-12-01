@@ -22,7 +22,7 @@
 |---|---|---|
 | 1 | Visión de cierre: qué queda terminado y qué pasa a T7 | [`cierre-t6/vision-cierre-t6-t7.md`](cierre-t6/vision-cierre-t6-t7.md) |
 | 2 | Al menos 2 sprints con retrospectiva y reflexión sobre las pruebas | [`cierre-t6/retrospectivas.md`](cierre-t6/retrospectivas.md) |
-| 3 | El 4.º backend arranca sin errores y se diferencia de los anteriores | [`cierre-t6/deuda-tecnica.md`](cierre-t6/deuda-tecnica.md), secciones 4 y 5 |
+| 3 | El backend arranca sin errores, y cada módulo tiene su responsabilidad y funciona por separado | [`cierre-t6/deuda-tecnica.md`](cierre-t6/deuda-tecnica.md), secciones 4 y 5 |
 | 4 | Validación de datos, JWT e instalación desde cero | [README principal](../README.md) y [`evidencias/rqnf-08-portabilidad.md`](evidencias/rqnf-08-portabilidad.md) |
 | 5 | Diagrama de arquitectura y demo de punta a punta | [`arquitectura-y-api/arquitectura.md`](arquitectura-y-api/arquitectura.md) |
 | 6 | Bonificación IoT | No aplica: el proyecto no tiene componente IoT |

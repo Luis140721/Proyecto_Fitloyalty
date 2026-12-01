@@ -2,7 +2,7 @@
 
 Documento de cierre de T6 — 2026-11-23, actualizado el 2026-11-26, el 2026-11-29 y el 2026-11-30
 
-> **Criterio que cubre (lista T6, ítem 15, D5):** «Reflexión comparativa de los 4 backends del programa; deuda técnica documentada y priorizada.» La sección 5 trata también el ítem 3 (D2), que habla del «4.° backend».
+> **Criterio que cubre (lista T6, ítem 15, D5):** «Reflexión comparativa de los 4 backends del programa; deuda técnica documentada y priorizada.» La sección 5 trata también el ítem 3 (D2): que cada funcionalidad del backend tenga su responsabilidad aparte y funcione de forma independiente.
 >
 > **Base:** `develop` @ `799eb60` (2026-11-25). Las citas `archivo:línea` se comprobaron en ese commit; las de `Documentación/requisitos/estado-de-requisitos.md` usan la numeración de la versión del 2026-11-29. Los elementos salen de los issues abiertos, de los límites anotados en `Documentación/evidencias/`, de las observaciones de la matriz y de `Documentación/requisitos/estado-de-requisitos.md`, de las revisiones de los PR y del PR #118 de Daniel. El estado de los issues, los PR y producción se actualizó el 2026-11-29 (`develop` @ `5119059`, `main` @ `eb39adb`, release 4). Los esfuerzos (S, M, L) son estimaciones del equipo para planear T7, no mediciones.
 
@@ -151,14 +151,51 @@ Lo que sigue se ve en el código y los README. Lo que el equipo sintió o decidi
 - **Acuario:** backend de práctica para un tema por semana (capas, validación, ORM, MongoDB, JWT, seguridad y pruebas) sobre un dominio fijo.
 - **AI Knowledge Assistant:** integra un servicio externo (un modelo de lenguaje) detrás de un contrato HTTP estable, con el proveedor intercambiable. El `pyproject.toml` de la copia de Luis tiene como autor a Santiago Salamanca; no quedó registro de cómo se repartió el trabajo.
 
-## 5. Nota sobre el ítem 3 de la lista T6 (el «4.° backend»)
+## 5. El ítem 3 de la lista T6: cada módulo con su responsabilidad
 
 El ítem 3 pide: «**(FINAL)** 4.° backend arranca sin errores; responsabilidad diferenciada justificada frente a los backends anteriores».
 
-FitLoyalty tiene **un solo backend** (`backend/`, Node.js + Express + PostgreSQL). En toda la historia del repositorio no hay otro servicio: ni Python, ni Java, ni MongoDB. Los cuatro backends de la sección 4 viven en repositorios distintos; solo uno de ellos es FitLoyalty, y por fechas el cuarto es el AI Knowledge Assistant, que no forma parte de este sistema.
+**Qué pide:** el 2026-11-30 el equipo averiguó que el ítem se refiere a que **cada funcionalidad tenga su responsabilidad aparte y funcione de forma independiente dentro del backend**. Antes, esta sección lo leía como un cuarto servicio separado, y FitLoyalty no tiene uno: es un solo backend (`backend/`, Node.js + Express + PostgreSQL). Con lo que averiguó el equipo, el ítem se cumple así:
 
-**Cómo lo presenta el equipo:** la lista de T5 describe cada backend nuevo como un servicio del mismo sistema. FitLoyalty no tiene un cuarto servicio aparte, y el equipo lo dice así. Lo que muestra es lo siguiente:
+> Las rutas y las líneas de esta sección se comprobaron en `develop` @ `e06a962` (2026-11-30).
 
-- El único backend arranca sin errores: el workflow `tests` levanta la API contra PostgreSQL en la integración y en los E2E de cada PR; la imagen de Docker se construyó y arrancó desde cero el 2026-11-26 (`Documentación/evidencias/rqnf-08-portabilidad.md`), y la release 4 corre en Render desde el 2026-11-29.
-- Por dentro está dividido en módulos con responsabilidades separadas: un archivo de rutas por módulo en `backend/src/routes/` (autenticación, personal, miembros, check-in, tablero, configuración, notificaciones, campañas, retos, mensajes comerciales, app del miembro y contrato) y las tareas programadas en `backend/src/jobs/`. Cada módulo tiene sus pruebas. No se presentan como «backends» distintos: son partes de un mismo servicio.
-- La comparación de la sección 4 con los cuatro backends que el equipo construyó en el programa.
+### 5.1 Cada funcionalidad es un módulo con su responsabilidad
+
+El backend está dividido en 17 módulos. Cada uno es un archivo de rutas en `backend/src/routes/` y se encarga de una sola parte del negocio:
+
+| Módulo (`backend/src/routes/`) | De qué se encarga | Prueba que lo levanta solo (`backend/tests/`) |
+|---|---|---|
+| `auth.js` | Registrar el gimnasio, iniciar sesión, recuperar la clave y borrar la cuenta | `auth-rutas.test.js` |
+| `staff.js` | Invitar y administrar al personal (administradores y recepción) | `staff-personal.test.js` |
+| `miembros.js` | Alta, edición, planes y pagos, congelación y QR del miembro | `miembros-rutas.test.js` |
+| `checkin.js` | Registrar el ingreso con el QR que cambia cada 30 segundos | `qr-dinamico.test.js` y `integracion/checkin-concurrente.test.js` (con la base real) |
+| `asistencia.js` | Consultar el historial de ingresos | Junto con `vista.js`, en `aislamiento.test.js` |
+| `dashboard.js` | Las cifras del tablero | `dashboard-rutas.test.js` |
+| `config.js` | Precios, recordatorios y umbrales de alerta | `config-rutas.test.js` |
+| `notificaciones.js` | Avisos de vencimiento y alertas de abandono | `ley2300-envios.test.js` |
+| `jobs.js` | Lanzar a mano las tareas de vencimiento y abandono | `jobs-por-gimnasio.test.js` |
+| `campanas.js` | Mensajes a grupos de miembros, con las reglas de la Ley 2300 | `campanas-rutas.test.js` |
+| `retos.js` | Metas de asistencia para los miembros | `retos-rutas.test.js` |
+| `preferencias.js` | Aceptar o cancelar los mensajes comerciales y el enlace de baja | Junto con `miembros.js` y `admin-contrato.js`, en `ley2300-preferencias.test.js` |
+| `cliente.js` | Todo lo que usa la app del miembro | `cliente-rutas.test.js` |
+| `admin-contrato.js` | Enviar el contrato al miembro | `contrato.test.js` |
+| `billing.js` | El estado de la prueba gratis del gimnasio | Sin prueba propia; `openapi-rutas.test.js` comprueba que su ruta exista y esté documentada |
+| `vista.js` | La lista de miembros activos, leída de una vista de la base | Junto con `asistencia.js`, en `aislamiento.test.js` |
+| `admin.js` | Tareas de mantenimiento protegidas con una clave aparte | `admin-seed-supremo.test.js` |
+
+### 5.2 Cada módulo funciona de forma independiente
+
+- **Se conecta por separado.** `backend/src/index.js` conecta cada módulo con su propia línea `app.use` (líneas 113 a 138).
+- **Las pruebas lo levantan solo.** 13 de los 17 módulos tienen al menos una prueba que arma un servidor de Express con ese módulo y nada más (a lo sumo, con el manejador de errores), y lo prueba sin los demás. Por ejemplo, `auth-rutas.test.js` monta únicamente `routes/auth.js`. De los otros cuatro, tres se prueban acompañados (asistencia, vista y preferencias), y `billing.js`, que tiene una sola ruta, no tiene prueba propia.
+- **Las tareas programadas van aparte.** Las de `backend/src/jobs/` (vencimientos, abandono y campañas) no dependen de las peticiones: arrancan después de que la API está escuchando, y si fallan al arrancar, la API sigue funcionando (`backend/src/index.js`, líneas 185 a 191).
+- **Lo que comparten es lo común.** Todos los módulos usan la misma conexión a la base (`src/db/db.js`), la misma revisión del token y de los roles (`src/middleware/auth.js`) y el mismo manejo de errores (`src/middleware/errorHandler.js`). Las reglas que usan varios módulos, como las de la Ley 2300 o las de los planes, están en `src/lib/`. Entre los módulos hay una sola dependencia directa: `campanas.js` toma de `notificaciones.js` la función `canalDelGimnasio`, que dice por qué canal avisa cada gimnasio.
+
+### 5.3 Arranca sin errores
+
+- **En la integración continua:** en cada PR, el workflow `tests` levanta la API contra PostgreSQL y le corre las pruebas de integración y las de punta a punta.
+- **En Docker, desde cero:** la imagen se construyó y arrancó desde cero el 2026-11-26 (`Documentación/evidencias/rqnf-08-portabilidad.md`).
+- **En producción:** la release 4 corre en Render desde el 2026-11-29.
+
+### 5.4 Frente a los backends anteriores
+
+La sección 4 compara FitLoyalty con los otros tres backends que el equipo construyó en el programa: para qué sirve cada uno, con qué está hecho, cómo valida, cómo autentica, cómo se prueba y dónde corre.
