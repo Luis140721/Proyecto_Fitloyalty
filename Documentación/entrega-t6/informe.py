@@ -419,7 +419,7 @@ d15 = item(15, 'Reflexión comparativa y deuda técnica', '', f"""
 seccion('d5', '9', 'D5 · Calidad', d14 + d15)
 
 # ---------------------------------------------------------------- Producción
-seccion('humo', '10', 'Verificación en producción: pruebas de humo del 30 de noviembre y del 1 de diciembre', f"""
+seccion('humo', '10', 'Pruebas de humo en producción (30 de noviembre y 1 de diciembre)', f"""
 <p>Una <b>prueba de humo</b> es un recorrido rápido por el sistema publicado para comprobar que lo principal funciona después de
 subir una versión. El 30 de noviembre de 2026 se hizo sobre la release 4, en el gimnasio de prueba del equipo y con datos inventados.
 El registro completo, con cómo se comprobó cada punto, está en {arch('Documentación/evidencias/prueba-humo-2026-11-30.md')}.</p>
@@ -444,8 +444,8 @@ antes de la sustentación:</p>
     'Cabeceras de seguridad: el panel se puede mostrar dentro de otra página y la API anuncia que usa Express.')}
 <p><b>Segunda vuelta, 1 de diciembre.</b> Después de la release 5 se repitió la prueba en el panel publicado, solo mirando y
 sin cambiar datos. Lo que se ve en pantalla de los arreglos del {pr(146)} ya está en producción: la página de inicio, Equipo,
-las fechas del tablero, Miembros y el encabezado. Check-in abre normal, la API respondió bien y no hubo errores en el
-navegador. El botón de WhatsApp del alta y el teléfono de la ficha no se volvieron a probar, porque cambian datos; los cubren
+las fechas del tablero, Miembros y el encabezado. Check-in abre normal, las llamadas a la API al abrir el Dashboard respondieron 200 y la consola del
+navegador no mostró errores. El botón de WhatsApp del alta y el teléfono de la ficha no se volvieron a probar, porque cambian datos; los cubren
 las pruebas automáticas del {pr(146)}. Se vieron dos detalles de presentación (en Equipo, un correo largo se parte en varias
 líneas; en Miembros, algunos nombres y correos se parten a mitad de palabra), que pasan a T7.</p>
 """)

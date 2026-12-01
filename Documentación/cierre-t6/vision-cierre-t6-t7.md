@@ -10,7 +10,7 @@ Documento de cierre de T6 — 2026-11-23, actualizado el 2026-11-25, el 2026-11-
 
 1. **Requisitos:** 40 en total (22 RF y 18 RNF), **los 40 Implementados (100 %)** desde la actualización del 2026-11-29 de `Documentación/requisitos/estado-de-requisitos.md`. Los dos últimos fueron RQNF-04 (3 de 3 personas sin formación técnica registraron el ingreso en 2 interacciones) y RQNF-02 (la semana del 23 al 29 de noviembre cerró sin caídas en el horario operativo).
 2. **Pruebas:** seis checks obligatorios en `main` y `develop` (`rama`, `backend`, `frontend`, `integracion`, `e2e`, `evidencia-individual`), con umbral de cobertura y linter. 10 defectos registrados: 9 verificados y cerrados y 1 en corrección, con 7 ciclos detectar → corregir → verificar.
-3. **Producción:** la release 4 (#136) se fusionó en `main` el 2026-11-29 a las 22:01 y Santiago la desplegó en Render esa noche. La release 5 (#147), con los arreglos del panel que pidió la prueba de humo del 2026-11-30, se fusionó el 2026-12-01 a las 04:38; Vercel publicó el panel automáticamente y la API de Render no cambia. Ese mismo día se repitió la prueba de humo en el panel, solo mirando, y los arreglos que se pueden ver sin cambiar datos ya están en producción. Producción queda congelada hasta la sustentación.
+3. **Producción:** la release 4 (#136) se fusionó en `main` el 2026-11-29 a las 22:01 y Santiago la desplegó en Render esa noche. La release 5 (#147), con los arreglos del panel que pidió la prueba de humo del 2026-11-30, se fusionó el 2026-12-01 a las 04:38; Vercel publicó el panel automáticamente y la API de Render no cambia. Ese mismo día se repitió la prueba de humo en el panel, solo mirando, y los arreglos del #146 que se vieron en pantalla ya están en producción. Producción queda congelada hasta la sustentación.
 4. **`develop` y `main`:** con la release 5, todo lo que estaba en `develop` llegó a `main`, incluidos el arreglo del #98 (#141) y los documentos de defectos y de cierre (#140, #144 y este).
 5. **A T7 pasan:** el #99 (arreglo en los PR #142 y #143, abiertos), lo pendiente de seguridad y despliegue, las historias a medias y los documentos que pide T7 (manuales, implantación, capacitación, mantenimiento).
 
@@ -73,14 +73,14 @@ RQNF-16 tuvo seis revisiones independientes en su PR (#108), la última sin bloq
 
 | # | Qué | Estado | Responsable | Efecto en el avance |
 |---|---|---|---|---|
-| 1 | Marcar RQNF-16 en `estado.md`, la matriz, el Excel y el docx | **Hecho** (#121) | Luis (tarea L7) | 93,8 % → 96,3 % |
-| 2 | RQNF-02 a Parcial con el primer día operativo completo (lunes 2026-11-23) | **Hecho** (#121) | Luis / Daniel | 96,3 % → 97,5 % |
-| 3 | Las 3 sesiones de usabilidad del check-in manual (RQNF-04) | **Hecho:** P1 y P3 el 2026-11-26, P2 el 2026-11-29 | Luis, Santiago y Daniel, una cada uno | 97,5 % → 98,8 % |
-| 4 | RQNF-02 a Implementado con la semana del 23 al 29 de noviembre | **Hecho:** 0 minutos caídos en el horario (100 %) | Luis (UptimeRobot) | 98,8 % → 100 % |
+| 1 | Marcar RQNF-16 en `estado.md`, la matriz, el Excel y el docx | **Hecho** (#121) | Luis (tarea L7) | 93,8&nbsp;% → 96,3&nbsp;% |
+| 2 | RQNF-02 a Parcial con el primer día operativo completo (lunes 2026-11-23) | **Hecho** (#121) | Luis / Daniel | 96,3&nbsp;% → 97,5&nbsp;% |
+| 3 | Las 3 sesiones de usabilidad del check-in manual (RQNF-04) | **Hecho:** P1 y P3 el 2026-11-26, P2 el 2026-11-29 | Luis, Santiago y Daniel, una cada uno | 97,5&nbsp;% → 98,8&nbsp;% |
+| 4 | RQNF-02 a Implementado con la semana del 23 al 29 de noviembre | **Hecho:** 0 minutos caídos en el horario (100 %) | Luis (UptimeRobot) | 98,8&nbsp;% → 100&nbsp;% |
 | 5 | Release 4: `develop` → `main` y despliegue a mano en Render | **Hecho** el 2026-11-29 | Luis fusionó el #136; Santiago lo aprobó y lo desplegó | — |
 | 6 | Verificar y cerrar los defectos corregidos (#95, #117, #87, #88, #89, #111 y #98) | **Hecho** (#118, #140 y #144) | Daniel; el #98 lo verificó Santiago | — |
 | 7 | Definir `QR_DINAMICO_SECRET` en Render | **Hecho** con la release 4 | Santiago | — |
-| 8 | Prueba de humo en producción y congelar producción hasta la sustentación | **Hecha** el 2026-11-30 (`Documentación/evidencias/prueba-humo-2026-11-30.md`) y repetida el 2026-12-01 con la release 5, solo mirando: los arreglos del #146 que se ven en pantalla ya están en producción; el alta y la ficha los cubren sus pruebas automáticas. Producción queda congelada hasta la sustentación, salvo la release 5 (fila 9) | Luis | — |
+| 8 | Prueba de humo en producción y congelar producción hasta la sustentación | **Hecha** el 2026-11-30 y repetida el 2026-12-01 con la release 5, solo mirando (`Documentación/evidencias/prueba-humo-2026-11-30.md`, «Segunda vuelta»). Producción queda congelada hasta la sustentación, salvo la release 5 (fila 9) | Luis | — |
 | 9 | Release 5: `develop` → `main` con los arreglos del panel de la prueba de humo (#146) y el del #98 (#141) | **Hecho** el 2026-12-01 | Luis fusionó el #147; Daniel lo aprobó | — |
 
 **Ítem 14 (linter):** ESLint corre en el CI sin errores en el backend y el panel (#130, `Documentación/evidencias/t6-linter.md`).
