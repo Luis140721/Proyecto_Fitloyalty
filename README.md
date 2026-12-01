@@ -379,8 +379,19 @@ En total, 2.512 pruebas distintas, y pasan todas. El conteo está en el
 [reporte](Documentación/pruebas/reporte-ejecucion-2026-11-22.md#resumen); el bloque para
 repetirlo todo, en el [plan, sección 8](Documentación/pruebas/plan-de-pruebas.md#8-cómo-repetir-las-pruebas).
 
-- **Módulo crítico:** el check-in. Cobertura de `backend/src/routes/checkin.js` 97,6 % y de
-  `frontend/src/pages/CheckinPage.jsx` 97,7 %.
+**Las cifras de la tabla son las de la re-ejecución del 2026-11-23**, las que cuenta el reporte. Después
+se siguieron agregando pruebas. Las del CI más reciente, el workflow `tests` en `develop` @ `90bfd94`
+(2026-12-01, run 46688832504), son:
+
+| Nivel | Resultado en el CI del 2026-12-01 |
+|---|---|
+| Unitarias backend | 1.541 pasan (las 278 de integración se saltan en este job) · líneas 95,36 %, sentencias 94,39 %, ramas 88,06 %, funciones 93 % |
+| Integración con BD real | 298 de 298 |
+| Componentes frontend | 1.005 de 1.005 · líneas 92,38 %, ramas 93,27 %, funciones 93,75 % |
+| End-to-end | 44 de 44, sin inestables ni saltadas |
+
+- **Módulo crítico:** el check-in. Cobertura de `backend/src/routes/checkin.js` 97,65 % y de
+  `frontend/src/pages/CheckinPage.jsx` 97,69 % (CI del 2026-12-01; el 2026-11-23 eran 97,6 % y 97,7 %).
 - **Ambiente de pruebas separado:** todo lo que usa base de datos corre contra `db-test`
   (`127.0.0.1:5433`, datos en memoria), nunca contra la base de desarrollo (5432) ni producción.
 - **En el CI** (`.github/workflows/tests.yml`) corren los jobs `backend`, `frontend`,
