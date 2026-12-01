@@ -139,7 +139,7 @@ y muestra, para cada uno, qué se hizo y en qué archivo del repositorio está l
     '<b>Qué hicimos:</b> lo que el equipo construyó o documentó, explicado en palabras sencillas.',
     '<b>Dónde se comprueba:</b> el archivo, el PR o el issue de GitHub donde se puede revisar. Todos los enlaces llevan a la rama <code>develop</code> del repositorio.',
     '<b>Resultado:</b> la cifra o el hecho que resume el ítem.')}
-<p>Al final hay una sección con la prueba hecha en producción el 30 de noviembre de 2026, lo que pasa al trimestre 7 (T7), un glosario con los términos técnicos y la tabla de fuentes de cada cifra.</p>
+<p>Al final hay una sección con las pruebas hechas en producción el 30 de noviembre y el 1 de diciembre de 2026, lo que pasa al trimestre 7 (T7), un glosario con los términos técnicos y la tabla de fuentes de cada cifra.</p>
 <div class="nota"><b>Sobre el estado de cada ítem.</b> «Entregado» quiere decir que el artefacto existe y se puede revisar en el repositorio.
 «No aplica» quiere decir que el ítem no corresponde a este proyecto (ítem 6, el componente IoT).
 La calificación la pone el jurado.</div>
@@ -443,9 +443,11 @@ antes de la sustentación:</p>
     'Detalles del panel: una campaña sin envíos queda como «ENVIADA», el campo «Días de prueba» de Configuración no se usa y recepción ve botones que la API no le deja usar.',
     'Cabeceras de seguridad: el panel se puede mostrar dentro de otra página y la API anuncia que usa Express.')}
 <p><b>Segunda vuelta, 1 de diciembre.</b> Después de la release 5 se repitió la prueba en el panel publicado, solo mirando y
-sin cambiar datos. Los arreglos del {pr(146)} se ven en producción: la página de inicio, Equipo, el tablero, Miembros y el
-encabezado. Check-in abre normal, la API respondió bien y no hubo errores en el navegador. Quedan dos detalles de presentación
-que ya estaban antes (un correo largo en Equipo y algunos nombres en Miembros se parten en dos líneas), que pasan a T7.</p>
+sin cambiar datos. Lo que se ve en pantalla de los arreglos del {pr(146)} ya está en producción: la página de inicio, Equipo,
+las fechas del tablero, Miembros y el encabezado. Check-in abre normal, la API respondió bien y no hubo errores en el
+navegador. El botón de WhatsApp del alta y el teléfono de la ficha no se volvieron a probar, porque cambian datos; los cubren
+las pruebas automáticas del {pr(146)}. Se vieron dos detalles de presentación (en Equipo, un correo largo se parte en varias
+líneas; en Miembros, algunos nombres y correos se parten a mitad de palabra), que pasan a T7.</p>
 """)
 
 # ---------------------------------------------------------------- T7
@@ -500,7 +502,7 @@ seccion('glosario', '12', 'Glosario', tabla(['Término', 'Qué quiere decir'], [
 seccion('fuentes', '13', 'Fuentes de las cifras', tabla(['Cifra', 'Fuente en el repositorio'], [
     ['40 de 40 requisitos', arch('Documentación/requisitos/matriz-de-requisitos.md')],
     ['2.512 pruebas y 1.946 / 1.945', arch('Documentación/pruebas/reporte-ejecucion-2026-11-22.md')],
-    ['Cobertura 93,29 %, 97,45 % y 87,29 %', arch('Documentación/pruebas/resultados-de-ejecucion/cobertura-backend-2026-11-23.txt', 'cobertura-backend-2026-11-23.txt') + ' y ' + arch('Documentación/pruebas/resultados-de-ejecucion/cobertura-frontend-2026-11-23.txt', 'cobertura-frontend-2026-11-23.txt')],
+    ['Cobertura 93,29\u00a0%, 97,45\u00a0% y 87,29\u00a0%', arch('Documentación/pruebas/resultados-de-ejecucion/cobertura-backend-2026-11-23.txt', 'cobertura-backend-2026-11-23.txt') + ' y ' + arch('Documentación/pruebas/resultados-de-ejecucion/cobertura-frontend-2026-11-23.txt', 'cobertura-frontend-2026-11-23.txt')],
     ['Umbral de cobertura del 91 %', arch('backend/jest.config.js')],
     ['29 casos, 31 solicitudes y 62 verificaciones', arch('Documentación/pruebas/matriz-casos-prueba.md', 'matriz-casos-prueba.md') + ' y ' + arch('Documentación/pruebas/resultados-de-ejecucion/newman-develop-2026-11-23.txt', 'newman-develop-2026-11-23.txt')],
     ['10 defectos y sus ciclos', arch('Documentación/pruebas/defectos.md')],

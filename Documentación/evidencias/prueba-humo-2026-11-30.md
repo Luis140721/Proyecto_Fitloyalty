@@ -78,19 +78,19 @@ La lista priorizada está en [`Documentación/cierre-t6/vision-cierre-t6-t7.md`]
 |---|---|
 | Página de inicio sin promesas que el sistema no cumple | Ya no dice «+12 gimnasios», «98 %», el rol entrenador ni cobro automático por PSE o DaviPlata. Nequi solo aparece como un medio de pago que se registra en la ficha. Las cifras son las medidas: «2 pasos», «< 2 s» y 13 ms medidos en local con 200 miembros |
 | Equipo | Las 3 tarjetas de la columna derecha van en columna y ningún texto se sale de ellas (medido en la página). «Actividad reciente» muestra la fecha de cada evento (24/11 y 26/11), no una fecha futura. El rol solo ofrece Recepcionista y Administrador |
-| Dashboard | Los estilos de «Actividad reciente» están publicados; ese día aún no había ingresos, así que mostró «Aún no hay check-ins hoy». En «Próximos vencimientos», el plan y la fecha van en una sola línea |
-| Miembros | El documento y el teléfono van en una sola línea (ninguna celda partida) |
+| Dashboard | Los estilos de «Actividad reciente» están publicados; ese día aún no había ingresos, así que mostró «Aún no hay check-ins hoy». En «Próximos vencimientos», el plan y la fecha van en una sola línea (los nombres de miembro sí ocupan dos líneas) |
+| Miembros | El documento y el teléfono van en una sola línea (ninguna celda con un número se parte; los nombres y los correos sí, ver abajo) |
 | Encabezado | Dice «Retos» y «Campañas», no «Panel» |
 
-Además, Check-in abre con el lector de QR y «Ingresos de hoy» en vivo; las llamadas de datos a la API (entre ellas `/api/auth/me`, `/api/billing/trial-status` y `/api/admin/dashboard/horas-pico`) respondieron 200 en menos de 0,3 s, y la consola del navegador no mostró errores.
+Además, Check-in abre con el lector de QR y «Ingresos de hoy» en vivo; las llamadas de datos a la API al abrir el Dashboard (entre ellas `/api/auth/me`, `/api/billing/trial-status` y `/api/admin/dashboard/horas-pico`) respondieron 200 en menos de 0,3 s, y la consola del navegador no mostró errores.
 
 **No se repitieron**, porque cambian datos: crear un miembro (el botón de WhatsApp con el 57) y editar la ficha (el celular de 10 dígitos). Esos dos arreglos los cubren las pruebas automáticas del #146.
 
-### Detalles que siguen (ya estaban antes de la release 5)
+### Detalles que se vieron en la segunda vuelta
 
 | Detalle | Dónde |
 |---|---|
-| En «Invitaciones enviadas» de Equipo, un correo largo se parte en varias líneas | `frontend/src/pages/StaffPage.jsx` |
-| En la tabla de Miembros, algunos nombres se parten a mitad de palabra («Esmerald / a Lopez») | `frontend/src/pages/MiembrosPage.jsx` |
+| En «Invitaciones enviadas» de Equipo, un correo largo se parte en varias líneas | `frontend/src/pages/StaffPage.jsx` y la regla `.table td` de `frontend/src/styles/global.css` |
+| En la tabla de Miembros, algunos nombres y correos se parten a mitad de palabra («Esmerald / a Lopez») | `frontend/src/pages/MiembrosPage.jsx` y la regla `.table td` de `frontend/src/styles/global.css` |
 
-Son de presentación, no impiden usar el sistema y pasan a T7 con los demás detalles del panel. Producción sigue congelada hasta la sustentación.
+No se sabe si ya pasaban antes: el #146 dejó en una línea los números y las fechas, y eso deja menos ancho a nombres y correos. Son de presentación, no impiden usar el sistema y pasan a T7 con los demás detalles del panel. Producción sigue congelada hasta la sustentación.

@@ -4,7 +4,7 @@ Los archivos que se presentan están en la carpeta [`Documentación/`](..), junt
 
 | Archivo | Qué es |
 |---|---|
-| `Documentación/Informe de Cierre T6 FitLoyalty.pdf` | Informe con los 15 ítems de la Lista de Chequeo T6: qué pide cada uno, qué hicimos, dónde se comprueba y el resultado. Incluye la prueba de humo del 2026-11-30, lo que pasa a T7, un glosario y la fuente de cada cifra |
+| `Documentación/Informe de Cierre T6 FitLoyalty.pdf` | Informe con los 15 ítems de la Lista de Chequeo T6: qué pide cada uno, qué hicimos, dónde se comprueba y el resultado. Incluye las pruebas de humo del 2026-11-30 y del 2026-12-01, lo que pasa a T7, un glosario y la fuente de cada cifra |
 | `Documentación/Documentos de la Lista de Chequeo T6 FitLoyalty.pdf` | El texto completo, sin resumir, de cada documento con el que se cumple la lista, ítem por ítem. El informe resume; este reúne los originales, con dos anexos: la prueba de humo y el historial completo de commits |
 | `Documentación/Presentación T6 FitLoyalty.pptx` | Presentación de la sustentación (10 diapositivas, con notas para quien presenta) |
 | `Documentación/Presentación T6 FitLoyalty.pdf` | La misma presentación en PDF, para verla en GitHub sin PowerPoint |
