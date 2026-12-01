@@ -1,0 +1,89 @@
+# Regresion (T6, item 14): las pruebas del backend del 2026-10-26 contra el codigo de hoy
+# Pruebas: backend/tests de develop @ 7e3ede9 (2026-10-25, linea base del bootcamp del 2026-10-26)
+# Codigo: backend/src de develop @ 90bfd94 (2026-12-01)
+# Como: las pruebas viejas se copian a backend/tests-viejas-tmp/ (sin tocarlas) y se corre
+#   npx jest --rootDir . --testMatch "<rootDir>/tests-viejas-tmp/**/*.test.js" --coverage=false
+# Node v24.15.0, Windows
+#
+PASS tests-viejas-tmp/gamificacion.test.js
+PASS tests-viejas-tmp/whatsapp-text.test.js
+FAIL tests-viejas-tmp/expiracion.test.js
+  ● runJob: envio y marcado › envia y marca como enviado
+    Expected number of calls: 1
+    Received number of calls: 0
+  ● runJob: envio y marcado › no consulta isWhatsAppReady: funciona con un cliente sin inicializar
+    Expected: 1
+    Received: 0
+  ● runJob: envio y marcado › aunque isWhatsAppReady diga false igual intenta enviar (el envio lo inicializa)
+    Expected number of calls: 1
+    Received number of calls: 0
+  ● runJob: envio y marcado › si WhatsApp no esta listo (error del envio) queda pendiente para el reintento
+    Expected: 1
+    Received: 0
+  ● runJob: maximo dos avisos por plan › con 3 dias de aviso salen 2 mensajes en total (al entrar y el dia 0), no 4
+    Expected number of calls: 2
+    Received number of calls: 0
+  ● runJob: maximo dos avisos por plan › con 30 dias de aviso tambien son 2, no 31
+    Expected number of calls: 2
+    Received number of calls: 0
+  ● runJob: maximo dos avisos por plan › si el servidor estuvo dormido el dia exacto, el aviso sale al dia siguiente (no se pierde)
+    Expected number of calls: 1
+    Received number of calls: 0
+  ● runJob: maximo dos avisos por plan › el dia del vencimiento envia aunque el aviso anterior ya se haya mandado
+    Expected: 1
+    Received: 0
+  ● runJob con el modulo real de WhatsApp, sin precalentar (como tras un reinicio) › el job inicializa WhatsApp por su cuenta y envia el aviso
+    Expected number of calls: 1
+    Received number of calls: 0
+  ● runJob con el modulo real de WhatsApp, sin precalentar (como tras un reinicio) › si WhatsApp no llega a estar listo, no marca nada y cuenta el error
+    Expected number of calls: 1
+    Received number of calls: 0
+PASS tests-viejas-tmp/auth-helpers.test.js
+FAIL tests-viejas-tmp/reglas-base.test.js
+  ● trial › requireActiveTrial › la base falla: 500 y no deja pasar
+    Expected: 500
+    Received: 503
+PASS tests-viejas-tmp/abandono.test.js
+FAIL tests-viejas-tmp/contrato.test.js
+  ● POST /api/admin/miembros/:id/contrato/enviar › intenta enviar aunque isWhatsAppReady() sea falso (el envio inicializa el cliente)
+    Expected: 200
+    Received: 409
+  ● POST /api/admin/miembros/:id/contrato/enviar › si WhatsApp no esta listo: exito=false, guia del QR y cliente_listo=false
+    Expected: false
+    Received: undefined
+  ● POST /api/admin/miembros/:id/contrato/enviar › otro error de envio: exito=false con el mensaje del error
+    Expected: false
+    Received: undefined
+FAIL tests-viejas-tmp/acceso-bloqueado.test.js
+  ● POST /api/admin/checkin › membresia al dia: registra la entrada y NO crea aviso
+    Expected: 201
+    Received: 503
+  ● membresia congelada (RQF-04) › descongelada con la fecha vigente: entra normal (201)
+    Expected: 201
+    Received: 503
+PASS tests-viejas-tmp/aislamiento.test.js
+FAIL tests-viejas-tmp/checkin-notificaciones.test.js
+  ● POST /api/admin/checkin: busqueda del miembro › por QR que coincide directo: 201 y registra la asistencia
+    Expected: 201
+    Received: 503
+  ● POST /api/admin/checkin: busqueda del miembro › por QR cifrado: lo descifra y lo encuentra
+    Expected: 201
+    Received: 503
+  ● POST /api/admin/checkin: busqueda del miembro › QR que no coincide directo: busca entre los QR cifrados del gimnasio
+    Expected: 201
+    Received: 503
+  ● POST /api/admin/checkin: registro y permisos › un segundo ingreso dentro de la ventana es duplicado: 200, sin nuevo INSERT
+    Expected: 200
+    Received: 503
+  ● POST /api/admin/notificaciones/enviado › deja constancia del envio y de la notificacion: 201
+    Expected: 201
+    Received: 400
+  ● POST /api/admin/notificaciones/enviado › el miembro debe ser del gimnasio del token: si no, 404 y no escribe nada
+    Expected: 404
+    Received: 400
+  ● POST /api/admin/notificaciones/enviado › si la base falla al guardar: 503
+    Expected: 503
+    Received: 400
+PASS tests-viejas-tmp/cors-limites.test.js
+Test Suites: 5 failed, 6 passed, 11 total
+Tests:       23 failed, 228 passed, 251 total

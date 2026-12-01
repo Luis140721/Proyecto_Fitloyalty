@@ -282,8 +282,9 @@ resuelve un problema distinto y muestra un avance técnico distinto:</p>
 d4 = item(4, 'Validación de datos, JWT e instalación desde cero', '', f"""
 {ul('<b>Validación de entrada:</b> la API revisa cada dato que recibe con la librería zod. Si algo está mal, responde 400 y dice qué campo falló, en vez de guardar datos dañados.',
     '<b>Inicio de sesión con JWT:</b> el personal recibe un token con vencimiento (8 horas por defecto; en producción, <code>render.yaml</code> lo pone en 24 horas, y ajustarlo es un pendiente de seguridad de T7) y el miembro uno de 30 días. Cada ruta privada revisa el rol (administrador, recepción o miembro), las contraseñas se guardan con bcrypt y hay un límite de intentos de inicio de sesión por minuto.',
-    '<b>Instalable desde cero:</b> los archivos <code>.env.example</code> (en la raíz, para Docker, y en <code>backend/</code>) traen las variables para arrancar el sistema, y el README explica paso a paso el arranque con Docker. El 26 de noviembre de 2026 se construyeron las imágenes y se arrancaron desde cero.')}
-""", [arch('.env.example'), arch('backend/.env.example'), arch('README.md', 'README.md, secciones «Arranque rápido con Docker» y «Variables de entorno»'),
+    '<b>Instalable desde cero:</b> los archivos <code>.env.example</code> (en la raíz, para Docker, y en <code>backend/</code>) traen las variables para arrancar el sistema, y el README explica paso a paso el arranque con Docker. El 26 de noviembre de 2026 se construyeron las imágenes y se arrancaron desde cero.',
+    '<b>Plantilla completa:</b> desde el 1 de diciembre, <code>backend/.env.example</code> nombra todas las variables que lee el backend, cada una con su valor por defecto y para qué sirve (antes faltaban 18, como las claves del QR y del enlace de baja). La prueba <code>backend/tests/env-example.test.js</code> falla si alguien agrega una variable al código sin ponerla en la plantilla.')}
+""", [arch('.env.example'), arch('backend/.env.example'), arch('backend/tests/env-example.test.js'), arch('README.md', 'README.md, secciones «Arranque rápido con Docker» y «Variables de entorno»'),
       arch('Documentación/evidencias/rqnf-08-portabilidad.md')],
     'La API rechaza los datos inválidos con un 400 claro, protege las rutas privadas con JWT y roles, y se instala desde cero con Docker.')
 
@@ -406,9 +407,11 @@ seccion('d4', '8', 'D4 · Documentación', d12 + d13)
 d14 = item(14, 'Linter sin errores críticos', '', f"""
 {ul('ESLint revisa el backend y el panel. Los dos tienen <b>0 errores</b>; quedan avisos menores, como variables sin usar.',
     'El linter corre en el CI de cada PR: si aparece un error, el PR no se puede fusionar.',
-    'Antes de T6 el proyecto no tenía linter, así que no hay un resultado de T5 para comparar. Las regresiones se controlan con las pruebas automáticas, que corren completas en cada PR (6 revisiones obligatorias).')}
-""", [arch('Documentación/evidencias/t6-linter.md') + ' (' + pr(130) + ')', arch('.github/workflows/tests.yml')],
-    'Backend y panel con 0 errores de ESLint, revisados en cada PR.')
+    'Antes de T6 el proyecto no tenía linter, así que no hay un resultado de T5 para comparar. Las regresiones se controlan con las pruebas automáticas, que corren completas en cada PR (6 revisiones obligatorias).',
+    '<b>Sin regresiones respecto a T5:</b> el 1 de diciembre se corrieron las 251 pruebas del backend de octubre, sin tocarlas, contra el código de hoy: <b>228 pasan</b>. Las 23 que fallan son de cambios hechos a propósito, cada uno con su commit: el check-in y los avisos de vencimiento ahora guardan en una transacción, el registro de envíos pide el texto enviado, el contrato no sale si le faltan datos y la base caída responde 503. Además, el umbral de cobertura nunca baja: el de líneas del backend pasó de 41 % a 91 %.')}
+""", [arch('Documentación/evidencias/t6-linter.md') + ' (' + pr(130) + ')', arch('.github/workflows/tests.yml'),
+      arch('Documentación/pruebas/resultados-de-ejecucion/regresion-pruebas-octubre-2026-12-01.txt')],
+    'Backend y panel con 0 errores de ESLint, revisados en cada PR, y las pruebas de octubre siguen pasando salvo donde el cambio fue a propósito.')
 
 d15 = item(15, 'Reflexión comparativa y deuda técnica', '', f"""
 {ul('<b>Reflexión comparativa:</b> la sección 4 compara los cuatro backends que el equipo construyó en el programa (tabla del ítem 3): para qué sirve cada uno, el lenguaje, la base de datos, la validación, la autenticación, las pruebas y el despliegue, y qué cambió de uno al siguiente.',

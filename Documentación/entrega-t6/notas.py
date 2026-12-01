@@ -41,7 +41,8 @@ NOTAS = [
     'programa. El detalle está en las secciones 4 y 5 de Documentación/cierre-t6/deuda-tecnica.md.',
     # 6. D2, seguro e instalable
     'Ítem 4: zod revisa cada dato y responde 400 diciendo qué campo falló; JWT con roles para el personal y el '
-    'miembro; se instaló desde cero con Docker y los .env.example el 26 de noviembre. Ítem 5: diagrama de '
+    'miembro; se instaló desde cero con Docker y los .env.example el 26 de noviembre, y el 1 de diciembre '
+    'backend/.env.example quedó con todas las variables que lee el backend, con una prueba que falla si falta una. Ítem 5: diagrama de '
     'arquitectura y guion de demo de 15 pasos, más 44 pruebas automáticas de punta a punta. Ítem 6: no hay '
     'componente IoT.',
     # 7. D3
@@ -52,7 +53,9 @@ NOTAS = [
     # 8. D4 y D5
     'Ítem 12: el README tiene la sección de pruebas, y una prueba falla si el código y la documentación de la API '
     'dejan de coincidir. Ítem 13: feat para construir y fix para corregir; desde octubre de 2026 siguen la '
-    'convención, salvo 5 «Revert» que crea git. Ítem 14: ESLint con 0 errores, revisado en cada PR. Ítem 15: la '
+    'convención, salvo 5 «Revert» que crea git. Ítem 14: ESLint con 0 errores, revisado en cada PR; y sin regresiones: '
+    'las 251 pruebas del backend de octubre, corridas contra el código de hoy, pasan 228, y las 23 restantes son cambios '
+    'hechos a propósito, cada uno con su commit. Ítem 15: la '
     'comparación de los cuatro backends y la deuda técnica priorizada están en Documentación/cierre-t6/deuda-tecnica.md.',
     # 9. Prueba de humo y T7
     'La prueba de humo es un recorrido rápido por el sistema publicado. Lo principal funcionó. Varios hallazgos del '

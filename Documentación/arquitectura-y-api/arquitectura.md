@@ -175,7 +175,7 @@ sequenceDiagram
 - Para el paso 12 en Render (sin Chrome), los que aceptaron WhatsApp quedan PENDIENTE y se envían con el botón «WhatsApp» de la lista, que abre el chat y los pasa a ENVIADO. Para mostrarlo por correo, el miembro debe tener correo y haber aceptado los dos canales: quien solo aceptó WhatsApp queda OMITIDO (`CANAL_NO_AUTORIZADO`).
 - Crear antes al menos dos miembros: uno que acepte mensajes comerciales por los dos canales (con correo) y otro que no acepte, para que en el paso 12 se vean los dos resultados.
 - Ponerle al miembro de la app un celular de 10 dígitos que empiece por 3 y que no tenga otro miembro, y una **«Contraseña de la app»** (en el alta o en su ficha). Sin contraseña, la app no deja entrar (403 `PASSWORD_NOT_SET`).
-- El paso 14 necesita `QR_DINAMICO_SECRET` en el servidor. Sin él (tampoco está en `docker-compose.yml`), «Exigir QR dinámico» sale deshabilitado.
+- El paso 14 necesita `QR_DINAMICO_SECRET` en el servidor. Sin él, «Exigir QR dinámico» sale deshabilitado. Con Docker se define en el `.env` de la raíz: desde el 2026-12-01 `docker-compose.yml` la pasa al backend.
 - **Plan B:** si falla internet o Render, correr todo en local con `docker compose up` ([Arranque rápido](../../README.md#arranque-rápido-con-docker-recomendado)). En local no salen correos (sin `BREVO_API_KEY`) ni WhatsApp automático, y la app instalada apunta a Render: hay que construirla con `API_URL` local y usar `adb reverse tcp:3001 tcp:3001` por USB (ver `fitloyalty_cliente/README.md`). El enlace de baja del paso 13 sale como `http://localhost:5173/baja/…`: se abre en el computador, o en el celular con `adb reverse tcp:5173 tcp:5173`.
 
 | # | Paso (quién) | Qué se muestra | Resultado esperado | Requisito |
