@@ -29,9 +29,9 @@ ARCH = REPO + '/blob/develop/'
 CARP = REPO + '/tree/develop/'
 
 # Estado de la release 5 al generar el PDF. Se cambia y se vuelve a generar.
-RELEASE_5 = os.environ.get('RELEASE_5', 'en revisión en el PR #147')
-RELEASES = int(os.environ.get('RELEASES', '4'))
-RELEASES_TXT = os.environ.get('RELEASES_TXT', 'cuatro releases, la última el 29 de noviembre de 2026')
+RELEASE_5 = os.environ.get('RELEASE_5', 'publicada el 1 de diciembre de 2026 con el PR #147')
+RELEASES = int(os.environ.get('RELEASES', '5'))
+RELEASES_TXT = os.environ.get('RELEASES_TXT', 'cinco releases, la última el 1 de diciembre de 2026')
 
 
 def e(t):
@@ -207,7 +207,7 @@ d1 = item(1, 'Visión de cierre', '', f"""
     '<b>Lo que pasa a T7, con prioridad:</b> P1 son los temas que afectan datos, seguridad u operación diaria (por ejemplo, que el servidor de Render no se despliega solo); P2, lo que pide la lista de T7 y todavía no existe (manuales, plan de implantación); P3, mejoras que el gimnasio puede esperar.',
     '<b>Lo que no se va a alcanzar y por qué</b>, y los <b>riesgos</b> para la entrega.')}
 """, [arch('Documentación/cierre-t6/vision-cierre-t6-t7.md') + ' (' + pr(145) + ')'],
-    f'40 de 40 requisitos implementados, {RELEASES} releases en producción y 14 pendientes para T7 ordenados por prioridad (4 P1, 5 P2 y 5 P3).')
+    f'40 de 40 requisitos implementados, {RELEASES} releases en producción y 13 pendientes para T7 ordenados por prioridad (3 P1, 5 P2 y 5 P3).')
 
 d2 = item(2, 'Retrospectivas con reflexión sobre las pruebas', '', f"""
 <p>Hicimos la retrospectiva de dos sprints de Azure DevOps: el <b>Sprint 8</b> (26 de octubre a 6 de noviembre de 2026) y el
@@ -513,7 +513,7 @@ seccion('fuentes', '13', 'Fuentes de las cifras', tabla(['Cifra', 'Fuente en el 
     ['Base de pruebas en el puerto 5433', arch('Documentación/pruebas/plan-de-pruebas.md')],
     ['7 ciclos, 2 verificaciones y las 34 pruebas de la sesión', arch('Documentación/pruebas/defectos.md')],
     ['Prueba de humo del 30 de noviembre', arch('Documentación/evidencias/prueba-humo-2026-11-30.md')],
-    ['14 pendientes para T7', arch('Documentación/cierre-t6/vision-cierre-t6-t7.md', 'vision-cierre-t6-t7.md') + ', sección 4.2'],
+    ['13 pendientes para T7', arch('Documentación/cierre-t6/vision-cierre-t6-t7.md', 'vision-cierre-t6-t7.md') + ', sección 4.2'],
     ['Commits por tipo', 'Historial de <code>develop</code> antes de este informe: <code>git log --no-merges --format=%s</code>, contado el 30 de noviembre de 2026'],
 ], 'fuentes'))
 
@@ -601,7 +601,7 @@ def construir(paginas=None):
   <div class="sub">Sistema de Gestión y Fidelización para Gimnasios</div>
   <div class="que">Cumplimiento de la Lista de Chequeo T6 — Cierre de Construcción del Software</div>
   <div class="autores"><b>Autores:</b><br>Luis Fernando Sánchez Loaiza<br>Santiago Salamanca Narváez<br>Daniel Felipe Torres</div>
-  <div class="inst">Servicio Nacional de Aprendizaje SENA<br>Análisis y Desarrollo de Software · Ficha 3228973 A<br>Bogotá D.C., noviembre de 2026</div>
+  <div class="inst">Servicio Nacional de Aprendizaje SENA<br>Análisis y Desarrollo de Software · Ficha 3228973 A<br>Bogotá D.C., diciembre de 2026</div>
 </div>
 <h2 class="toc">TABLA DE CONTENIDO</h2>
 <ul class="toc">{''.join(toc)}</ul>

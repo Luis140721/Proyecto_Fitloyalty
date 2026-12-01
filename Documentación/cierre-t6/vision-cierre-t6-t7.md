@@ -1,17 +1,17 @@
 # Visión de cierre: qué queda terminado en T6 y qué se lleva a T7
 
-Documento de cierre de T6 — 2026-11-23, actualizado el 2026-11-25, el 2026-11-29 y el 2026-11-30
+Documento de cierre de T6 — 2026-11-23, actualizado el 2026-11-25, el 2026-11-29, el 2026-11-30 y el 2026-12-01
 
 > **Criterio que cubre (lista T6, ítem 1, D1):** «Visión de cierre documentada: qué queda terminado en T6 y qué se lleva a T7, de forma honesta.»
 >
-> **Base:** `develop` @ `5119059` y `main` @ `eb39adb` (release 4, desplegada el 2026-11-29). Las cifras de las pruebas son las del workflow `tests` en `develop` @ `799eb60` (2026-11-25, run 45692786821). Lo demás sale de `Documentación/requisitos/estado-de-requisitos.md`, `Documentación/requisitos/matriz-de-requisitos.md`, las evidencias de `Documentación/evidencias/`, los PR e issues de GitHub y los documentos de `Documentación/pruebas/`.
+> **Base:** `develop` @ `5119059` y `main` @ `eb39adb` (release 4, desplegada el 2026-11-29); la release 5 (#147) se fusionó en `main` el 2026-12-01 (`c8e7e72`). Las cifras de las pruebas son las del workflow `tests` en `develop` @ `799eb60` (2026-11-25, run 45692786821). Lo demás sale de `Documentación/requisitos/estado-de-requisitos.md`, `Documentación/requisitos/matriz-de-requisitos.md`, las evidencias de `Documentación/evidencias/`, los PR e issues de GitHub y los documentos de `Documentación/pruebas/`.
 
 ## 1. Resumen en cinco líneas
 
 1. **Requisitos:** 40 en total (22 RF y 18 RNF), **los 40 Implementados (100 %)** desde la actualización del 2026-11-29 de `Documentación/requisitos/estado-de-requisitos.md`. Los dos últimos fueron RQNF-04 (3 de 3 personas sin formación técnica registraron el ingreso en 2 interacciones) y RQNF-02 (la semana del 23 al 29 de noviembre cerró sin caídas en el horario operativo).
 2. **Pruebas:** seis checks obligatorios en `main` y `develop` (`rama`, `backend`, `frontend`, `integracion`, `e2e`, `evidencia-individual`), con umbral de cobertura y linter. 10 defectos registrados: 9 verificados y cerrados y 1 en corrección, con 7 ciclos detectar → corregir → verificar.
-3. **Producción:** la release 4 (#136) se fusionó en `main` el 2026-11-29 a las 22:01 y Santiago la desplegó en Render esa noche. Después de la prueba de humo del 2026-11-30, producción queda congelada hasta la sustentación, salvo la release 5 (#147) con los arreglos del panel que pidió esa prueba del 2026-12-01.
-4. **En `develop`, para la siguiente release:** el arreglo del #98 (#141) y los documentos de defectos y de cierre (#140, #144 y este).
+3. **Producción:** la release 4 (#136) se fusionó en `main` el 2026-11-29 a las 22:01 y Santiago la desplegó en Render esa noche. La release 5 (#147), con los arreglos del panel que pidió la prueba de humo del 2026-11-30, se fusionó el 2026-12-01 a las 04:38; Vercel publicó el panel automáticamente y la API de Render no cambia. Producción queda congelada hasta la sustentación.
+4. **`develop` y `main`:** con la release 5, todo lo que estaba en `develop` llegó a `main`, incluidos el arreglo del #98 (#141) y los documentos de defectos y de cierre (#140, #144 y este).
 5. **A T7 pasan:** el #99 (arreglo en los PR #142 y #143, abiertos), lo pendiente de seguridad y despliegue, las historias a medias y los documentos que pide T7 (manuales, implantación, capacitación, mantenimiento).
 
 ## 2. Qué queda terminado y entregado en T6
@@ -59,12 +59,13 @@ RQNF-16 tuvo seis revisiones independientes en su PR (#108), la última sin bloq
 | 2 | #112 | 2026-11-22 | Bootcamp de pruebas (#48), campañas y retos (#100, #104), requisitos legales RQNF-17 y 18 (#102), #109; migraciones 015, 016, 019 y 020 |
 | 3 | #115 | 2026-11-23 | Fotos de la landing (#114) |
 | 4 | #136 | 2026-11-29, 22:01 (`eb39adb`); desplegada en Render esa noche | RQNF-16 (#108, #116), contraseña de la app desde el panel (#122), panel con datos reales (#131), correcciones de cuentas, jobs y campañas (#120, #127 a #129, #132 a #134), ESLint en el CI (#130), miembros sin duplicados (#137), índices de producción (#138) y la especificación OpenAPI (#139); migraciones 017, 018 y 021 |
+| 5 | #147 | 2026-12-01, 04:38 (`c8e7e72`); Vercel publicó el panel automáticamente y Render no se vuelve a desplegar, porque en el backend solo cambiaron comentarios y pruebas | Arreglos del panel de la prueba de humo (#146), reintentar si falla la red al comprobar la sesión (#141, D-06), los 4 archivos de prueba del ítem 3 (#154) y los documentos de cierre, el informe y la presentación (#140, #144, #145, #148 a #153) |
 
 - **Panel:** https://fitloyalty-zeta.vercel.app · **API:** https://fitloyalty-api.onrender.com (`render.yaml`, `Documentación/evidencias/rqnf-02-disponibilidad.md`).
 - **Release 4 comprobada desde afuera** el 2026-11-29 a las 23:30: `/api/health` responde con la base conectada, `/api/baja/x` responde `ENLACE_INVALIDO` y `POST /api/admin/campanas/1/reintentar` responde 401; las dos rutas solo existen desde la release 4. Santiago confirmó en el log de Render que la 017, la 018 y la 021 quedaron aplicadas.
 - **Claves de Render:** con la release 4 se definió `QR_DINAMICO_SECRET` (ya se puede activar «Exigir QR dinámico») y se cambió la `JWT_SECRET`.
 - **Render se despliega a mano:** el aviso de GitHub no le llega (ver #115), así que cada release con cambios de backend hay que desplegarla con «Manual Deploy → Deploy latest commit». Vercel despliega solo el panel.
-- **Después de la release 4 entraron a `develop`:** #140 y #144 (documentos de defectos), #141 (arreglo del #98), este cierre y los arreglos del panel de la prueba de humo (#146). Van a `main` con la release 5 (#147), que solo cambia el panel web.
+- **Release 5 (#147), 2026-12-01:** llevó a `main` lo que entró a `develop` después de la release 4: #140 y #144 (documentos de defectos), #141 (arreglo del #98), este cierre, los arreglos del panel de la prueba de humo (#146), el informe, la presentación y la carpeta `Documentación` (#148 a #153) y los archivos de prueba del ítem 3 (#154). Del sistema cambia únicamente el panel web, que Vercel publica automáticamente.
 
 ## 3. Lo que se cerró antes de la entrega de T6
 
@@ -79,7 +80,8 @@ RQNF-16 tuvo seis revisiones independientes en su PR (#108), la última sin bloq
 | 5 | Release 4: `develop` → `main` y despliegue a mano en Render | **Hecho** el 2026-11-29 | Luis fusionó el #136; Santiago lo aprobó y lo desplegó | — |
 | 6 | Verificar y cerrar los defectos corregidos (#95, #117, #87, #88, #89, #111 y #98) | **Hecho** (#118, #140 y #144) | Daniel; el #98 lo verificó Santiago | — |
 | 7 | Definir `QR_DINAMICO_SECRET` en Render | **Hecho** con la release 4 | Santiago | — |
-| 8 | Prueba de humo en producción y congelar producción hasta la sustentación | **Hecha** el 2026-11-30 (`Documentación/evidencias/prueba-humo-2026-11-30.md`). Producción queda congelada hasta la sustentación, salvo la release 5 (#147) con los arreglos del panel que pidió esa prueba | Luis | — |
+| 8 | Prueba de humo en producción y congelar producción hasta la sustentación | **Hecha** el 2026-11-30 (`Documentación/evidencias/prueba-humo-2026-11-30.md`). Producción queda congelada hasta la sustentación, salvo la release 5 (fila 9) | Luis | — |
+| 9 | Release 5: `develop` → `main` con los arreglos del panel de la prueba de humo (#146) y el del #98 (#141) | **Hecho** el 2026-12-01 | Luis fusionó el #147; Daniel lo aprobó | — |
 
 **Ítem 14 (linter):** ESLint corre en el CI sin errores en el backend y el panel (#130, `Documentación/evidencias/t6-linter.md`).
 
@@ -97,8 +99,7 @@ RQNF-16 tuvo seis revisiones independientes en su PR (#108), la última sin bloq
 |---|---|---|---|
 | P1 | Despliegue confiable: despliegue automático de Render, servicio que no se duerma y horas gratuitas de Render (750 al mes) | #115 (Render no desplegó el release 2), issue #13 (plan gratuito, se duerme a los 15 minutos), `rqnf-02-disponibilidad.md` («Pendiente para completar D3», punto 3) | 5, 6 |
 | P1 | Pendientes de seguridad: clave del QR con valor por defecto (A5), vigencia del token de 24 h en Render, cuentas de los gimnasios de ejemplo y la revocación de la contraseña de aplicación de Gmail que quedó en el historial (la `JWT_SECRET` ya se cambió); además, cabeceras de seguridad que faltan: el panel se puede mostrar dentro de otra página (no envía `X-Frame-Options` ni CSP) y la API anuncia `x-powered-by: Express` (prueba de humo del 2026-11-30) | Detalle y ubicación en `Documentación/cierre-t6/deuda-tecnica.md` | 3 |
-| P1 | Subir a producción lo que quedó en `develop` después de la release 4 (el arreglo del #98, #141), con su prueba de humo | Va en la release 5 (#147) con los arreglos del panel de la prueba de humo (#146) | 5 |
-| P1 | Hallazgos del servidor en la prueba de humo del 2026-11-30: fechas calculadas en hora UTC (de 7 p. m. a medianoche el servidor toma el día siguiente: un plan que vence ese día sale vencido en Check-in y en Miembros), token del miembro de 30 días que no se vuelve a revisar contra la base (un miembro desactivado sigue viendo la app), un celular repetido en varios miembros (la app entra con el más antiguo), «En riesgo» que cuenta miembros nuevos y congelados, y «Asistencia hoy» que cuenta entradas y no personas | Prueba de humo del 2026-11-30; los arreglos del panel que encontró van en el #146 | 5 |
+| P1 | Hallazgos del servidor en la prueba de humo del 2026-11-30: fechas calculadas en hora UTC (de 7 p. m. a medianoche el servidor toma el día siguiente: un plan que vence ese día sale vencido en Check-in y en Miembros), token del miembro de 30 días que no se vuelve a revisar contra la base (un miembro desactivado sigue viendo la app), un celular repetido en varios miembros (la app entra con el más antiguo), «En riesgo» que cuenta miembros nuevos y congelados, y «Asistencia hoy» que cuenta entradas y no personas | Prueba de humo del 2026-11-30; los arreglos del panel que encontró salieron con la release 5 (#146) | 5 |
 | P2 | Errores de la BD que se responden como 503 «intenta de nuevo» (#99), invitación con un correo de otro gimnasio (M21) y mensaje de campaña que puede repetirse si la base no vuelve a tiempo (B14) | El #99 tiene su arreglo en los PR #142 y #143, abiertos y pendientes de revisión; el #142 también arregla en parte M21 | 1, 11 |
 | P2 | Documentos que T7 pide y hoy no existen: plan de implantación (migración, respaldo, contingencia), manual técnico, manual de usuario con capturas del sistema desplegado, plan de capacitación con ≥5 pruebas de aceptación, plan de mantenimiento, estándar de calidad (ISO 25010 u otro) y hoja de ruta a la etapa productiva | Lista T7, ítems 4, 7, 8, 12, 13, 14 y 17 | 4, 7, 8, 12, 13, 14, 17 |
 | P2 | Historias a medias (HU-04, HU-20, HU-25, HU-34, HU-36, HU-37, HU-46, HU-49 y HU-52) y sin hacer (HU-33, HU-35, HU-38, HU-43, HU-44, HU-47, HU-48, HU-51 y HU-53): decidir cuáles se terminan y cuáles salen del alcance | El tablero de Azure y los Excel del backlog se actualizaron el 2026-11-24: 35 de 53 historias se pueden usar (66,0 %); `Documentación/cierre-t6/estado-historias.md` | 2 |

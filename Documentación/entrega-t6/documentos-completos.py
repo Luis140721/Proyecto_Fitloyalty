@@ -260,8 +260,8 @@ def historial_commits():
             f'<code>feat</code> construye, <code>fix</code> corrige, <code>test</code> agrega pruebas y '
             f'<code>docs</code> documenta.</p>'
             f'<p class="nota">El informe de cierre dice 697 commits porque los contó antes, con <code>develop</code> en '
-            f'<code>4954de1</code> (PR #146). Los que vinieron después son los PR de documentación #148 a #153, '
-            f'un commit cada uno.</p>'
+            f'<code>4954de1</code> (PR #146). Los que vinieron después son los PR #148 a #154, un commit '
+            f'cada uno: del #148 al #153 de documentación y el #154 de pruebas.</p>'
             f'<pre class="salida commits">{e(chr(10).join(lineas))}</pre>')
 
 

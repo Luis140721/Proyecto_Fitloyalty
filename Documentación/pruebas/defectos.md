@@ -140,4 +140,4 @@ El arreglo lo hizo Daniel, así que lo verificó otra persona: Santiago, el
   sin red sigue el aviso, el token se conserva y no manda al login.
 
 Queda pendiente, aparte, el E2E con `page.route` que proponía el issue. El
-arreglo está en `develop`; llega a producción con la siguiente release.
+arreglo está en producción desde la release 5 (#147, 2026-12-01).
