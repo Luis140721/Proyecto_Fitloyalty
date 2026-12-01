@@ -14,6 +14,7 @@
 | [Documentos de la Lista de Chequeo T6 FitLoyalty.pdf](Documentos%20de%20la%20Lista%20de%20Chequeo%20T6%20FitLoyalty.pdf) | **Todos los documentos de la lista en uno solo, completos.** Para cada ítem, el texto oficial de lo que pide y el texto completo de cada documento que lo cumple, sin resumir |
 | [Presentación T6 FitLoyalty.pdf](Presentación%20T6%20FitLoyalty.pdf) | La presentación de la sustentación (10 diapositivas) |
 | [Presentación T6 FitLoyalty.pptx](Presentación%20T6%20FitLoyalty.pptx) | La misma presentación en PowerPoint, con notas para quien presenta |
+| [`cierre-t6/guion-sustentacion-t6.md`](cierre-t6/guion-sustentacion-t6.md) | Guion de la sustentación: quién presenta cada diapositiva, qué decir, la demo y las preguntas probables del jurado |
 | [`entrega-t6/`](entrega-t6/) | Cómo se generan el informe, los documentos completos y las notas de la presentación |
 
 ### Lista de chequeo T6: dónde está cada ítem
@@ -23,7 +24,7 @@
 | 1 | Visión de cierre: qué queda terminado y qué pasa a T7 | [`cierre-t6/vision-cierre-t6-t7.md`](cierre-t6/vision-cierre-t6-t7.md) |
 | 2 | Al menos 2 sprints con retrospectiva y reflexión sobre las pruebas | [`cierre-t6/retrospectivas.md`](cierre-t6/retrospectivas.md) |
 | 3 | El backend arranca sin errores, y cada uno de sus 17 módulos tiene su responsabilidad y funciona por separado | [`cierre-t6/deuda-tecnica.md`](cierre-t6/deuda-tecnica.md), secciones 4 y 5 |
-| 4 | Validación de datos, JWT e instalación desde cero | [README principal](../README.md) y [`evidencias/rqnf-08-portabilidad.md`](evidencias/rqnf-08-portabilidad.md) |
+| 4 | Validación de datos, JWT e instalación desde cero | [README principal](../README.md), la plantilla [`backend/.env.example`](../backend/.env.example) (con una prueba que la mantiene completa) y [`evidencias/rqnf-08-portabilidad.md`](evidencias/rqnf-08-portabilidad.md) |
 | 5 | Diagrama de arquitectura y demo de punta a punta | [`arquitectura-y-api/arquitectura.md`](arquitectura-y-api/arquitectura.md) |
 | 6 | Bonificación IoT | No aplica: el proyecto no tiene componente IoT |
 | 7 | Plan de pruebas con ambiente separado | [`pruebas/plan-de-pruebas.md`](pruebas/plan-de-pruebas.md) |
@@ -33,7 +34,7 @@
 | 11 | Al menos 2 defectos con el ciclo detectar → corregir → verificar | [`pruebas/defectos.md`](pruebas/defectos.md) |
 | 12 | README con sección de pruebas y API documentada | [README principal, sección Pruebas](../README.md#pruebas), [`arquitectura-y-api/rutas-de-la-api.md`](arquitectura-y-api/rutas-de-la-api.md) y [`arquitectura-y-api/openapi.json`](arquitectura-y-api/openapi.json) |
 | 13 | Commits que separan construir de corregir | [CONTRIBUTING](../CONTRIBUTING.md) y el historial de `develop` |
-| 14 | Linter sin errores críticos | [`evidencias/t6-linter.md`](evidencias/t6-linter.md) |
+| 14 | Linter sin errores críticos y sin regresiones respecto a T5 | [`evidencias/t6-linter.md`](evidencias/t6-linter.md), con la sección «Sin regresiones respecto a T5» |
 | 15 | Comparación de los 4 backends y deuda técnica priorizada | [`cierre-t6/deuda-tecnica.md`](cierre-t6/deuda-tecnica.md) |
 
 Las pruebas de humo en producción del 30 de noviembre y del 1 de diciembre están en [`evidencias/prueba-humo-2026-11-30.md`](evidencias/prueba-humo-2026-11-30.md).

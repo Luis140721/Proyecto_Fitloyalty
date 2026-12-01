@@ -1,6 +1,6 @@
 # Deuda técnica priorizada y reflexión de los 4 backends
 
-Documento de cierre de T6 — 2026-11-23, actualizado el 2026-11-26, el 2026-11-29 y el 2026-11-30
+Documento de cierre de T6 — 2026-11-23, actualizado el 2026-11-26, el 2026-11-29, el 2026-11-30 y el 2026-12-01
 
 > **Criterio que cubre (lista T6, ítem 15, D5):** «Reflexión comparativa de los 4 backends del programa; deuda técnica documentada y priorizada.» La sección 5 trata también el ítem 3 (D2): que cada funcionalidad del backend tenga su responsabilidad aparte y funcione de forma independiente.
 >
@@ -14,7 +14,7 @@ Documento de cierre de T6 — 2026-11-23, actualizado el 2026-11-26, el 2026-11-
 | **Media** | Error visible o engañoso para el usuario o el equipo, sin pérdida de datos; pruebas o CI que no cubren algo que ya falló; riesgo legal | Un 503 «intenta de nuevo» que en realidad es un dato mal validado |
 | **Baja** | Mantenimiento, código muerto, documentación vieja o casos raros con salida conocida | Prefijos de migración repetidos |
 
-Los números que faltan (A1, A2, M2, M3, M4, M6, M13, B1 y B5) se pagaron: están en la sección 3. Dentro de cada nivel van primero los de más impacto y menos esfuerzo. **Esfuerzo:** S = hasta 2 horas; M = medio día a un día; L = más de un día o requiere una decisión de infraestructura.
+Los números que faltan (A1, A2, M2, M3, M4, M6, M7, M13, B1 y B5) se pagaron: están en la sección 3. Dentro de cada nivel van primero los de más impacto y menos esfuerzo. **Esfuerzo:** S = hasta 2 horas; M = medio día a un día; L = más de un día o requiere una decisión de infraestructura.
 
 ## 2. Deuda técnica priorizada
 
@@ -24,7 +24,7 @@ Los números que faltan (A1, A2, M2, M3, M4, M6, M13, B1 y B5) se pagaron: está
 |---|---|---|---|---|---|
 | A3 | **Secretos que quedaron en el historial** del repositorio: una `JWT_SECRET` y una `SMTP_PASSWORD` reales estuvieron en `Documentación/guias/como-correr-sin-docker.md` | La `JWT_SECRET` de Render se cambió el 2026-11-29 con la release 4. Falta confirmar que se revocó la contraseña de aplicación de Gmail | S | `Documentación/requisitos/estado-de-requisitos.md:332` | Sí: solo la revocación de Gmail |
 | A4 | **Cuentas de los gimnasios de ejemplo:** falta comprobar que en producción no usen las contraseñas de los datos de prueba (una estuvo en un documento de evidencias; la línea ya se quitó) | Si existen, hay que cambiarles la contraseña o desactivarlas | S | `Documentación/requisitos/estado-de-requisitos.md`, «Seguridad» | Sí: comprobarlo en producción (Santiago) |
-| A5 | **Clave de cifrado del QR con valor por defecto** en el código | Si `QR_ENCRYPTION_KEY` no está definida en Render, la clave es pública (está en el repositorio). Con la release 4 se definió `QR_DINAMICO_SECRET`, que es otra variable | S | `backend/src/routes/miembros.js:80`, `backend/src/routes/checkin.js:24`; tampoco está en `backend/.env.example` | Sí: comprobar en Render que `QR_ENCRYPTION_KEY` tenga un valor propio |
+| A5 | **Clave de cifrado del QR con valor por defecto** en el código | Si `QR_ENCRYPTION_KEY` no está definida en Render, la clave es pública (está en el repositorio). Con la release 4 se definió `QR_DINAMICO_SECRET`, que es otra variable | S | `backend/src/routes/miembros.js:80`, `backend/src/routes/checkin.js:24`. Desde el 2026-12-01 `backend/.env.example` la documenta y avisa que en producción necesita un valor propio (M7) | Sí: comprobar en Render que `QR_ENCRYPTION_KEY` tenga un valor propio |
 | A6 | **El despliegue de Render es a mano.** Render no recibe el aviso de GitHub al fusionar en `main`; después del release 2 siguió con el código anterior hasta que se desplegó a mano. La release 4 (#136) se fusionó y se desplegó el 2026-11-29, así que hoy producción coincide con `main` | Si alguien olvida el despliegue manual, lo que se prueba no es lo que corre en producción | M | #115 («Ojo con Render»); `Documentación/guias/como-correr-sin-docker.md:83` (Manual Deploy) | Sí: despliegue automático |
 | A7 | **Backend en el plan gratuito de Render,** con los crons dentro del proceso web | Si el servicio duerme a las 8:00, 9:00 o 14:00, no corren los jobs de abandono ni de vencimientos; UptimeRobot lo mantiene despierto, pero eso gasta casi las 750 horas gratuitas del mes | L | Issue #13; matriz, filas RQF-08 y RQF-14; `Documentación/evidencias/rqnf-02-disponibilidad.md` | Sí |
 
@@ -34,7 +34,6 @@ Los números que faltan (A1, A2, M2, M3, M4, M6, M13, B1 y B5) se pagaron: está
 |---|---|---|---|---|---|
 | M1 | **Cualquier error de la BD se responde 503 `DB_UNREACHABLE`** («intenta de nuevo») | Esconde datos mal validados, restricciones violadas y defectos del código; la persona reintenta sin éxito. #88, #89 y #117 eran casos de esto y ya se corrigieron; el 503 genérico sigue en producción | M (ayudante) a L (aplicarlo en todas las rutas) | Issue #99; arreglo en los PR #142 y #143, abiertos y pendientes de revisión | Sí |
 | M5 | **Dos suites contra base real no corren en el CI:** `retos-campanas-real` y `bandeja-mensajes-real` siguen con `TEST_DATABASE_URL` y no están en `test:integracion` | Un cambio que rompa campañas, retos o la bandeja contra PostgreSQL pasa el CI | M | `backend/tests/retos-campanas-real.test.js`, `backend/tests/bandeja-mensajes-real.test.js`, `backend/package.json:12`; `Documentación/evidencias/rqnf-16-ley-2300.md` | Sí |
-| M7 | **Variables que no están en `backend/.env.example`:** `BAJA_SECRET`, `QR_ENCRYPTION_KEY`, `QR_DINAMICO_SECRET` y `FRONTEND_URL`; además, `FRONTEND_URL` en Render debe empezar por la URL pública del panel o los enlaces de baja irán a `localhost`. `QR_DINAMICO_SECRET` ya está en Render desde el 2026-11-29 | Quien instale desde cero no sabe que esas variables existen | S | `backend/.env.example`; `rqnf-16-ley-2300.md`, «Límites y riesgos» | Sí |
 | M8 | **Vigencia del token y nombre del servicio desalineados:** `render.yaml` usa 24 h y `docker-compose.yml` 7 días (el código usa 8 h por defecto); el servicio de `render.yaml` se llama `fitloyalty-backend` y el real `fitloyalty-api` | `render.yaml` no describe el servicio real, y un token robado dura más de lo previsto | S | `render.yaml:3`, `render.yaml:22-23`, `docker-compose.yml:61`; matriz, fila RQF-02; comentario de Santiago en el issue #13 | Sí |
 | M9 | **Fechas en UTC:** las columnas `DATE` se comparan con `CURRENT_DATE` de la base | De 19:00 a 24:00 de Colombia hay un día de desfase: el check-in puede negar la entrada el último día del plan, congelar toma el día siguiente, «vencen en 7 días» y la campana pueden contar un día de más | M | Matriz, filas RQF-04 y RQF-07; `rqnf-16-ley-2300.md`, «Límites y riesgos» | Sí |
 | M10 | **Tres cálculos distintos de «en riesgo»** (dashboard, lista de miembros y job de abandono), con los días contados en UTC | El mismo miembro puede salir en riesgo en una pantalla y no en otra | M | `Documentación/requisitos/estado-de-requisitos.md:134`; `backend/src/routes/miembros.js:665`, `backend/src/routes/dashboard.js:203`, `backend/src/jobs/abandono.js` | Sí |
@@ -111,6 +110,7 @@ Para dar contexto de la tendencia; no cuenta en la tabla.
 | Producción atrasada respecto a `develop`: RQNF-16 y lo fusionado después del release 3 no estaban en producción | Release 4 (#136), fusionada y desplegada en Render el 2026-11-29; queda el despliegue manual (A6) |
 | Después de renovar un plan, el aviso de vencimiento no volvía a salir | #137 |
 | Una base creada con las migraciones no tenía los índices de producción y se volvía lenta con muchos gimnasios | #138 (migración 021; `Documentación/evidencias/rqnf-05-escalabilidad.md`) |
+| Variables que no estaban en `backend/.env.example` (antes M7): faltaban 18 que el código lee, entre ellas `BAJA_SECRET`, `QR_ENCRYPTION_KEY`, `QR_DINAMICO_SECRET` y `FRONTEND_URL`, y `MAIL_FROM` estaba dos veces. Además, `docker-compose.yml` y el README hablaban de `SUPPORT_TRIAL_DAYS`, que el código no lee (lee `TRIAL_DAYS`) | `backend/.env.example` con todas las variables y su valor por defecto, `TRIAL_DAYS` en el compose y el README, y la prueba `backend/tests/env-example.test.js`, que falla si el código lee una variable que la plantilla no nombra (2026-12-01). Lo de `FRONTEND_URL` en Render queda en el despliegue (A6) |
 
 ## 4. Reflexión comparativa de los 4 backends del programa
 
@@ -142,7 +142,7 @@ Lo que sigue se ve en el código y los README. Lo que el equipo sintió o decidi
 - **Autenticación:** de solo el hash de la contraseña (CDAutoAlert) a JWT con vencimiento, roles y límites de intentos (FitLoyalty), y a tokens de acceso y refresco en cookies HttpOnly con rotación (Acuario). FitLoyalty guarda el token en `localStorage` (descripción del #79); el Acuario usa cookies HttpOnly.
 - **Pruebas:** de ninguna (CDAutoAlert) a cuatro niveles con umbral en el CI (FitLoyalty). El Acuario reproduce el patrón de FitLoyalty (pruebas unitarias con dobles y pruebas de rutas con supertest contra una base real, aquí en memoria), y el AI Knowledge Assistant lo lleva a Python, simulando al proveedor externo como FitLoyalty simula el correo y WhatsApp. En el Acuario, las pruebas encontraron errores del código de partida (README, «Errores que los tests encontraron en el starter»), igual que en FitLoyalty (#51, #79, #91).
 - **Errores:** de un 500 «Something goes wrong» en cada `catch` (CDAutoAlert) a un manejador central con códigos (`AppError` y `errorHandler` en FitLoyalty) y a 422 y 502 tipados en el AI Knowledge Assistant. En FitLoyalty todavía queda el 503 genérico (deuda M1).
-- **Despliegue:** solo FitLoyalty tiene un despliegue en la nube documentado en el repositorio, y es donde aparecieron los problemas de operación (servicio que duerme, despliegue que no se aplicó, variables que faltan: deudas A6, A7 y M7).
+- **Despliegue:** solo FitLoyalty tiene un despliegue en la nube documentado en el repositorio, y es donde aparecieron los problemas de operación (servicio que duerme, despliegue que no se aplicó, variables que faltaban: deudas A6, A7 y M7, esta última pagada el 2026-12-01).
 
 ### 4.3 Responsabilidad de cada uno dentro del programa
 
