@@ -56,7 +56,7 @@ NOTAS = [
     'comparación de los cuatro backends y la deuda técnica priorizada están en Documentación/cierre-t6/deuda-tecnica.md.',
     # 9. Prueba de humo y T7
     'La prueba de humo es un recorrido rápido por el sistema publicado. Lo principal funcionó. Varios hallazgos del '
-    'panel y de la página de inicio se corrigieron el mismo día en el PR #146, que sale a producción con la release 5 '
+    'panel y de la página de inicio se corrigieron el mismo día en el PR #146, que está en producción desde la release 5 '
     '(#147). Lo que exige cambiar el servidor o la app del celular, y algunos detalles del panel, pasa a T7. El registro está en Documentación/evidencias/prueba-humo-2026-11-30.md y la lista '
     'priorizada, en la sección 4 de Documentación/cierre-t6/vision-cierre-t6-t7.md.',
     # 10. Gracias
