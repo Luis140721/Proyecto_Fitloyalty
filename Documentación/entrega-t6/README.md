@@ -8,6 +8,7 @@ Los archivos que se presentan están en la carpeta [`Documentación/`](..), junt
 | `Documentación/Documentos de la Lista de Chequeo T6 FitLoyalty.pdf` | El texto completo, sin resumir, de cada documento con el que se cumple la lista, ítem por ítem. El informe resume; este reúne los originales, con dos anexos: la prueba de humo y el historial completo de commits |
 | `Documentación/Presentación T6 FitLoyalty.pptx` | Presentación de la sustentación (10 diapositivas, con notas para quien presenta) |
 | `Documentación/Presentación T6 FitLoyalty.pdf` | La misma presentación en PDF, para verla en GitHub sin PowerPoint |
+| `Documentación/Guion Sustentación T6 FitLoyalty.pdf` | Guion de la sustentación: quién presenta cada diapositiva, qué decir, la demo y las preguntas probables del jurado. Sale de `Documentación/cierre-t6/guion-sustentacion-t6.md` |
 
 ## Cómo se generan
 
@@ -19,6 +20,9 @@ python Documentación/entrega-t6/informe.py
 
 # Documentos completos: copia del repositorio el texto de cada documento de la lista
 python Documentación/entrega-t6/documentos-completos.py
+
+# Guion de la sustentación: convierte cierre-t6/guion-sustentacion-t6.md a PDF
+python Documentación/entrega-t6/guion.py
 ```
 
 `documentos-completos.py` lee los archivos al generar el PDF, así que hay que volver a correrlo cada vez que cambie uno de ellos. La lista de defectos la consulta en GitHub con `gh`, y los diagramas los dibuja con mermaid.js, que carga desde internet.
