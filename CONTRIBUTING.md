@@ -96,7 +96,7 @@ git push -u origin feat/check-in-qr
 
 El mayor origen de conflictos no es Git, sino dos personas editando el mismo archivo a la vez.
 
-- Cada archivo tiene un dueño. La tabla de dueños está en [`docs/plan-trabajo.md`](docs/plan-trabajo.md).
+- Cada archivo tiene un dueño. La tabla de dueños está en [`Documentación/gestion-del-proyecto/plan-de-trabajo.md`](Documentación/gestion-del-proyecto/plan-de-trabajo.md).
 - **Antes de tocar un archivo de otra persona**, avisa en el grupo qué archivo y por qué, espera su OK y menciónalo en el PR.
 - Los archivos binarios (`.xlsx`, `.docx`) no se pueden fusionar: solo los edita su dueño.
 - Cada mañana, 5 minutos en el grupo: qué haces hoy, qué archivos tocas y qué te bloquea.

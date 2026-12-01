@@ -146,6 +146,53 @@ describe('MiembrosPage: la ficha del miembro', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
+  test('should save only the 10 digits when the person writes the phone with +57 and spaces in the file', async () => {
+    // Arrange
+    const { user } = await abrirFichaDeAna();
+    const telefono = within(ficha()).getByRole('textbox', { name: 'Teléfono' });
+
+    // Act
+    await user.clear(telefono);
+    await user.type(telefono, '+57 300 765 4321');
+    await user.click(screen.getByRole('button', { name: 'Guardar cambios' }));
+
+    // Assert: la app del miembro busca el celular con sus 10 digitos; con el +57 no lo encontraba.
+    await waitFor(() => expect(mockPut).toHaveBeenCalledWith('/admin/miembros/1', expect.objectContaining({ telefono: '3007654321' })));
+  });
+
+  test('should not save and should say why when the phone of the file does not have 10 digits', async () => {
+    // Arrange
+    const { user } = await abrirFichaDeAna();
+    const telefono = within(ficha()).getByRole('textbox', { name: 'Teléfono' });
+
+    // Act
+    await user.clear(telefono);
+    await user.type(telefono, '30076543');
+    await user.click(screen.getByRole('button', { name: 'Guardar cambios' }));
+
+    // Assert
+    expect(await within(ficha()).findByRole('alert')).toHaveTextContent('El teléfono debe tener 10 dígitos, sin +57 ni espacios (tiene 8).');
+    expect(mockPut).not.toHaveBeenCalled();
+  });
+
+  test('should save the rest of the file and keep the old phone when nobody touched a phone that does not have 10 digits', async () => {
+    // Arrange: un fijo de 7 digitos guardado antes de la regla.
+    const base = apiQueResponde();
+    mockGet = vi.fn(async (url) => (url === '/admin/miembros/1'
+      ? { data: { miembro: { ...ANA_COMPLETA, telefono: '6012345' } } }
+      : base(url)));
+    const { user } = await abrirFichaDeAna();
+    const ciudad = within(ficha()).getByLabelText('Ciudad');
+
+    // Act
+    await user.clear(ciudad);
+    await user.type(ciudad, 'Cali');
+    await user.click(screen.getByRole('button', { name: 'Guardar cambios' }));
+
+    // Assert
+    await waitFor(() => expect(mockPut).toHaveBeenCalledWith('/admin/miembros/1', expect.objectContaining({ ciudad: 'Cali', telefono: '6012345' })));
+  });
+
   // Reemplaza 16 campos tecla por tecla: con toda la suite en paralelo se acerca a los 5 s por defecto.
   test('should send every field when the person changes the whole file', async () => {
     // Arrange

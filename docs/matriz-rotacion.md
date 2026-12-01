@@ -13,7 +13,7 @@ Reglas:
 
 > La rama de la semana que el bootcamp llama `test/semana-01` aquí se llama `chore/test-semana-01`, porque el check `rama` del CI solo acepta ramas `feat/`, `fix/`, `docs/` o `chore/`.
 
-Propuesta pendiente de acuerdo del grupo; ver [plan-pruebas-bootcamp.md](plan-pruebas-bootcamp.md). Según el bootcamp, en la semana 1 todos hacen E2E y en la 3 todos hacen Front. Cada integrante debe tener commits de test propios en la capa de cada semana.
+Propuesta pendiente de acuerdo del grupo; ver [plan-pruebas-bootcamp.md](../Documentación/pruebas/plan-pruebas-bootcamp.md). Según el bootcamp, en la semana 1 todos hacen E2E y en la 3 todos hacen Front. Cada integrante debe tener commits de test propios en la capa de cada semana.
 
 | Integrante (usuario GitHub) | S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 |
 |---|---|---|---|---|---|---|---|---|
@@ -31,7 +31,7 @@ La cobertura que se anota es la del CI (Linux), no la de Windows. Con el mismo c
 
 - Backend: 41,22 % líneas · 39,81 % sentencias · 35,67 % ramas · 43,98 % funciones. Umbral en `backend/jest.config.js`: líneas 41, sentencias 39, ramas 35, funciones 43. Subió porque develop trajo las pruebas de los PR #33 y #41.
 - Frontend: 1,09 % líneas · 1,09 % sentencias · 9,8 % ramas · 6 % funciones. Umbral en `frontend/vite.config.js`: líneas 1, sentencias 1, ramas 9, funciones 6. Las ramas bajaron de 10 % a 9,8 % porque develop trajo código sin pruebas (`HitosConfig.jsx`, `ConfigPage.jsx`, `CheckinPage.jsx`).
-- Reportes completos en `docs/cobertura-baseline-backend.txt` y `docs/cobertura-baseline-frontend.txt`. La fila S1 de la tabla es la medición inicial del 2026-10-20.
+- Reportes completos en `Documentación/pruebas/resultados-de-ejecucion/cobertura-linea-base-backend.txt` y `Documentación/pruebas/resultados-de-ejecucion/cobertura-linea-base-frontend.txt`. La fila S1 de la tabla es la medición inicial del 2026-10-20.
 
 | Semana | Frontend (%) | Backend (%) | Umbral configurado |
 |---|---|---|---|

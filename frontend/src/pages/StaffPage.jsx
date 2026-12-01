@@ -18,6 +18,11 @@ function estadoInvitacion(i) {
   return <span className="chip chip-status chip-status--expired">Expirada</span>;
 }
 
+/** Fecha de lo que pasó con la invitación: aceptada, revocada o enviada. */
+function fechaEvento(i) {
+  return new Date(i.fecha_aceptacion || i.fecha_revocado || i.fecha_creacion).toLocaleDateString('es-CO');
+}
+
 function initials(n) {
   return (n || '?').split(' ').map((x) => x[0]).join('').slice(0, 2).toUpperCase();
 }
@@ -191,7 +196,7 @@ export default function StaffPage() {
         <div>
           <h1 className="admin-page-head__title">Equipo</h1>
           <p className="admin-page-head__lead">
-            Invita a recepcionistas, entrenadores o más admins. Tú te registraste; ellos entran por tu invitación.
+            Invita a recepcionistas o a más administradores. Tú te registraste; ellos entran por tu invitación.
           </p>
         </div>
       </header>
@@ -278,7 +283,6 @@ export default function StaffPage() {
                   >
                     <option value="RECEPCIONISTA">Recepcionista</option>
                     <option value="ADMINISTRADOR">Administrador</option>
-                    <option value="ENTRENADOR">Entrenador</option>
                   </select>
                 </label>
                 <div style={{ display: 'flex', alignItems: 'flex-end' }}>
@@ -335,7 +339,9 @@ export default function StaffPage() {
                         </span>
                       </td>
                       <td>{estadoInvitacion(i)}</td>
-                      <td>{new Date(i.fecha_expiracion).toLocaleDateString('es-CO')}</td>
+                      <td style={{ whiteSpace: 'nowrap' }}>
+                        {i.pendiente ? new Date(i.fecha_expiracion).toLocaleDateString('es-CO') : '—'}
+                      </td>
                       <td className="row-actions">
                         {i.pendiente && (
                           <button
@@ -450,8 +456,8 @@ export default function StaffPage() {
         </div>
 
         {/* Columna derecha: timeline actividad reciente */}
-        <aside style={{ display: 'flex', flexDirection: 'column', gap: 16, alignSelf: 'flex-start' }}>
-          <article className="staff-card">
+        <aside style={{ display: 'flex', flexDirection: 'column', gap: 16, alignSelf: 'flex-start', minWidth: 0 }}>
+          <article className="staff-card staff-card--columna">
             <h3>Actividad reciente</h3>
             {recentInvites.length === 0 ? (
               <p style={{ color: 'var(--on-surface-variant)', fontSize: 14 }}>
@@ -471,7 +477,7 @@ export default function StaffPage() {
                     </strong>
                     <span>
                       {ROLE_LABELS[i.rol_asignado]?.label || i.rol_asignado} ·{' '}
-                      {new Date(i.fecha_expiracion).toLocaleDateString('es-CO')}
+                      {fechaEvento(i)}
                     </span>
                   </div>
                 ))}
@@ -479,7 +485,7 @@ export default function StaffPage() {
             )}
           </article>
 
-          <article className="staff-card">
+          <article className="staff-card staff-card--columna">
             <h3>Última invitación</h3>
             {lastInvite ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -516,7 +522,7 @@ export default function StaffPage() {
             )}
           </article>
 
-          <article className="staff-card">
+          <article className="staff-card staff-card--columna">
             <h3>Buenas prácticas</h3>
             <ul style={{ display: 'flex', flexDirection: 'column', gap: 10, padding: 0, margin: 0, listStyle: 'none' }}>
               {[

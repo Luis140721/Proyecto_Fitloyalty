@@ -12,6 +12,8 @@ const PAGE_META = {
   '/admin/dashboard': { title: 'Dashboard',  icon: 'space_dashboard' },
   '/admin/miembros':  { title: 'Miembros',   icon: 'group'            },
   '/admin/checkin':   { title: 'Check-in',   icon: 'qr_code_scanner'  },
+  '/admin/retos':     { title: 'Retos',      icon: 'emoji_events'     },
+  '/admin/campanas':  { title: 'Campañas',   icon: 'campaign'         },
   '/admin/staff':     { title: 'Equipo',     icon: 'badge'            },
   '/admin/config':    { title: 'Configuración', icon: 'settings'       },
 };

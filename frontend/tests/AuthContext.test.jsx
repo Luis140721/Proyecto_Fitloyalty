@@ -23,6 +23,9 @@ import { AuthProvider, useAuth } from '../src/context/AuthContext';
 import { ErrorProvider } from '../src/components/ErrorBanner';
 import { SESION_EXPIRADA, TOKEN_KEY } from '../src/api';
 import { renderWithProviders } from './renderWithProviders';
+import { render } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import ProtectedRoute from '../src/components/ProtectedRoute';
 
 let mockGet, mockPost;
 vi.mock('../src/api', async (importOriginal) => {
@@ -105,6 +108,132 @@ describe('AuthContext: la sesion guardada al abrir la app', () => {
     // Assert
     expect(await screen.findByText('Sin sesión')).toBeInTheDocument();
     expect(localStorage.getItem(TOKEN_KEY)).toBe('token-guardado');
+  });
+
+  // Defecto #98: sin red o con un 503, la sesion queda «sin comprobar» (no
+  // «sin sesion»), y Reintentar la recupera sin volver a iniciar sesion.
+  test.each([
+    ['there is no connection', { status: 0, code: 'NETWORK', message: 'Sin conexion', isNetwork: true }],
+    ['the server answers 503', { status: 503, code: 'DB_UNREACHABLE', message: 'Intenta de nuevo', isNetwork: false }],
+  ])('should mark the session as not checked and recover it on retry when %s', async (_caso, error) => {
+    // Arrange: /auth/me falla la primera vez y responde la segunda
+    mockGet = vi.fn()
+      .mockImplementationOnce(async () => { throw error; })
+      .mockImplementation(yo());
+    renderWithProviders(
+      <ErrorProvider><AuthProvider><SesionSinComprobar /></AuthProvider></ErrorProvider>,
+      { route: '/admin/dashboard' },
+    );
+    expect(await screen.findByText('Sesión sin comprobar')).toBeInTheDocument();
+
+    // Act
+    await act(async () => { screen.getByRole('button', { name: 'Reintentar' }).click(); });
+
+    // Assert
+    expect(await screen.findByText('Sesión de Luis (admin)')).toBeInTheDocument();
+    expect(mockGet).toHaveBeenCalledTimes(2);
+    expect(localStorage.getItem(TOKEN_KEY)).toBe('token-guardado');
+  });
+
+  test('should stay not checked and keep the token when the retry fails again', async () => {
+    // Arrange: /auth/me sigue sin responder tambien en el reintento
+    mockGet = vi.fn(async () => { throw { status: 0, code: 'NETWORK', message: 'Sin conexion', isNetwork: true }; });
+    renderWithProviders(
+      <ErrorProvider><AuthProvider><SesionSinComprobar /></AuthProvider></ErrorProvider>,
+      { route: '/admin/dashboard' },
+    );
+    expect(await screen.findByText('Sesión sin comprobar')).toBeInTheDocument();
+
+    // Act
+    await act(async () => { screen.getByRole('button', { name: 'Reintentar' }).click(); });
+
+    // Assert
+    expect(mockGet).toHaveBeenCalledTimes(2);
+    expect(screen.getByText('Sesión sin comprobar')).toBeInTheDocument();
+    expect(localStorage.getItem(TOKEN_KEY)).toBe('token-guardado');
+  });
+
+  test('should not mark the session as not checked when /auth/me answers 403', async () => {
+    mockGet = vi.fn(async () => { throw { status: 403, code: 'FORBIDDEN', message: 'No', isNetwork: false }; });
+
+    renderWithProviders(
+      <ErrorProvider><AuthProvider><SesionSinComprobar /></AuthProvider></ErrorProvider>,
+      { route: '/admin/dashboard' },
+    );
+
+    expect(await screen.findByText('Sin sesión')).toBeInTheDocument();
+  });
+});
+
+/** Muestra si la sesion quedo sin comprobar y ofrece reintentar (#98). */
+function SesionSinComprobar() {
+  const { user, ready, sinVerificar, reintentarSesion } = useAuth();
+  if (!ready) return <p>Revisando la sesión</p>;
+  if (user) return <p>{`Sesión de ${user.nombre} (${user.role})`}</p>;
+  return (
+    <>
+      <p>{sinVerificar ? 'Sesión sin comprobar' : 'Sin sesión'}</p>
+      {sinVerificar && <p>{`Motivo: ${sinVerificar}`}</p>}
+      <button type="button" onClick={reintentarSesion}>Reintentar</button>
+    </>
+  );
+}
+
+describe('AuthContext: el motivo de la sesion sin comprobar (#98)', () => {
+  test.each([
+    ['there is no connection', { status: 0, code: 'NETWORK', message: 'Sin conexion', isNetwork: true }, 'red'],
+    ['the server answers 503', { status: 503, code: 'DB_UNREACHABLE', message: 'Intenta de nuevo', isNetwork: false }, 'servidor'],
+  ])('should say the reason is %s', async (_caso, error, motivo) => {
+    // Arrange
+    mockGet = vi.fn(async () => { throw error; });
+
+    // Act
+    renderWithProviders(
+      <ErrorProvider><AuthProvider><SesionSinComprobar /></AuthProvider></ErrorProvider>,
+      { route: '/admin/dashboard' },
+    );
+
+    // Assert
+    expect(await screen.findByText(`Motivo: ${motivo}`)).toBeInTheDocument();
+  });
+});
+
+describe('AuthContext con ProtectedRoute: reintentar la sesion (#98)', () => {
+  /** El panel real: ProtectedRoute, el login y el banner de avisos. */
+  const abrirPanel = () => render(
+    <MemoryRouter initialEntries={['/admin/dashboard']}>
+      <ErrorProvider>
+        <AuthProvider>
+          <Routes>
+            <Route path="/admin/dashboard" element={<ProtectedRoute><p>Panel</p></ProtectedRoute>} />
+            <Route path="/login" element={<p>Pantalla de login</p>} />
+          </Routes>
+        </AuthProvider>
+      </ErrorProvider>
+    </MemoryRouter>,
+  );
+
+  test('should drop the token and go to login saying the session expired when the retry answers 401', async () => {
+    // Arrange: sin red al abrir; en el reintento el servidor dice que el token
+    // ya no sirve. Lo que hace el interceptor de api.js con un 401 (borrar el
+    // token y avisar con SESION_EXPIRADA) se repite aqui porque api esta simulado.
+    mockGet = vi.fn()
+      .mockImplementationOnce(async () => { throw { status: 0, code: 'NETWORK', message: 'Sin conexion', isNetwork: true }; })
+      .mockImplementationOnce(async () => {
+        localStorage.removeItem(TOKEN_KEY);
+        window.dispatchEvent(new CustomEvent(SESION_EXPIRADA, { detail: { code: 'TOKEN_INVALID' } }));
+        throw { status: 401, code: 'TOKEN_INVALID', message: 'Token no valido', isNetwork: false };
+      });
+    abrirPanel();
+    expect(await screen.findByRole('button', { name: 'Reintentar' })).toBeInTheDocument();
+
+    // Act
+    await act(async () => { screen.getByRole('button', { name: 'Reintentar' }).click(); });
+
+    // Assert
+    expect(await screen.findByText('Pantalla de login')).toBeInTheDocument();
+    expect(localStorage.getItem(TOKEN_KEY)).toBeNull();
+    expect(screen.getByText('Tu sesión expiró. Inicia sesión de nuevo.')).toBeInTheDocument();
   });
 });
 

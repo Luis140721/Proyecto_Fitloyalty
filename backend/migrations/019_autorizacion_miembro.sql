@@ -40,7 +40,7 @@
 -- que probar. Los miembros que ya tienen condiciones medicas o alergias
 -- quedan sin autorizacion de datos sensibles; el panel lo avisa al abrirlos y
 -- se borran al guardarlos sin marcar la autorizacion (decision documentada en
--- docs/evidencias/rqnf-17-datos-sensibles-menores.md). Esta migracion no borra
+-- Documentación/evidencias/rqnf-17-datos-sensibles-menores.md). Esta migracion no borra
 -- ningun dato.
 --
 -- ON DELETE CASCADE hacia miembro y gimnasio: el borrado permanente de un

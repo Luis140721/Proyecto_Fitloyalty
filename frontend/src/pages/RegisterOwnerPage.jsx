@@ -105,9 +105,9 @@ export default function RegisterOwnerPage() {
         headline={<>Crea tu gimnasio en <em>2&nbsp;minutos</em>.</>}
         sub="Te regalamos 14 días con todo desbloqueado. Creas tu gimnasio, tu cuenta de admin y ya puedes empezar a invitar a tu equipo y agregar miembros."
         points={[
-          { icon: 'check_circle', title: 'Sin tarjeta de crédito', text: 'Solo necesitas tu correo y un nombre para tu gimnasio.' },
+          { icon: 'check_circle', title: 'Sin tarjeta de crédito', text: 'Solo necesitas los datos de tu gimnasio, tu nombre y tu correo.' },
           { icon: 'schedule',     title: '14 días con todo activo',  text: 'Cancelas cuando quieras, sin cláusulas, sin perder datos.' },
-          { icon: 'support_agent',title: 'Soporte por WhatsApp',    text: 'Te guiamos paso a paso si te trabas en algo.' },
+          { icon: 'qr_code_2',    title: 'Listo para tus miembros', text: 'Cada miembro que registres recibe su QR de acceso.' },
         ]}
         footNote="14 días gratis · Cancela cuando quieras"
       />

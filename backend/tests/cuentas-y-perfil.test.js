@@ -271,7 +271,7 @@ describe('PUT /api/cliente/me: the fields the app sends empty', () => {
     expect(consultas.some((c) => /autorizacion/.test(c.sql))).toBe(false);
   });
 
-  // RQNF-17 (docs/evidencias/rqnf-17-datos-sensibles-menores.md): sin autorizacion quedan en NULL.
+  // RQNF-17 (Documentación/evidencias/rqnf-17-datos-sensibles-menores.md): sin autorizacion quedan en NULL.
   test.each([
     ['both arrive empty', { condiciones_medicas: '', alergias: '' }, false],
     ['only the conditions are written', { condiciones_medicas: 'Asma', alergias: '' }, true],

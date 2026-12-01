@@ -237,7 +237,7 @@ async function registrarEntrega(client, { campana, gymId, destinatario, estado, 
  * Si no lo logra, lanza CONSTANCIA_NO_GUARDADA para que la campana se detenga y
  * no siga escribiendo con la base caida. Ese destinatario queda PENDIENTE: el
  * mensaje salio, asi que un reintento puede repetirlo (entrega "al menos una
- * vez", docs/evidencias/rqnf-16-ley-2300.md, «Límites y riesgos»).
+ * vez", Documentación/evidencias/rqnf-16-ley-2300.md, «Límites y riesgos»).
  */
 const ESPERAS_CONSTANCIA_MS = [0, 500, 3000];
 const esperarMs = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });

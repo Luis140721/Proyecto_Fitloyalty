@@ -6,7 +6,7 @@
  * - CasillaMensajesComerciales: el interruptor y los canales. Nada se marca
  *   solo: para aceptar hay que marcar antes al menos un canal, y quitar el
  *   ultimo canal apaga la aceptacion (decision 12 de
- *   docs/evidencias/rqnf-16-ley-2300.md).
+ *   Documentación/evidencias/rqnf-16-ley-2300.md).
  * - HistorialAutorizaciones: la constancia de cada decision, con los canales
  *   y por donde se tomo (panel, app o enlace de baja).
  * - RepresentanteCampos: los datos del representante legal de un menor, que
