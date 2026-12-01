@@ -116,7 +116,7 @@ Seguir el [guion de la demo](../arquitectura-y-api/arquitectura.md#4-guion-de-la
 | ¿Cuál es el módulo crítico y cuánta cobertura tiene? | Daniel | El check-in: más de 97 % en el backend y en el panel |
 | ¿El ambiente de pruebas está separado? | Daniel | Sí: base de pruebas en el puerto 5433, en memoria, y en el CI un PostgreSQL 16 propio |
 | ¿Por qué hay un defecto abierto? | Daniel | El #99 está en corrección (PR #142 y #143 en revisión) y pasa a T7; lo dejamos abierto porque no está verificado |
-| ¿Muéstrenme un ciclo detectar → corregir → verificar | Daniel | `pruebas/defectos.md`, ciclo 1 (#80, check-in duplicado) o D-06 (#98) |
+| Muéstrennos un ciclo detectar → corregir → verificar | Daniel | `pruebas/defectos.md`, ciclo 1 (#80, check-in duplicado) o D-06 (#98) |
 | ¿Por qué el despliegue de Render es manual? | Santiago | Render no recibe el aviso de GitHub; está en la deuda (A6) y es P1 para T7. Mientras tanto, cada release con cambios del backend se despliega a mano |
 | ¿Qué pasa si la API se duerme? | Santiago | Render gratuito se duerme a los 15 minutos; UptimeRobot la revisa cada 5 minutos y la mantiene despierta. La semana medida tuvo 0 minutos caídos en el horario |
 | ¿Qué queda para T7? | Luis | `vision-cierre-t6-t7.md`, sección 4: despliegue confiable, seguridad, fechas en UTC y los documentos de T7 |
