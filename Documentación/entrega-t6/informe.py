@@ -139,7 +139,7 @@ y muestra, para cada uno, qué se hizo y en qué archivo del repositorio está l
     '<b>Qué hicimos:</b> lo que el equipo construyó o documentó, explicado en palabras sencillas.',
     '<b>Dónde se comprueba:</b> el archivo, el PR o el issue de GitHub donde se puede revisar. Todos los enlaces llevan a la rama <code>develop</code> del repositorio.',
     '<b>Resultado:</b> la cifra o el hecho que resume el ítem.')}
-<p>Al final hay una sección con la prueba hecha en producción el 30 de noviembre de 2026, lo que pasa al trimestre 7 (T7), un glosario con los términos técnicos y la tabla de fuentes de cada cifra.</p>
+<p>Al final hay una sección con las pruebas hechas en producción el 30 de noviembre y el 1 de diciembre de 2026, lo que pasa al trimestre 7 (T7), un glosario con los términos técnicos y la tabla de fuentes de cada cifra.</p>
 <div class="nota"><b>Sobre el estado de cada ítem.</b> «Entregado» quiere decir que el artefacto existe y se puede revisar en el repositorio.
 «No aplica» quiere decir que el ítem no corresponde a este proyecto (ítem 6, el componente IoT).
 La calificación la pone el jurado.</div>
@@ -419,7 +419,7 @@ d15 = item(15, 'Reflexión comparativa y deuda técnica', '', f"""
 seccion('d5', '9', 'D5 · Calidad', d14 + d15)
 
 # ---------------------------------------------------------------- Producción
-seccion('humo', '10', 'Verificación en producción: prueba de humo del 30 de noviembre', f"""
+seccion('humo', '10', 'Pruebas de humo en producción (30 de noviembre y 1 de diciembre)', f"""
 <p>Una <b>prueba de humo</b> es un recorrido rápido por el sistema publicado para comprobar que lo principal funciona después de
 subir una versión. El 30 de noviembre de 2026 se hizo sobre la release 4, en el gimnasio de prueba del equipo y con datos inventados.
 El registro completo, con cómo se comprobó cada punto, está en {arch('Documentación/evidencias/prueba-humo-2026-11-30.md')}.</p>
@@ -442,6 +442,12 @@ antes de la sustentación:</p>
     'El pago en línea del plan del gimnasio («Activar plan») no está construido.',
     'Detalles del panel: una campaña sin envíos queda como «ENVIADA», el campo «Días de prueba» de Configuración no se usa y recepción ve botones que la API no le deja usar.',
     'Cabeceras de seguridad: el panel se puede mostrar dentro de otra página y la API anuncia que usa Express.')}
+<p><b>Segunda vuelta, 1 de diciembre.</b> Después de la release 5 se repitió la prueba en el panel publicado, solo mirando y
+sin cambiar datos. Lo que se ve en pantalla de los arreglos del {pr(146)} ya está en producción: la página de inicio, Equipo,
+las fechas del tablero, Miembros y el encabezado. Check-in abre normal, las llamadas a la API al abrir el Dashboard respondieron 200 y la consola del
+navegador no mostró errores. El botón de WhatsApp del alta y el teléfono de la ficha no se volvieron a probar, porque cambian datos; los cubren
+las pruebas automáticas del {pr(146)}. Se vieron dos detalles de presentación (en Equipo, un correo largo se parte en varias
+líneas; en Miembros, algunos nombres y correos se parten a mitad de palabra), que pasan a T7.</p>
 """)
 
 # ---------------------------------------------------------------- T7
@@ -496,7 +502,7 @@ seccion('glosario', '12', 'Glosario', tabla(['Término', 'Qué quiere decir'], [
 seccion('fuentes', '13', 'Fuentes de las cifras', tabla(['Cifra', 'Fuente en el repositorio'], [
     ['40 de 40 requisitos', arch('Documentación/requisitos/matriz-de-requisitos.md')],
     ['2.512 pruebas y 1.946 / 1.945', arch('Documentación/pruebas/reporte-ejecucion-2026-11-22.md')],
-    ['Cobertura 93,29 %, 97,45 % y 87,29 %', arch('Documentación/pruebas/resultados-de-ejecucion/cobertura-backend-2026-11-23.txt', 'cobertura-backend-2026-11-23.txt') + ' y ' + arch('Documentación/pruebas/resultados-de-ejecucion/cobertura-frontend-2026-11-23.txt', 'cobertura-frontend-2026-11-23.txt')],
+    ['Cobertura 93,29\u00a0%, 97,45\u00a0% y 87,29\u00a0%', arch('Documentación/pruebas/resultados-de-ejecucion/cobertura-backend-2026-11-23.txt', 'cobertura-backend-2026-11-23.txt') + ' y ' + arch('Documentación/pruebas/resultados-de-ejecucion/cobertura-frontend-2026-11-23.txt', 'cobertura-frontend-2026-11-23.txt')],
     ['Umbral de cobertura del 91 %', arch('backend/jest.config.js')],
     ['29 casos, 31 solicitudes y 62 verificaciones', arch('Documentación/pruebas/matriz-casos-prueba.md', 'matriz-casos-prueba.md') + ' y ' + arch('Documentación/pruebas/resultados-de-ejecucion/newman-develop-2026-11-23.txt', 'newman-develop-2026-11-23.txt')],
     ['10 defectos y sus ciclos', arch('Documentación/pruebas/defectos.md')],
@@ -512,7 +518,7 @@ seccion('fuentes', '13', 'Fuentes de las cifras', tabla(['Cifra', 'Fuente en el 
     ['Token de 8 horas (24 en producción) y de 30 días', arch('backend/src/lib/auth-helpers.js') + ' y ' + arch('render.yaml')],
     ['Base de pruebas en el puerto 5433', arch('Documentación/pruebas/plan-de-pruebas.md')],
     ['7 ciclos, 2 verificaciones y las 34 pruebas de la sesión', arch('Documentación/pruebas/defectos.md')],
-    ['Prueba de humo del 30 de noviembre', arch('Documentación/evidencias/prueba-humo-2026-11-30.md')],
+    ['Pruebas de humo del 30 de noviembre y del 1 de diciembre', arch('Documentación/evidencias/prueba-humo-2026-11-30.md')],
     ['13 pendientes para T7', arch('Documentación/cierre-t6/vision-cierre-t6-t7.md', 'vision-cierre-t6-t7.md') + ', sección 4.2'],
     ['Commits por tipo', 'Historial de <code>develop</code> antes de este informe: <code>git log --no-merges --format=%s</code>, contado el 30 de noviembre de 2026'],
 ], 'fuentes'))

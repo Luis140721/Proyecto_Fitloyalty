@@ -321,7 +321,7 @@ ITEM_DOCS = {
                 titulo='Deuda técnica: encabezado y secciones 1 a 3 (criterio, deuda priorizada y deuda pagada)',
                 nota='Las secciones 4 y 5 del mismo documento, la reflexión comparativa de los 4 backends y los módulos del backend, están en el ítem 3.')],
 }
-ANEXOS = [('A', 'Prueba de humo en producción del 30 de noviembre de 2026',
+ANEXOS = [('A', 'Pruebas de humo en producción del 30 de noviembre y del 1 de diciembre de 2026',
            [doc_md('Documentación/evidencias/prueba-humo-2026-11-30.md')]),
           ('B', 'Historial completo de commits de develop',
            [doc_html('Commits de develop', 'git log develop', historial_commits())])]

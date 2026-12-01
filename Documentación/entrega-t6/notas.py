@@ -57,7 +57,9 @@ NOTAS = [
     # 9. Prueba de humo y T7
     'La prueba de humo es un recorrido rápido por el sistema publicado. Lo principal funcionó. Varios hallazgos del '
     'panel y de la página de inicio se corrigieron el mismo día en el PR #146, que está en producción desde la release 5 '
-    '(#147). Lo que exige cambiar el servidor o la app del celular, y algunos detalles del panel, pasa a T7. El registro está en Documentación/evidencias/prueba-humo-2026-11-30.md y la lista '
+    '(#147); el 1 de diciembre se repitió la prueba, solo mirando, y los arreglos que se ven en pantalla ya están en '
+    'el panel publicado. '
+    'Lo que exige cambiar el servidor o la app del celular, y algunos detalles del panel, pasa a T7. El registro está en Documentación/evidencias/prueba-humo-2026-11-30.md y la lista '
     'priorizada, en la sección 4 de Documentación/cierre-t6/vision-cierre-t6-t7.md.',
     # 10. Gracias
     'Idea principal: el sistema está construido, probado y en producción, y lo que falta está escrito y '

@@ -36,7 +36,7 @@
 | 14 | Linter sin errores críticos | [`evidencias/t6-linter.md`](evidencias/t6-linter.md) |
 | 15 | Comparación de los 4 backends y deuda técnica priorizada | [`cierre-t6/deuda-tecnica.md`](cierre-t6/deuda-tecnica.md) |
 
-La prueba de humo en producción del 30 de noviembre está en [`evidencias/prueba-humo-2026-11-30.md`](evidencias/prueba-humo-2026-11-30.md).
+Las pruebas de humo en producción del 30 de noviembre y del 1 de diciembre están en [`evidencias/prueba-humo-2026-11-30.md`](evidencias/prueba-humo-2026-11-30.md).
 
 ## Documentos oficiales (en esta misma carpeta)
 
