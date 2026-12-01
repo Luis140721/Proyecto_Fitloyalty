@@ -419,7 +419,7 @@ d15 = item(15, 'Reflexión comparativa y deuda técnica', '', f"""
 seccion('d5', '9', 'D5 · Calidad', d14 + d15)
 
 # ---------------------------------------------------------------- Producción
-seccion('humo', '10', 'Verificación en producción: prueba de humo del 30 de noviembre', f"""
+seccion('humo', '10', 'Verificación en producción: pruebas de humo del 30 de noviembre y del 1 de diciembre', f"""
 <p>Una <b>prueba de humo</b> es un recorrido rápido por el sistema publicado para comprobar que lo principal funciona después de
 subir una versión. El 30 de noviembre de 2026 se hizo sobre la release 4, en el gimnasio de prueba del equipo y con datos inventados.
 El registro completo, con cómo se comprobó cada punto, está en {arch('Documentación/evidencias/prueba-humo-2026-11-30.md')}.</p>
@@ -442,6 +442,10 @@ antes de la sustentación:</p>
     'El pago en línea del plan del gimnasio («Activar plan») no está construido.',
     'Detalles del panel: una campaña sin envíos queda como «ENVIADA», el campo «Días de prueba» de Configuración no se usa y recepción ve botones que la API no le deja usar.',
     'Cabeceras de seguridad: el panel se puede mostrar dentro de otra página y la API anuncia que usa Express.')}
+<p><b>Segunda vuelta, 1 de diciembre.</b> Después de la release 5 se repitió la prueba en el panel publicado, solo mirando y
+sin cambiar datos. Los arreglos del {pr(146)} se ven en producción: la página de inicio, Equipo, el tablero, Miembros y el
+encabezado. Check-in abre normal, la API respondió bien y no hubo errores en el navegador. Quedan dos detalles de presentación
+que ya estaban antes (un correo largo en Equipo y algunos nombres en Miembros se parten en dos líneas), que pasan a T7.</p>
 """)
 
 # ---------------------------------------------------------------- T7
@@ -512,7 +516,7 @@ seccion('fuentes', '13', 'Fuentes de las cifras', tabla(['Cifra', 'Fuente en el 
     ['Token de 8 horas (24 en producción) y de 30 días', arch('backend/src/lib/auth-helpers.js') + ' y ' + arch('render.yaml')],
     ['Base de pruebas en el puerto 5433', arch('Documentación/pruebas/plan-de-pruebas.md')],
     ['7 ciclos, 2 verificaciones y las 34 pruebas de la sesión', arch('Documentación/pruebas/defectos.md')],
-    ['Prueba de humo del 30 de noviembre', arch('Documentación/evidencias/prueba-humo-2026-11-30.md')],
+    ['Pruebas de humo del 30 de noviembre y del 1 de diciembre', arch('Documentación/evidencias/prueba-humo-2026-11-30.md')],
     ['13 pendientes para T7', arch('Documentación/cierre-t6/vision-cierre-t6-t7.md', 'vision-cierre-t6-t7.md') + ', sección 4.2'],
     ['Commits por tipo', 'Historial de <code>develop</code> antes de este informe: <code>git log --no-merges --format=%s</code>, contado el 30 de noviembre de 2026'],
 ], 'fuentes'))
