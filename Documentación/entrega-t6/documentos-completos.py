@@ -260,14 +260,14 @@ def historial_commits():
             f'<code>feat</code> construye, <code>fix</code> corrige, <code>test</code> agrega pruebas y '
             f'<code>docs</code> documenta.</p>'
             f'<p class="nota">El informe de cierre dice 697 commits porque los contó antes, con <code>develop</code> en '
-            f'<code>4954de1</code> (PR #146). Los que vinieron después son los PR de documentación #148 a #151, '
+            f'<code>4954de1</code> (PR #146). Los que vinieron después son los PR de documentación #148 a #153, '
             f'un commit cada uno.</p>'
             f'<pre class="salida commits">{e(chr(10).join(lineas))}</pre>')
 
 
 TITULOS = {
     1: 'Visión de cierre T6 → T7', 2: 'Retrospectivas con reflexión sobre las pruebas',
-    3: 'El 4.º backend y su responsabilidad diferenciada', 4: 'Validación, JWT e instalación desde cero',
+    3: 'Cada módulo del backend con su responsabilidad', 4: 'Validación, JWT e instalación desde cero',
     5: 'Diagrama de arquitectura y demo de punta a punta', 6: 'Componente IoT (bonificación)',
     7: 'Plan de pruebas', 8: 'Matriz de casos de prueba', 9: 'Pruebas unitarias y colección Postman',
     10: 'Reporte de ejecución y defectos registrados', 11: 'Ciclos detectar → corregir → verificar',
@@ -279,7 +279,7 @@ ITEM_DOCS = {
     1: [doc_md('Documentación/cierre-t6/vision-cierre-t6-t7.md')],
     2: [doc_md('Documentación/cierre-t6/retrospectivas.md')],
     3: [doc_md('Documentación/cierre-t6/deuda-tecnica.md', ['4.', '5.'],
-               titulo='Deuda técnica: secciones 4 y 5 (los 4 backends y la nota sobre el ítem 3)',
+               titulo='Deuda técnica: secciones 4 y 5 (los 4 backends y cada módulo con su responsabilidad)',
                nota='Las secciones 1 a 3 del mismo documento, la deuda técnica priorizada, están en el ítem 15.')],
     4: [doc_md('README.md', ['Arranque rápido con Docker', 'Arranque sin Docker', 'Variables de entorno'],
                titulo='README: arranque e instalación desde cero'),
@@ -319,7 +319,7 @@ ITEM_DOCS = {
     14: [doc_md('Documentación/evidencias/t6-linter.md')],
     15: [doc_md('Documentación/cierre-t6/deuda-tecnica.md', ['1.', '2.', '3.'], preambulo=True,
                 titulo='Deuda técnica: encabezado y secciones 1 a 3 (criterio, deuda priorizada y deuda pagada)',
-                nota='Las secciones 4 y 5 del mismo documento, la reflexión comparativa de los 4 backends, están en el ítem 3.')],
+                nota='Las secciones 4 y 5 del mismo documento, la reflexión comparativa de los 4 backends y los módulos del backend, están en el ítem 3.')],
 }
 ANEXOS = [('A', 'Prueba de humo en producción del 30 de noviembre de 2026',
            [doc_md('Documentación/evidencias/prueba-humo-2026-11-30.md')]),
