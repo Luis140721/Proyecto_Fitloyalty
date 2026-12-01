@@ -601,7 +601,7 @@ def construir(paginas=None):
   <div class="sub">Sistema de Gestión y Fidelización para Gimnasios</div>
   <div class="que">Cumplimiento de la Lista de Chequeo T6 — Cierre de Construcción del Software</div>
   <div class="autores"><b>Autores:</b><br>Luis Fernando Sánchez Loaiza<br>Santiago Salamanca Narváez<br>Daniel Felipe Torres</div>
-  <div class="inst">Servicio Nacional de Aprendizaje SENA<br>Análisis y Desarrollo de Software · Ficha 3228973 A<br>Bogotá D.C., noviembre de 2026</div>
+  <div class="inst">Servicio Nacional de Aprendizaje SENA<br>Análisis y Desarrollo de Software · Ficha 3228973 A<br>Bogotá D.C., diciembre de 2026</div>
 </div>
 <h2 class="toc">TABLA DE CONTENIDO</h2>
 <ul class="toc">{''.join(toc)}</ul>

@@ -107,7 +107,7 @@ Para dar contexto de la tendencia; no cuenta en la tabla.
 | Ciclo de #95 y #117 sin cerrar | Verificados y cerrados el 2026-11-23 (`Documentación/pruebas/defectos.md`, D-04 y D-10) |
 | La API no tenía documentación | `Documentación/arquitectura-y-api/rutas-de-la-api.md` (#126, con correcciones en el #135) |
 | Alta concurrente con el mismo documento (#87), y la edición no revisaba documento ni correo repetidos | #137: la búsqueda y el guardado en una transacción con candado, también al editar y al reactivar |
-| Un corte de red al comprobar la sesión mandaba al login aunque el token siguiera vigente (#98, antes M3) | #141 (Daniel), verificado por Santiago el 2026-11-29 (#144). Está en `develop` y llega a producción con la siguiente release |
+| Un corte de red al comprobar la sesión mandaba al login aunque el token siguiera vigente (#98, antes M3) | #141 (Daniel), verificado por Santiago el 2026-11-29 (#144). En producción desde la release 5 (#147, 2026-12-01) |
 | Producción atrasada respecto a `develop`: RQNF-16 y lo fusionado después del release 3 no estaban en producción | Release 4 (#136), fusionada y desplegada en Render el 2026-11-29; queda el despliegue manual (A6) |
 | Después de renovar un plan, el aviso de vencimiento no volvía a salir | #137 |
 | Una base creada con las migraciones no tenía los índices de producción y se volvía lenta con muchos gimnasios | #138 (migración 021; `Documentación/evidencias/rqnf-05-escalabilidad.md`) |
